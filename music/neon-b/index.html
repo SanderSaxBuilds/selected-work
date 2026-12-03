@@ -1,0 +1,1421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SanderSax</title>
+<meta name="description" content="SanderSax 2026 albums and singles.">
+<meta name="theme-color" content="#141110">
+<link rel="icon" href="../through-the-time/cover-720.webp">
+<link rel="preload" as="font" type="font/woff2" href="fonts/syne/Syne-Variable.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/satoshi/Satoshi-Variable.woff2" crossorigin>
+<style>
+@font-face {
+  font-family: "Syne";
+  src: url("fonts/syne/Syne-Variable.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("fonts/satoshi/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@property --room-ground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #161110;
+}
+@property --room-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #dfa96a;
+}
+
+:root {
+  --room-ground: #161110;
+  --room-accent: #dfa96a;
+  --ink: #f2ede5;
+  --ink-soft: #b6ada0;
+  --rule: rgba(242, 237, 229, 0.14);
+  --rule-strong: rgba(242, 237, 229, 0.30);
+  --card-bg: #1d1b19;
+  --gutter: 16px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--room-ground);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--room-ground);
+  color: var(--ink);
+  font-family: "Satoshi", sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  transition: --room-ground 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+              --room-accent 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* Full-viewport darkroom atmosphere driven by Albums */
+#room-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+/* =========================================================
+   MASTHEAD: Full-bleed living SanderSax optical stage
+   ========================================================= */
+.masthead {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 28px var(--gutter) 24px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule);
+}
+
+#logo-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.wordmark-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 62px;
+}
+
+.wordmark {
+  margin: 0;
+  max-width: 100%;
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.85rem, 8.2vw, 6.8rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  text-align: center;
+  white-space: nowrap;
+  /* Rich photochemical fallback when JS/canvas is unavailable */
+  background: linear-gradient(
+    102deg,
+    #f5efe6 0%,
+    #e8b376 26%,
+    #e45838 48%,
+    #f6f1e8 70%,
+    #9bb0a3 90%,
+    #f5efe6 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: text;
+}
+
+.wordmark.canvas-live {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================================================
+   PAGE CONTAINER & SECTIONS
+   ========================================================= */
+.page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter) 52px;
+}
+
+.section {
+  margin-top: 28px;
+}
+
+.section-heading {
+  margin: 0 0 16px;
+  font-family: "Syne", sans-serif;
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+/* =========================================================
+   ALBUMS: Architectural exhibition plates (NO cover glow)
+   ========================================================= */
+.albums-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 14px;
+}
+
+.album-item {
+  position: relative;
+  min-width: 0;
+}
+
+.album-item:first-child {
+  grid-column: 1 / -1;
+}
+
+.album-link {
+  position: relative;
+  display: block;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  touch-action: manipulation;
+  transition: border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Soft feathered architectural tonal wash behind active album (not a box or glow) */
+.album-link::before {
+  content: "";
+  position: absolute;
+  inset: 0 -6px -8px;
+  background: linear-gradient(
+    180deg,
+    var(--plinth, rgba(214, 164, 104, 0.16)) 0%,
+    rgba(0, 0, 0, 0) 90%
+  );
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.album-item.is-active .album-link {
+  border-top-color: var(--accent, var(--rule-strong));
+}
+
+.album-item.is-active .album-link::before {
+  opacity: 1;
+}
+
+.album-cover {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--card-bg);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.52);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.album-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.album-meta {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 10px;
+}
+
+.album-item:first-child .album-meta {
+  margin-top: 13px;
+}
+
+.album-title {
+  display: block;
+  font-family: "Syne", sans-serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.album-item:first-child .album-title {
+  font-size: 1.42rem;
+  line-height: 1.1;
+}
+
+.album-date {
+  display: block;
+  margin-top: 4px;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 400;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  color: var(--ink-soft);
+}
+
+.album-item:first-child .album-date {
+  font-size: 0.92rem;
+}
+
+.album-link:active .album-cover {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .album-link:hover {
+    border-top-color: var(--accent, var(--ink));
+  }
+  .album-link:hover::before {
+    opacity: 1;
+  }
+  .album-link:hover .album-title {
+    color: #ffffff;
+  }
+}
+
+/* Album real-cover tonal palettes (background room & matte wall wash) */
+.album-item[data-slug="holdat"] {
+  --accent: #dfa96a;
+  --plinth: rgba(190, 108, 84, 0.18);
+}
+.album-item[data-slug="red-sun-bushehir"] {
+  --accent: #f25a3a;
+  --plinth: rgba(224, 44, 26, 0.22);
+}
+.album-item[data-slug="magic-worn-off"] {
+  --accent: #d2cec2;
+  --plinth: rgba(182, 184, 174, 0.16);
+}
+.album-item[data-slug="full-extension"] {
+  --accent: #cac75c;
+  --plinth: rgba(164, 166, 62, 0.19);
+}
+.album-item[data-slug="face"] {
+  --accent: #4cd186;
+  --plinth: rgba(34, 152, 88, 0.19);
+}
+
+/* =========================================================
+   SINGLES: Nocturnal luminous light-table (cover-keyed glow)
+   ========================================================= */
+.section-singles {
+  margin-top: 48px;
+  padding-top: 26px;
+  border-top: 1px solid var(--rule);
+}
+
+.singles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px 18px;
+  margin-top: 22px;
+}
+
+.single-item {
+  min-width: 0;
+}
+
+.single-link {
+  position: relative;
+  display: block;
+  touch-action: manipulation;
+}
+
+.single-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  isolation: isolate;
+}
+
+@keyframes single-breathe {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(0.99);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.045);
+  }
+}
+
+.single-cover::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(72% 72% at 22% 78%, var(--g1), transparent 72%),
+    radial-gradient(72% 72% at 80% 24%, var(--g2), transparent 74%);
+  filter: blur(20px);
+  opacity: 0.88;
+  will-change: opacity, transform;
+  animation: single-breathe var(--dur, 7.6s) ease-in-out var(--delay, 0s) infinite;
+  transition: opacity 0.32s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), filter 0.36s ease;
+}
+
+.single-cover img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  background: var(--card-bg);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.single-meta {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 13px;
+}
+
+.single-title {
+  display: block;
+  font-family: "Syne", sans-serif;
+  font-weight: 700;
+  font-size: 0.96rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.single-date {
+  display: block;
+  margin-top: 4px;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  color: var(--ink-soft);
+}
+
+.single-link:active .single-cover img {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .single-link:hover .single-cover::before,
+  .single-link:focus-visible .single-cover::before {
+    animation-play-state: paused;
+    opacity: 1;
+    transform: scale(1.1);
+    filter: blur(24px);
+  }
+  .single-link:hover .single-cover img {
+    transform: translateY(-3px);
+  }
+  .single-link:hover .single-title {
+    color: #ffffff;
+  }
+}
+
+/* Singles real-light palettes (calibrated to each cover photograph) */
+.single-item[data-slug="through-the-time"] {
+  --g1: rgba(242, 42, 18, 0.84);
+  --g2: rgba(255, 122, 58, 0.58);
+  --dur: 7.4s;
+  --delay: -0.6s;
+}
+.single-item[data-slug="breadcrumbs"] {
+  --g1: rgba(226, 194, 112, 0.72);
+  --g2: rgba(62, 112, 214, 0.70);
+  --dur: 8.6s;
+  --delay: -3.1s;
+}
+.single-item[data-slug="on-sound"] {
+  --g1: rgba(228, 84, 158, 0.78);
+  --g2: rgba(212, 88, 56, 0.66);
+  --dur: 7.8s;
+  --delay: -5.2s;
+}
+.single-item[data-slug="fantasy"] {
+  --g1: rgba(48, 102, 246, 0.80);
+  --g2: rgba(238, 194, 114, 0.68);
+  --dur: 9.0s;
+  --delay: -1.9s;
+}
+.single-item[data-slug="my-dose"] {
+  --g1: rgba(176, 198, 218, 0.66);
+  --g2: rgba(112, 136, 158, 0.58);
+  --dur: 8.2s;
+  --delay: -6.4s;
+}
+.single-item[data-slug="panned-out"] {
+  --g1: rgba(246, 198, 62, 0.78);
+  --g2: rgba(232, 58, 44, 0.66);
+  --dur: 6.9s;
+  --delay: -4.0s;
+}
+
+/* =========================================================
+   FOLLOW FOOTER
+   ========================================================= */
+.footer {
+  margin-top: 52px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.follow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+}
+
+.follow a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 10px;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  transition: color 0.25s ease;
+}
+
+.follow svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--ink-soft);
+  transition: fill 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .follow a:hover {
+    color: #ffffff;
+  }
+  .follow a:hover svg {
+    fill: var(--room-accent);
+  }
+}
+
+/* =========================================================
+   TABLET (640px - 959px)
+   ========================================================= */
+@media (min-width: 640px) {
+  :root {
+    --gutter: 32px;
+  }
+  .masthead {
+    padding: 46px var(--gutter) 38px;
+  }
+  .wordmark-wrap {
+    min-height: 100px;
+  }
+  .singles-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 38px 26px;
+  }
+}
+
+/* =========================================================
+   DESKTOP (960px+, designed for 1440px)
+   ========================================================= */
+@media (min-width: 960px) {
+  :root {
+    --gutter: 48px;
+  }
+
+  .masthead {
+    padding: 58px var(--gutter) 48px;
+  }
+
+  .wordmark-wrap {
+    min-height: 136px;
+  }
+
+  .page {
+    padding: 0 var(--gutter) 76px;
+  }
+
+  .section-albums {
+    margin-top: 52px;
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 0 48px;
+    align-items: start;
+  }
+
+  .section-albums .rail {
+    position: sticky;
+    top: 44px;
+    padding-top: 14px;
+  }
+
+  .section-albums .section-heading {
+    margin: 0;
+    font-size: 2rem;
+  }
+
+  .rail-bar {
+    display: block;
+    width: 36px;
+    height: 2px;
+    margin-top: 18px;
+    background: var(--room-accent);
+    transition: background-color 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Albums: 5 full-width horizontal exhibition plates */
+  .albums-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .album-item:first-child {
+    grid-column: auto;
+  }
+
+  .album-link {
+    display: grid;
+    grid-template-columns: 204px minmax(0, 1fr);
+    gap: 0 36px;
+    align-items: center;
+    padding: 24px 20px 24px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .album-item:last-child .album-link {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* Feathered horizontal wall wash (no rectangular left edge) */
+  .album-link::before {
+    inset: 0 -28px 0 -36px;
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0) 0%,
+      var(--plinth, rgba(214, 164, 104, 0.16)) 14%,
+      var(--plinth, rgba(214, 164, 104, 0.14)) 55%,
+      rgba(0, 0, 0, 0) 96%
+    );
+  }
+
+  .album-cover {
+    width: 204px;
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.56);
+  }
+
+  .album-meta,
+  .album-item:first-child .album-meta {
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .album-title,
+  .album-item:first-child .album-title {
+    font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    max-width: 22ch;
+  }
+
+  .album-date,
+  .album-item:first-child .album-date {
+    margin-top: 11px;
+    font-size: 0.95rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .album-link:hover .album-cover {
+      transform: translateX(6px);
+    }
+  }
+
+  /* Singles: full-width nocturnal luminous skyline */
+  .section-singles {
+    margin-top: 72px;
+    padding-top: 36px;
+  }
+
+  .section-singles .section-heading {
+    font-size: 2rem;
+    margin-bottom: 36px;
+  }
+
+  .singles-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 28px 26px;
+    margin-top: 0;
+  }
+
+  .single-cover::before {
+    inset: -11px;
+    filter: blur(24px);
+  }
+
+  .single-meta {
+    margin-top: 16px;
+  }
+
+  .single-title {
+    font-size: 1rem;
+  }
+
+  .single-date {
+    font-size: 0.875rem;
+  }
+
+  .footer {
+    margin-top: 72px;
+    padding-top: 24px;
+  }
+
+  .follow {
+    justify-content: flex-start;
+    gap: 8px 32px;
+  }
+
+  .follow a {
+    padding: 0;
+  }
+}
+
+@media (max-width: 959px) {
+  .rail-bar {
+    display: none;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .single-cover::before {
+    animation: none !important;
+    opacity: 0.88;
+    transform: none;
+  }
+}
+
+@view-transition {
+  navigation: auto;
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tiktok" viewBox="0 0 24 24">
+    <path fill-rule="evenodd" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+  </symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24">
+    <path fill-rule="evenodd" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/>
+  </symbol>
+</svg>
+
+<canvas id="room-canvas" aria-hidden="true"></canvas>
+
+<header class="masthead">
+  <canvas id="logo-stage" aria-hidden="true"></canvas>
+  <div class="wordmark-wrap">
+    <h1 class="wordmark" id="wordmark">SanderSax</h1>
+  </div>
+</header>
+
+<main class="page">
+  <section class="section section-albums" aria-labelledby="h-albums">
+    <div class="rail">
+      <h2 class="section-heading" id="h-albums">Albums</h2>
+      <span class="rail-bar" aria-hidden="true"></span>
+    </div>
+    <ul class="albums-list">
+      <li class="album-item is-active" data-slug="holdat">
+        <a class="album-link" href="../holdat/r16.html">
+          <span class="album-cover">
+            <img src="../holdat/cover-720.webp" srcset="../holdat/cover-720.webp 720w, ../holdat/cover-1080.webp 1080w" sizes="(min-width:960px) 204px, 92vw" width="720" height="720" alt="HOLDAT! cover" fetchpriority="high" decoding="async">
+          </span>
+          <span class="album-meta">
+            <span class="album-title">HOLDAT!</span>
+            <span class="album-date">2 October 2026</span>
+          </span>
+        </a>
+      </li>
+      <li class="album-item" data-slug="red-sun-bushehir">
+        <a class="album-link" href="../red-sun-bushehir/r16.html">
+          <span class="album-cover">
+            <img src="../red-sun-bushehir/cover-720.webp" srcset="../red-sun-bushehir/cover-720.webp 720w, ../red-sun-bushehir/cover-1080.webp 1080w" sizes="(min-width:960px) 204px, 45vw" width="720" height="720" alt="Red Sun: Bushehir cover" fetchpriority="high" decoding="async">
+          </span>
+          <span class="album-meta">
+            <span class="album-title">Red Sun: Bushehir</span>
+            <span class="album-date">20 August 2026</span>
+          </span>
+        </a>
+      </li>
+      <li class="album-item" data-slug="magic-worn-off">
+        <a class="album-link" href="../magic-worn-off/r16.html">
+          <span class="album-cover">
+            <img src="../magic-worn-off/cover-720.webp" srcset="../magic-worn-off/cover-720.webp 720w, ../magic-worn-off/cover-1080.webp 1080w" sizes="(min-width:960px) 204px, 45vw" width="720" height="720" alt="Magic Worn Off cover" decoding="async">
+          </span>
+          <span class="album-meta">
+            <span class="album-title">Magic Worn Off</span>
+            <span class="album-date">19 August 2026</span>
+          </span>
+        </a>
+      </li>
+      <li class="album-item" data-slug="full-extension">
+        <a class="album-link" href="../full-extension/r16.html">
+          <span class="album-cover">
+            <img src="../full-extension/cover-720.webp" srcset="../full-extension/cover-720.webp 720w, ../full-extension/cover-1080.webp 1080w" sizes="(min-width:960px) 204px, 45vw" width="720" height="720" alt="FULL EXTENSION cover" decoding="async">
+          </span>
+          <span class="album-meta">
+            <span class="album-title">FULL EXTENSION</span>
+            <span class="album-date">23 February 2026</span>
+          </span>
+        </a>
+      </li>
+      <li class="album-item" data-slug="face">
+        <a class="album-link" href="../face/r16.html">
+          <span class="album-cover">
+            <img src="../face/cover-720.webp" srcset="../face/cover-720.webp 720w, ../face/cover-1080.webp 1080w" sizes="(min-width:960px) 204px, 45vw" width="720" height="720" alt="i look. at YOUR! FACE! and i FUCKING! feel nothing. cover" decoding="async">
+          </span>
+          <span class="album-meta">
+            <span class="album-title">i look. at YOUR! FACE! and i FUCKING! feel nothing.</span>
+            <span class="album-date">6 January 2026</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section section-singles" aria-labelledby="h-singles">
+    <h2 class="section-heading" id="h-singles">Singles</h2>
+    <ul class="singles-grid">
+      <li class="single-item" data-slug="through-the-time">
+        <a class="single-link" href="../through-the-time/r16.html">
+          <span class="single-cover">
+            <img src="../through-the-time/cover-720.webp" srcset="../through-the-time/cover-720.webp 720w, ../through-the-time/cover-1080.webp 1080w" sizes="(min-width:960px) 180px, 45vw" width="720" height="720" alt="Through the Time cover" loading="lazy" decoding="async">
+          </span>
+          <span class="single-meta">
+            <span class="single-title">Through the Time</span>
+            <span class="single-date">10 November 2026</span>
+          </span>
+        </a>
+      </li>
+      <li class="single-item" data-slug="breadcrumbs">
+        <a class="single-link" href="../breadcrumbs/r16.html">
+          <span class="single-cover">
+            <img src="../breadcrumbs/cover-720.webp" srcset="../breadcrumbs/cover-720.webp 720w, ../breadcrumbs/cover-1080.webp 1080w" sizes="(min-width:960px) 180px, 45vw" width="720" height="720" alt="Breadcrumbs cover" loading="lazy" decoding="async">
+          </span>
+          <span class="single-meta">
+            <span class="single-title">Breadcrumbs</span>
+            <span class="single-date">30 October 2026</span>
+          </span>
+        </a>
+      </li>
+      <li class="single-item" data-slug="on-sound">
+        <a class="single-link" href="../on-sound/r16.html">
+          <span class="single-cover">
+            <img src="../on-sound/cover-720.webp" srcset="../on-sound/cover-720.webp 720w, ../on-sound/cover-1080.webp 1080w" sizes="(min-width:960px) 180px, 45vw" width="720" height="720" alt="On Sound cover" loading="lazy" decoding="async">
+          </span>
+          <span class="single-meta">
+            <span class="single-title">On Sound</span>
+            <span class="single-date">29 October 2026</span>
+          </span>
+        </a>
+      </li>
+      <li class="single-item" data-slug="fantasy">
+        <a class="single-link" href="../fantasy/r16.html">
+          <span class="single-cover">
+            <img src="../fantasy/cover-720.webp" srcset="../fantasy/cover-720.webp 720w, ../fantasy/cover-1080.webp 1080w" sizes="(min-width:960px) 180px, 45vw" width="720" height="720" alt="Fantasy cover" loading="lazy" decoding="async">
+          </span>
+          <span class="single-meta">
+            <span class="single-title">Fantasy</span>
+            <span class="single-date">14 October 2026</span>
+          </span>
+        </a>
+      </li>
+      <li class="single-item" data-slug="my-dose">
+        <a class="single-link" href="../my-dose/r16.html">
+          <span class="single-cover">
+            <img src="../my-dose/cover-720.webp" srcset="../my-dose/cover-720.webp 720w, ../my-dose/cover-1080.webp 1080w" sizes="(min-width:960px) 180px, 45vw" width="720" height="720" alt="My Dose cover" loading="lazy" decoding="async">
+          </span>
+          <span class="single-meta">
+            <span class="single-title">My Dose</span>
+            <span class="single-date">9 October 2026</span>
+          </span>
+        </a>
+      </li>
+      <li class="single-item" data-slug="panned-out">
+        <a class="single-link" href="../panned-out/r16.html">
+          <span class="single-cover">
+            <img src="../panned-out/cover-720.webp" srcset="../panned-out/cover-720.webp 720w, ../panned-out/cover-1080.webp 1080w" sizes="(min-width:960px) 180px, 45vw" width="720" height="720" alt="Panned Out cover" loading="lazy" decoding="async">
+          </span>
+          <span class="single-meta">
+            <span class="single-title">Panned Out</span>
+            <span class="single-date">5 October 2026</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <footer class="footer">
+    <ul class="follow">
+      <li>
+        <a href="https://www.tiktok.com/@sandersax_create" aria-label="SanderSax on TikTok">
+          <svg aria-hidden="true" focusable="false"><use href="#i-tiktok"/></svg>
+          <span>TikTok</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/sandersax_character/" aria-label="SanderSax on Instagram">
+          <svg aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg>
+          <span>Instagram</span>
+        </a>
+      </li>
+    </ul>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Real-cover atmospheric chemistry palettes for the 5 albums
+  const ALBUMS = {
+    "holdat": {
+      ground: "#191311",
+      accent: "#dfa96a",
+      c1: [198, 102, 82],
+      c2: [232, 182, 102],
+      c3: [132, 126, 114]
+    },
+    "red-sun-bushehir": {
+      ground: "#1d0f0d",
+      accent: "#f25a3a",
+      c1: [234, 42, 24],
+      c2: [248, 142, 68],
+      c3: [164, 38, 30]
+    },
+    "magic-worn-off": {
+      ground: "#121413",
+      accent: "#d2cec2",
+      c1: [182, 186, 176],
+      c2: [230, 226, 212],
+      c3: [98, 106, 100]
+    },
+    "full-extension": {
+      ground: "#15170e",
+      accent: "#cac75c",
+      c1: [186, 182, 60],
+      c2: [134, 162, 64],
+      c3: [212, 200, 102]
+    },
+    "face": {
+      ground: "#0d1813",
+      accent: "#4cd186",
+      c1: [36, 168, 96],
+      c2: [214, 64, 60],
+      c3: [168, 210, 182]
+    }
+  };
+
+  const state = {
+    slug: "holdat",
+    c1: [...ALBUMS.holdat.c1],
+    c2: [...ALBUMS.holdat.c2],
+    c3: [...ALBUMS.holdat.c3],
+    target: ALBUMS.holdat,
+    singlesDepth: 0,
+    pointerX: 0.5,
+    scrollY: 0
+  };
+
+  const albumItems = [...document.querySelectorAll(".album-item")];
+  const singlesSection = document.querySelector(".section-singles");
+  const root = document.documentElement;
+
+  function setAlbum(slug) {
+    if (!ALBUMS[slug] || state.slug === slug) return;
+    state.slug = slug;
+    state.target = ALBUMS[slug];
+    root.style.setProperty("--room-ground", state.target.ground);
+    root.style.setProperty("--room-accent", state.target.accent);
+    albumItems.forEach((el) => {
+      el.classList.toggle("is-active", el.dataset.slug === slug);
+    });
+    if (reduced) {
+      state.c1 = [...state.target.c1];
+      state.c2 = [...state.target.c2];
+      state.c3 = [...state.target.c3];
+      renderRoom(0);
+      renderLogo(0);
+    }
+  }
+
+  let hoverLock = false;
+  albumItems.forEach((item) => {
+    const slug = item.dataset.slug;
+    const link = item.querySelector(".album-link");
+    const enter = () => {
+      hoverLock = true;
+      setAlbum(slug);
+    };
+    const leave = () => {
+      hoverLock = false;
+    };
+    link.addEventListener("pointerenter", enter);
+    link.addEventListener("focus", enter);
+    link.addEventListener("pointerleave", leave);
+    link.addEventListener("blur", leave);
+  });
+
+  function updateScrollState() {
+    state.scrollY = window.scrollY || 0;
+    if (singlesSection) {
+      const rect = singlesSection.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const progress = Math.max(0, Math.min(1, (vh * 0.72 - rect.top) / (vh * 0.45)));
+      state.singlesDepth = progress;
+    }
+    if (hoverLock) return;
+    if (state.scrollY < 40) {
+      setAlbum("holdat");
+      return;
+    }
+    const focusY = (window.innerHeight || 800) * 0.42;
+    let bestSlug = state.slug;
+    let bestDist = Infinity;
+    for (const item of albumItems) {
+      const r = item.getBoundingClientRect();
+      const center = r.top + r.height * 0.5;
+      const d = Math.abs(center - focusY);
+      if (d < bestDist) {
+        bestDist = d;
+        bestSlug = item.dataset.slug;
+      }
+    }
+    if (bestSlug && bestDist < window.innerHeight * 0.72) {
+      setAlbum(bestSlug);
+    }
+  }
+
+  window.addEventListener("scroll", updateScrollState, { passive: true });
+  window.addEventListener("pointermove", (e) => {
+    state.pointerX = e.clientX / Math.max(1, window.innerWidth);
+  }, { passive: true });
+
+  // =========================================================
+  // 1. ROOM BACKGROUND CANVAS (Album-driven horizon atmosphere)
+  // =========================================================
+  const roomCanvas = document.getElementById("room-canvas");
+  const rCtx = roomCanvas.getContext("2d");
+  let rw = 0;
+  let rh = 0;
+
+  function resizeRoom() {
+    const dpr = 1;
+    rw = window.innerWidth;
+    rh = window.innerHeight;
+    roomCanvas.width = Math.max(1, Math.floor(rw * dpr));
+    roomCanvas.height = Math.max(1, Math.floor(rh * dpr));
+    rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function renderRoom(t) {
+    if (!rw || !rh) return;
+    rCtx.clearRect(0, 0, rw, rh);
+
+    // Recede into deep darkroom charcoal when scrolled down to glowing Singles
+    const fade = 1 - state.singlesDepth * 0.78;
+    const [r1, g1, b1] = state.c1;
+    const [r2, g2, b2] = state.c2;
+
+    const drift = Math.sin(t * 0.00032) * rh * 0.035;
+    const parallax = -(state.scrollY * 0.07) % (rh * 0.55);
+    const horizonY = rh * 0.36 + drift + parallax * 0.22;
+
+    // Smooth vertical darkroom ambient wash (feathers seamlessly to transparent at bottom)
+    const grad = rCtx.createLinearGradient(0, 0, 0, rh);
+    grad.addColorStop(0, `rgba(${r1|0},${g1|0},${b1|0},${(0.20 * fade).toFixed(4)})`);
+    grad.addColorStop(0.32, `rgba(${r2|0},${g2|0},${b2|0},${(0.11 * fade).toFixed(4)})`);
+    grad.addColorStop(0.68, `rgba(${r1|0},${g1|0},${b1|0},${(0.08 * fade).toFixed(4)})`);
+    grad.addColorStop(1, "rgba(0,0,0,0)");
+    rCtx.fillStyle = grad;
+    rCtx.fillRect(0, 0, rw, rh);
+
+    // Soft feathered full-width darkroom horizon shelf (no box edge, no blob)
+    const bandH = rh * 0.52;
+    const band = rCtx.createLinearGradient(0, horizonY - bandH * 0.5, 0, horizonY + bandH * 0.5);
+    band.addColorStop(0, "rgba(0,0,0,0)");
+    band.addColorStop(0.38, `rgba(${r1|0},${g1|0},${b1|0},${(0.14 * fade).toFixed(4)})`);
+    band.addColorStop(0.50, `rgba(${r2|0},${g2|0},${b2|0},${(0.16 * fade).toFixed(4)})`);
+    band.addColorStop(0.62, `rgba(${r1|0},${g1|0},${b1|0},${(0.10 * fade).toFixed(4)})`);
+    band.addColorStop(1, "rgba(0,0,0,0)");
+    rCtx.fillStyle = band;
+    rCtx.fillRect(0, horizonY - bandH * 0.5, rw, bandH);
+
+    // Delicate architectural horizon register line
+    rCtx.fillStyle = `rgba(${r2|0},${g2|0},${b2|0},${(0.12 * fade).toFixed(4)})`;
+    rCtx.fillRect(0, Math.round(horizonY) + 0.5, rw, 1);
+  }
+
+  // =========================================================
+  // 2. MASTHEAD LIVING LOGO CANVAS (Inside & Behind SanderSax)
+  // =========================================================
+  const masthead = document.querySelector(".masthead");
+  const logoCanvas = document.getElementById("logo-stage");
+  const lCtx = logoCanvas.getContext("2d");
+  const wordmark = document.getElementById("wordmark");
+
+  const maskCanvas = document.createElement("canvas");
+  const mCtx = maskCanvas.getContext("2d");
+
+  let lw = 0;
+  let lh = 0;
+  let dprLogo = 1;
+  let fontReady = false;
+  let measuredFontSize = 48;
+  let textCenterX = 0;
+  let textCenterY = 0;
+
+  function measureWordmark() {
+    wordmark.style.fontSize = "";
+    const vw = document.documentElement.clientWidth || window.innerWidth;
+    const gutter = vw < 640 ? 16 : (vw < 960 ? 32 : 48);
+    const maxTextW = Math.min(vw, 1240) - gutter * 2;
+
+    // Fit Syne 800 "SanderSax" cleanly to the content measure (never overflows 375px)
+    const testSize = 100;
+    mCtx.setTransform(1, 0, 0, 1, 0, 0);
+    mCtx.font = `800 ${testSize}px "Syne", sans-serif`;
+    const unitW = mCtx.measureText("SanderSax").width || 620;
+
+    // Target ~96% of gutter-to-gutter width on mobile, capped nicely on wide desktop
+    const targetFill = vw < 640 ? 0.96 : 0.88;
+    const idealFs = Math.min(118, (maxTextW * targetFill / unitW) * testSize);
+    measuredFontSize = Math.max(24, idealFs);
+    wordmark.style.fontSize = `${measuredFontSize.toFixed(1)}px`;
+
+    const mRect = masthead.getBoundingClientRect();
+    const wRect = wordmark.getBoundingClientRect();
+    dprLogo = Math.min(window.devicePixelRatio || 1, 2);
+    lw = Math.max(1, Math.round(mRect.width));
+    lh = Math.max(1, Math.round(mRect.height));
+
+    logoCanvas.width = Math.round(lw * dprLogo);
+    logoCanvas.height = Math.round(lh * dprLogo);
+    maskCanvas.width = logoCanvas.width;
+    maskCanvas.height = logoCanvas.height;
+
+    textCenterX = lw * 0.5;
+    textCenterY = (wRect.top - mRect.top) + wRect.height * 0.52;
+  }
+
+  // Fine horizontal darkroom light-traces behind the wordmark
+  const streaks = Array.from({ length: 22 }, (_, i) => ({
+    y: 0.10 + (i / 21) * 0.80,
+    speed: 0.00014 + (i % 6) * 0.000075,
+    phase: i * 1.43,
+    len: 0.18 + (i % 4) * 0.13,
+    alpha: 0.08 + (i % 3) * 0.045,
+    amp: 1.4 + (i % 4) * 0.7
+  }));
+
+  function renderLogo(t) {
+    if (!lw || !lh) return;
+    lCtx.setTransform(dprLogo, 0, 0, dprLogo, 0, 0);
+    lCtx.clearRect(0, 0, lw, lh);
+
+    const [r1, g1, b1] = state.c1;
+    const [r2, g2, b2] = state.c2;
+    const [r3, g3, b3] = state.c3;
+
+    // A. BEHIND THE LOGO: Soft feathered darkroom optical glow (no hard box edges)
+    const shiftX = lw * (0.5 + Math.sin(t * 0.00042) * 0.16 + (state.pointerX - 0.5) * 0.12);
+    const vertFade = lCtx.createLinearGradient(0, 0, 0, lh);
+    vertFade.addColorStop(0, "rgba(0,0,0,0)");
+    vertFade.addColorStop(0.45, `rgba(${r1|0},${g1|0},${b1|0},0.18)`);
+    vertFade.addColorStop(0.58, `rgba(${r2|0},${g2|0},${b2|0},0.14)`);
+    vertFade.addColorStop(1, "rgba(0,0,0,0)");
+    lCtx.fillStyle = vertFade;
+    lCtx.fillRect(0, 0, lw, lh);
+
+    // Subtle horizontal drifting exposure wave behind letters (feathered top & bottom, zero box edges)
+    const waveSpan = Math.min(lw * 0.78, 960);
+    lCtx.save();
+    lCtx.globalCompositeOperation = "screen";
+    const rad = lCtx.createRadialGradient(
+      shiftX, textCenterY, 0,
+      shiftX, textCenterY, waveSpan * 0.5
+    );
+    rad.addColorStop(0, `rgba(${r2|0},${g2|0},${b2|0},0.16)`);
+    rad.addColorStop(0.55, `rgba(${r1|0},${g1|0},${b1|0},0.07)`);
+    rad.addColorStop(1, "rgba(0,0,0,0)");
+    lCtx.save();
+    lCtx.translate(shiftX, textCenterY);
+    lCtx.scale(1, Math.max(0.22, (lh * 0.48) / (waveSpan * 0.5)));
+    lCtx.translate(-shiftX, -textCenterY);
+    lCtx.fillStyle = rad;
+    lCtx.fillRect(0, 0, lw, lh);
+    lCtx.restore();
+    lCtx.restore();
+
+    // Living horizontal light-filaments gliding smoothly behind SanderSax
+    for (let i = 0; i < streaks.length; i++) {
+      const s = streaks[i];
+      const y = s.y * lh + Math.sin(t * 0.0009 + s.phase) * s.amp;
+      const xNorm = ((t * s.speed + s.phase) % 1.45) - 0.22;
+      const segW = lw * s.len;
+      const x0 = xNorm * lw - segW * 0.5;
+      const breath = 0.62 + 0.38 * Math.sin(t * 0.0013 + s.phase * 1.9);
+      const cr = i % 2 === 0 ? r2 : r1;
+      const cg = i % 2 === 0 ? g2 : g1;
+      const cb = i % 2 === 0 ? b2 : b1;
+      const lg = lCtx.createLinearGradient(x0, y, x0 + segW, y);
+      lg.addColorStop(0, "rgba(0,0,0,0)");
+      lg.addColorStop(0.5, `rgba(${cr|0},${cg|0},${cb|0},${(s.alpha * breath * 1.7).toFixed(4)})`);
+      lg.addColorStop(1, "rgba(0,0,0,0)");
+      lCtx.fillStyle = lg;
+      lCtx.fillRect(x0, y, segW, i % 4 === 0 ? 1.5 : 1);
+    }
+
+    // Quiet continuous analog signal wave threading gently behind the letters
+    lCtx.save();
+    lCtx.beginPath();
+    const waveY = textCenterY + measuredFontSize * 0.04;
+    const steps = 64;
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      const x = u * lw;
+      const env = Math.sin(u * Math.PI);
+      const y = waveY
+        + Math.sin(u * 11 + t * 0.0014) * (measuredFontSize * 0.13) * env
+        + Math.cos(u * 23 - t * 0.0011) * (measuredFontSize * 0.05) * env;
+      if (i === 0) lCtx.moveTo(x, y);
+      else lCtx.lineTo(x, y);
+    }
+    lCtx.strokeStyle = `rgba(${r2|0},${g2|0},${b2|0},0.26)`;
+    lCtx.lineWidth = 1.25;
+    lCtx.stroke();
+    lCtx.restore();
+
+    if (!fontReady) return;
+
+    // B. INSIDE THE LETTERS OF "SanderSax":
+    //    Step 1: Draw crisp Syne 800 silhouette
+    mCtx.setTransform(dprLogo, 0, 0, dprLogo, 0, 0);
+    mCtx.clearRect(0, 0, lw, lh);
+    mCtx.globalCompositeOperation = "source-over";
+    mCtx.font = `800 ${measuredFontSize}px "Syne", sans-serif`;
+    mCtx.textAlign = "center";
+    mCtx.textBaseline = "middle";
+    mCtx.fillStyle = "#ffffff";
+    mCtx.fillText("SanderSax", textCenterX, textCenterY);
+
+    //    Step 2: Lock base fill inside letterforms with source-in
+    mCtx.globalCompositeOperation = "source-in";
+    const baseInk = mCtx.createLinearGradient(
+      0, textCenterY - measuredFontSize * 0.52,
+      0, textCenterY + measuredFontSize * 0.52
+    );
+    baseInk.addColorStop(0, "#f6f1e8");
+    baseInk.addColorStop(0.55, "#dfd7c9");
+    baseInk.addColorStop(1, "#afa494");
+    mCtx.fillStyle = baseInk;
+    mCtx.fillRect(0, 0, lw, lh);
+
+    //    Step 3: Switch to source-atop so ALL living internal light layers keep letter opacity intact!
+    mCtx.globalCompositeOperation = "source-atop";
+
+    // Flowing darkroom pigment ribbon 1 (warm album hue sweeping diagonally through strokes)
+    const p1 = t * 0.00058;
+    const sx1 = lw * (0.5 + 0.36 * Math.sin(p1));
+    const gIn1 = mCtx.createLinearGradient(
+      sx1 - lw * 0.34, textCenterY - measuredFontSize * 0.45,
+      sx1 + lw * 0.34, textCenterY + measuredFontSize * 0.45
+    );
+    gIn1.addColorStop(0, "rgba(0,0,0,0)");
+    gIn1.addColorStop(0.28, `rgba(${r1|0},${g1|0},${b1|0},0.82)`);
+    gIn1.addColorStop(0.52, `rgba(${Math.min(255, (r2 + 36)|0)},${Math.min(255, (g2 + 32)|0)},${Math.min(255, (b2 + 24)|0)},0.92)`);
+    gIn1.addColorStop(0.76, `rgba(${r1|0},${g1|0},${b1|0},0.65)`);
+    gIn1.addColorStop(1, "rgba(0,0,0,0)");
+    mCtx.fillStyle = gIn1;
+    mCtx.fillRect(0, 0, lw, lh);
+
+    // Counter-drifting molten highlight ribbon 2
+    const p2 = t * -0.00041 + 2.1;
+    const sx2 = lw * (0.5 + 0.32 * Math.cos(p2));
+    const gIn2 = mCtx.createLinearGradient(
+      sx2 - lw * 0.24, textCenterY + measuredFontSize * 0.4,
+      sx2 + lw * 0.24, textCenterY - measuredFontSize * 0.4
+    );
+    gIn2.addColorStop(0, "rgba(0,0,0,0)");
+    gIn2.addColorStop(0.45, `rgba(${r3|0},${g3|0},${b3|0},0.42)`);
+    gIn2.addColorStop(0.56, "rgba(255,250,242,0.72)");
+    gIn2.addColorStop(1, "rgba(0,0,0,0)");
+    mCtx.fillStyle = gIn2;
+    mCtx.fillRect(0, 0, lw, lh);
+
+    // Subtle living darkroom horizon wave inside the thick Syne strokes
+    mCtx.save();
+    mCtx.beginPath();
+    for (let i = 0; i <= 48; i++) {
+      const u = i / 48;
+      const x = u * lw;
+      const y = textCenterY + Math.sin(u * 9 - t * 0.0012) * (measuredFontSize * 0.14);
+      if (i === 0) mCtx.moveTo(x, y);
+      else mCtx.lineTo(x, y);
+    }
+    mCtx.lineTo(lw, lh);
+    mCtx.lineTo(0, lh);
+    mCtx.closePath();
+    mCtx.fillStyle = `rgba(${(r1 * 0.35)|0},${(g1 * 0.35)|0},${(b1 * 0.35)|0},0.34)`;
+    mCtx.fill();
+    mCtx.restore();
+
+    // Fine internal horizontal optical scan-lines drifting slowly upward inside the letters
+    const step = Math.max(3, Math.round(measuredFontSize * 0.055));
+    const off = (t * 0.011) % step;
+    mCtx.fillStyle = "rgba(16, 13, 12, 0.20)";
+    for (let y = textCenterY - measuredFontSize * 0.65 + off; y < textCenterY + measuredFontSize * 0.65; y += step) {
+      mCtx.fillRect(0, y, lw, 1);
+    }
+
+    // Traveling warm white specular light-slit gliding across the letters
+    const slitX = ((t * 0.055) % (lw * 1.45)) - lw * 0.22;
+    const slitGrad = mCtx.createLinearGradient(slitX - 44, 0, slitX + 44, 0);
+    slitGrad.addColorStop(0, "rgba(255,252,246,0)");
+    slitGrad.addColorStop(0.5, "rgba(255,252,246,0.52)");
+    slitGrad.addColorStop(1, "rgba(255,252,246,0)");
+    mCtx.fillStyle = slitGrad;
+    mCtx.fillRect(slitX - 44, textCenterY - measuredFontSize * 0.65, 88, measuredFontSize * 1.3);
+
+    // Composite the living letterforms onto the masthead stage with quiet warm depth
+    lCtx.save();
+    lCtx.shadowColor = `rgba(${r1|0},${g1|0},${b1|0},0.45)`;
+    lCtx.shadowBlur = Math.max(12, measuredFontSize * 0.22);
+    lCtx.shadowOffsetY = 2;
+    lCtx.drawImage(maskCanvas, 0, 0, lw, lh);
+    lCtx.restore();
+
+    // Razor-thin luminous rim so letterforms stay crisp at every phase
+    lCtx.save();
+    lCtx.font = `800 ${measuredFontSize}px "Syne", sans-serif`;
+    lCtx.textAlign = "center";
+    lCtx.textBaseline = "middle";
+    lCtx.lineWidth = 0.75;
+    lCtx.strokeStyle = "rgba(248, 243, 234, 0.30)";
+    lCtx.strokeText("SanderSax", textCenterX, textCenterY);
+    lCtx.restore();
+  }
+
+  function lerpArr(cur, dst, amt) {
+    cur[0] += (dst[0] - cur[0]) * amt;
+    cur[1] += (dst[1] - cur[1]) * amt;
+    cur[2] += (dst[2] - cur[2]) * amt;
+  }
+
+  let rafId = 0, lastT = -1e9, logoOn = true;
+  new IntersectionObserver(es => { logoOn = es[0].isIntersecting; }).observe(document.getElementById("logo-stage"));
+  function tick(t) {
+    if (!document.hidden && t - lastT >= 32) {
+      lastT = t;
+      lerpArr(state.c1, state.target.c1, 0.045);
+      lerpArr(state.c2, state.target.c2, 0.045);
+      lerpArr(state.c3, state.target.c3, 0.045);
+      renderRoom(t);
+      if (logoOn) renderLogo(t);
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function handleResize() {
+    resizeRoom();
+    measureWordmark();
+    renderRoom(performance.now());
+    renderLogo(performance.now());
+  }
+
+  window.addEventListener("resize", handleResize);
+
+  resizeRoom();
+  updateScrollState();
+
+  const start = () => {
+    fontReady = true;
+    wordmark.classList.add("canvas-live");
+    measureWordmark();
+    if (reduced) {
+      renderRoom(1800);
+      renderLogo(1800);
+    } else {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(tick);
+    }
+  };
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(start);
+  } else {
+    start();
+  }
+})();
+</script>
+</body>
+</html>
