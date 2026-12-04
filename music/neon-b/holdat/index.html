@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HOLDAT!, SanderSax</title>
+<meta name="description" content="HOLDAT! by SanderSax. Listen on Spotify, Apple Music, YouTube Music, Amazon Music, TIDAL, Deezer, Anghami, Boomplay and iHeartRadio.">
+<meta name="theme-color" content="#171110">
+<link rel="icon" href="../../holdat/cover-720.webp">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/syne/Syne-Variable.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/satoshi/Satoshi-Variable.woff2" crossorigin>
+<link rel="preload" as="image" href="../../holdat/cover-1080.webp" imagesrcset="../../holdat/cover-720.webp 720w, ../../holdat/cover-1080.webp 1080w" imagesizes="(min-width:960px) 460px, calc(100vw - 32px)">
+<style>
+@font-face {
+  font-family: "Syne";
+  src: url("../fonts/syne/Syne-Variable.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("../fonts/satoshi/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ground: #171110;
+  --ground2: #201715;
+  --surface: rgba(33, 24, 22, 0.72);
+  --surface-hover: rgba(49, 35, 31, 0.88);
+  --ink: #f3ede6;
+  --ink-soft: #c2b6aa;
+  --accent: #dfa96a;
+  --accent-soft: #b87166;
+  --lead-bg: #dfa96a;
+  --lead-hover: #ebb87b;
+  --lead-ink: #18110e;
+  --rule: rgba(243, 237, 230, 0.14);
+  --rule-strong: rgba(223, 169, 106, 0.44);
+  --gutter: 16px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--ground);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: "Satoshi", sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+ul, ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+#room-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+/* =========================================================
+   TOP BAR: Plan B Syne chrome mark + calm hub return
+   ========================================================= */
+.topbar {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  border-bottom: 1px solid var(--rule);
+}
+
+.topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.22rem, 4.8vw, 1.7rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background: linear-gradient(102deg, #f5efe6 0%, #e7b878 36%, #c87b6f 62%, #f5efe6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: opacity 0.25s ease;
+}
+
+.hub-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 2px;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brand-back:hover {
+    opacity: 0.86;
+  }
+  .hub-back:hover {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+}
+
+/* =========================================================
+   MAIN EXHIBITION LAYOUT
+   ========================================================= */
+.page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px var(--gutter) 56px;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+}
+
+
+.cover-stage {
+  position: relative;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.cover-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -14px;
+  background: linear-gradient(180deg, rgba(190, 108, 84, 0.18) 0%, rgba(0, 0, 0, 0) 86%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cover-frame {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  background: var(--ground2);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.58);
+}
+
+.cover-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+
+.details {
+  min-width: 0;
+}
+
+.record-title {
+  margin: 0;
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.35rem, 12.2vw, 4.65rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.record-by {
+  margin: 12px 0 0;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 400;
+  font-size: 0.96rem;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.record-by strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Primary Spotify Action */
+.lead-wrap {
+  margin-top: 22px;
+}
+
+.lead-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 20px;
+  background: var(--lead-bg);
+  color: var(--lead-ink);
+  font-family: "Syne", sans-serif;
+  font-weight: 700;
+  font-size: 1.08rem;
+  letter-spacing: -0.015em;
+  touch-action: manipulation;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.lead-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  flex: none;
+}
+
+.lead-btn:active {
+  transform: scale(0.99);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lead-btn:hover {
+    background: var(--lead-hover);
+  }
+}
+
+/* Secondary Streaming Services */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.services-grid li {
+  min-width: 0;
+}
+
+.services-grid li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.svc-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 13px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  font-size: 0.94rem;
+  line-height: 1.2;
+  touch-action: manipulation;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.svc-link svg {
+  width: 17px;
+  height: 17px;
+  fill: var(--accent);
+  flex: none;
+  transition: fill 0.25s ease;
+}
+
+.services-grid li:nth-child(even) .svc-link svg {
+  fill: var(--accent-soft);
+}
+
+.svc-link span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .svc-link:hover {
+    background: var(--surface-hover);
+    border-color: var(--rule-strong);
+    color: #ffffff;
+  }
+  .svc-link:hover svg {
+    fill: var(--ink);
+  }
+}
+
+/* Album Tracklist */
+.tracks-block {
+  margin-top: 30px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.tracks-list li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.track-link {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  min-height: 46px;
+  padding: 11px 4px;
+  color: var(--ink);
+  font-family: "Satoshi", sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.3;
+  touch-action: manipulation;
+  transition: color 0.22s ease, background-color 0.22s ease;
+}
+
+.track-num {
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.track-name {
+  min-width: 0;
+  font-weight: 500;
+  overflow-wrap: break-word;
+}
+
+.track-feat {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.track-dur {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .track-link:hover {
+    background: var(--surface);
+    color: #ffffff;
+  }
+  .track-link:hover .track-num {
+    color: var(--accent);
+  }
+}
+
+/* Buy Links */
+.buy-row {
+  margin: 22px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+}
+
+.buy-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 2px;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color 0.22s ease, text-decoration-color 0.22s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .buy-link:hover {
+    color: #ffffff;
+    text-decoration-color: var(--ink);
+  }
+}
+
+/* Footer: Follow + Hub return */
+.footer {
+  margin-top: 38px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.follow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+
+.follow a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: color 0.22s ease;
+}
+
+.follow svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.footer-back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  font-family: "Syne", sans-serif;
+  font-weight: 700;
+  font-size: 0.94rem;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  border-bottom: 1px solid var(--accent);
+  transition: color 0.22s ease, border-color 0.22s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .follow a:hover {
+    color: var(--ink);
+  }
+  .follow a:hover svg {
+    fill: var(--accent);
+  }
+  .footer-back:hover {
+    color: #ffffff;
+    border-bottom-color: var(--ink);
+  }
+}
+
+/* =========================================================
+   TABLET (640px - 959px)
+   ========================================================= */
+@media (min-width: 640px) {
+  :root {
+    --gutter: 32px;
+  }
+  .page {
+    padding: 36px var(--gutter) 68px;
+  }
+  .cover-stage {
+    max-width: 520px;
+  }
+  .services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .services-grid.services-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .services-grid li:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+
+/* =========================================================
+   DESKTOP (960px+, designed for 1440px)
+   ========================================================= */
+@media (min-width: 960px) {
+  :root {
+    --gutter: 48px;
+  }
+  .topbar-inner {
+    padding: 16px var(--gutter);
+  }
+  .page {
+    padding: 52px var(--gutter) 84px;
+  }
+  .stage {
+    grid-template-columns: minmax(360px, 460px) minmax(0, 1fr);
+    gap: 0 72px;
+    align-items: start;
+  }
+  .cover-stage {
+    max-width: none;
+    position: sticky;
+    top: 44px;
+  }
+  .record-title {
+    margin-top: 2px;
+  }
+  .lead-wrap {
+    margin-top: 28px;
+  }
+  .lead-btn {
+    min-height: 58px;
+    font-size: 1.14rem;
+  }
+  .services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .services-grid.services-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svc-link {
+    min-height: 50px;
+    padding: 0 15px;
+    font-size: 0.96rem;
+  }
+  .tracks-block {
+    margin-top: 34px;
+  }
+  .footer {
+    margin-top: 46px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .cover-frame::before {
+    animation: none !important;
+    opacity: 0.86;
+    transform: none;
+  }
+}
+
+@view-transition {
+  navigation: auto;
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-spotify" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></symbol>
+  <symbol id="i-applemusic" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M23.994 6.124a9.23 9.23 0 00-.24-2.19c-.317-1.31-1.062-2.31-2.18-3.043a5.022 5.022 0 00-1.877-.726 10.496 10.496 0 00-1.564-.15c-.04-.003-.083-.01-.124-.013H5.986c-.152.01-.303.017-.455.026-.747.043-1.49.123-2.193.4-1.336.53-2.3 1.452-2.865 2.78-.192.448-.292.925-.363 1.408-.056.392-.088.785-.1 1.18 0 .032-.007.062-.01.093v12.223c.01.14.017.283.027.424.05.815.154 1.624.497 2.373.65 1.42 1.738 2.353 3.234 2.801.42.127.856.187 1.293.228.555.053 1.11.06 1.667.06h11.03a12.5 12.5 0 001.57-.1c.822-.106 1.596-.35 2.295-.81a5.046 5.046 0 001.88-2.207c.186-.42.293-.87.37-1.324.113-.675.138-1.358.137-2.04-.002-3.8 0-7.595-.003-11.393zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.157-1.07.173-.95.045-1.773-.6-1.943-1.536a1.88 1.88 0 011.038-2.022c.323-.16.67-.25 1.018-.324.378-.082.758-.153 1.134-.24.274-.063.457-.23.51-.516a.904.904 0 00.02-.193c0-1.815 0-3.63-.002-5.443a.725.725 0 00-.026-.185c-.04-.15-.15-.243-.304-.234-.16.01-.318.035-.475.066-.76.15-1.52.303-2.28.456l-2.325.47-1.374.278c-.016.003-.032.01-.048.013-.277.077-.377.203-.39.49-.002.042 0 .086 0 .13-.002 2.602 0 5.204-.003 7.805 0 .42-.047.836-.215 1.227-.278.64-.77 1.04-1.434 1.233-.35.1-.71.16-1.075.172-.96.036-1.755-.6-1.92-1.544-.14-.812.23-1.685 1.154-2.075.357-.15.73-.232 1.108-.31.287-.06.575-.116.86-.177.383-.083.583-.323.6-.714v-.15c0-2.96 0-5.922.002-8.882 0-.123.013-.25.042-.37.07-.285.273-.448.546-.518.255-.066.515-.112.774-.165.733-.15 1.466-.296 2.2-.444l2.27-.46c.67-.134 1.34-.27 2.01-.403.22-.043.442-.088.663-.106.31-.025.523.17.554.482.008.073.012.148.012.223.002 1.91.002 3.822 0 5.732z"/></symbol>
+  <symbol id="i-youtubemusic" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228s6.228-2.796 6.228-6.228S15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+  <symbol id="i-amazon" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 01-10.951-.577 17.88 17.88 0 01-5.43-3.35c-.1-.074-.151-.15-.151-.22 0-.047.021-.09.051-.13zm6.565-6.218c0-1.005.247-1.863.743-2.577.495-.71 1.17-1.25 2.04-1.615.796-.335 1.756-.575 2.912-.72.39-.046 1.033-.103 1.92-.174v-.37c0-.93-.105-1.558-.3-1.875-.302-.43-.78-.65-1.44-.65h-.182c-.48.046-.896.196-1.246.46-.35.27-.575.63-.675 1.096-.06.3-.206.465-.435.51l-2.52-.315c-.248-.06-.372-.18-.372-.39 0-.046.007-.09.022-.15.247-1.29.855-2.25 1.82-2.88.976-.616 2.1-.975 3.39-1.05h.54c1.65 0 2.957.434 3.888 1.29.135.15.27.3.405.48.12.165.224.314.283.45.075.134.15.33.195.57.06.254.105.42.135.51.03.104.062.3.076.615.01.313.02.493.02.553v5.28c0 .376.06.72.165 1.036.105.313.21.54.315.674l.51.674c.09.136.136.256.136.36 0 .12-.06.226-.18.314-1.2 1.05-1.86 1.62-1.963 1.71-.165.135-.375.15-.63.045a6.062 6.062 0 01-.526-.496l-.31-.347a9.391 9.391 0 01-.317-.42l-.3-.435c-.81.886-1.603 1.44-2.4 1.665-.494.15-1.093.227-1.83.227-1.11 0-2.04-.343-2.76-1.034-.72-.69-1.08-1.665-1.08-2.94l-.05-.076zm3.753-.438c0 .566.14 1.02.425 1.364.285.34.675.512 1.155.512.045 0 .106-.007.195-.02.09-.016.134-.023.166-.023.614-.16 1.08-.553 1.424-1.178.165-.28.285-.58.36-.91.09-.32.12-.59.135-.8.015-.195.015-.54.015-1.005v-.54c-.84 0-1.484.06-1.92.18-1.275.36-1.92 1.17-1.92 2.43l-.035-.02zm9.162 7.027c.03-.06.075-.11.132-.17.362-.243.714-.41 1.05-.5a8.094 8.094 0 011.612-.24c.14-.012.28 0 .41.03.65.06 1.05.168 1.172.33.063.09.099.228.099.39v.15c0 .51-.149 1.11-.424 1.8-.278.69-.664 1.248-1.156 1.68-.073.06-.14.09-.197.09-.03 0-.06 0-.09-.012-.09-.044-.107-.12-.064-.24.54-1.26.806-2.143.806-2.64 0-.15-.03-.27-.087-.344-.145-.166-.55-.257-1.224-.257-.243 0-.533.016-.87.046-.363.045-.7.09-1 .135-.09 0-.148-.014-.18-.044-.03-.03-.036-.047-.02-.077 0-.017.006-.03.02-.063v-.06z"/></symbol>
+  <symbol id="i-tidal" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.012 3.992L8.008 7.996 4.004 3.992 0 7.996 4.004 12l4.004-4.004L12.012 12l-4.004 4.004 4.004 4.004 4.004-4.004L12.012 12l4.004-4.004-4.004-4.004zM16.042 7.996l3.979-3.979L24 7.996l-3.979 3.979z"/></symbol>
+  <symbol id="i-deezer" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M18.81 4.16v3.03H24V4.16h-5.19zM6.27 8.38v3.027h5.189V8.38h-5.19zm12.54 0v3.027H24V8.38h-5.19zM6.27 12.594v3.027h5.189v-3.027h-5.19zm6.271 0v3.027h5.19v-3.027h-5.19zm6.27 0v3.027H24v-3.027h-5.19zM0 16.81v3.029h5.19v-3.03H0zm6.27 0v3.029h5.189v-3.03h-5.19zm6.271 0v3.029h5.19v-3.03h-5.19zm6.27 0v3.029H24v-3.03h-5.19Z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm0 2a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM9.5 7.2v9.6l7.4-4.8z"/></symbol>
+  <symbol id="i-iheartradio" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4.403 21.983c.597 0 1.023-.306 1.023-.817v-.012c0-.489-.375-.784-1.017-.784H3.182v1.613zm-1.67-1.8c0-.125.102-.228.221-.228h1.489c.488 0 .88.148 1.13.398.193.193.307.472.307.784v.011c0 .654-.443 1.034-1.062 1.154l.988 1.272c.046.051.074.102.074.164 0 .12-.114.222-.227.222-.091 0-.16-.05-.21-.12l-1.12-1.453H3.183v1.346a.228.228 0 01-.228.227.227.227 0 01-.221-.227v-3.55m6.674 2.29l-.914-2.035-.915 2.034zm-2.812 1.164l1.614-3.528c.056-.125.142-.2.284-.2h.022c.137 0 .228.075.279.2l1.613 3.522a.31.31 0 01.029.113c0 .12-.097.216-.216.216-.108 0-.182-.074-.222-.165l-.415-.914H7.402l-.415.926c-.04.097-.113.153-.216.153a.204.204 0 01-.204-.204.26.26 0 01.028-.12m6.078-.118c1.005 0 1.647-.682 1.647-1.563v-.011c0-.88-.642-1.574-1.647-1.574h-.932v3.148zm-1.38-3.335c0-.125.102-.228.221-.228h1.16c1.249 0 2.112.858 2.112 1.977v.012c0 1.119-.863 1.988-2.113 1.988h-1.159a.226.226 0 01-.221-.227v-3.522m4.481-.029c0-.124.103-.227.222-.227.125 0 .227.103.227.227v3.579a.228.228 0 01-.227.227.227.227 0 01-.222-.227v-3.579m5.027 1.801v-.011c0-.904-.659-1.642-1.568-1.642s-1.556.727-1.556 1.63v.012c0 .903.659 1.642 1.567 1.642.91 0 1.557-.728 1.557-1.631zm-3.59 0v-.011c0-1.097.824-2.057 2.033-2.057 1.21 0 2.023.949 2.023 2.045v.012c0 1.096-.824 2.056-2.034 2.056s-2.022-.949-2.022-2.045m2.03-17.192c0 1.397-.754 2.773-2.242 4.092a.345.345 0 01-.458-.517c1.333-1.182 2.01-2.385 2.01-3.575v-.016c0-.966-.606-2.103-1.38-2.588a.345.345 0 11.367-.586c.97.61 1.703 1.974 1.703 3.174zM14.76 7.677a.345.345 0 11-.337-.602c.799-.448 1.336-1.318 1.339-2.167a2.096 2.096 0 00-1.124-1.855.345.345 0 11.321-.611 2.785 2.785 0 011.493 2.46v.011c-.004 1.09-.683 2.199-1.692 2.764zm-2.772-1.015a1.498 1.498 0 11.001-2.997 1.498 1.498 0 01-.001 2.997zm-2.303.882a.345.345 0 01-.47.133c-1.009-.565-1.688-1.674-1.692-2.764v-.01a2.785 2.785 0 011.493-2.461.346.346 0 01.321.611 2.096 2.096 0 00-1.124 1.855c.003.849.54 1.719 1.34 2.166a.345.345 0 01.132.47zM7.464 8.825a.344.344 0 01-.488.03C5.49 7.536 4.734 6.16 4.734 4.763v-.016c0-1.2.732-2.564 1.703-3.174a.346.346 0 01.367.586c-.774.485-1.38 1.622-1.38 2.588v.016c0 1.19.677 2.393 2.01 3.575a.345.345 0 01.03.487zM16.152 0c-1.727 0-3.27.915-4.164 2.252C11.094.915 9.55 0 7.823 0A4.982 4.982 0 002.84 4.983c0 1.746 1.106 3.005 2.261 4.17l4.518 4.272a.371.371 0 00.626-.27V9.827c0-.963.78-1.743 1.743-1.745a1.745 1.745 0 011.742 1.745v3.328c0 .326.39.493.626.27l4.518-4.272c1.155-1.165 2.261-2.424 2.261-4.17A4.982 4.982 0 0016.152 0M4.582 14.766h1.194v1.612h1.532v-1.612H8.5v4.307H7.308v-1.637H5.776v1.637H4.582v-4.307m6.527 2.353a.563.563 0 00-.578-.587c-.308 0-.55.238-.578.587zm-2.264.305v-.012c0-.972.696-1.741 1.68-1.741 1.15 0 1.68.842 1.68 1.82 0 .075 0 .16-.007.24H9.971c.093.364.357.549.72.549.277 0 .498-.105.738-.34l.647.536c-.32.406-.782.677-1.447.677-1.045 0-1.784-.695-1.784-1.729m7.29-1.68h1.17v.67c.19-.454.498-.75 1.051-.725v1.23h-.098c-.609 0-.954.351-.954 1.12v1.034h-1.168v-3.329m2.95 2.295v-1.353h-.393v-.942h.393v-.842h1.17v.842h.775v.942h-.775v1.126c0 .234.105.332.32.332.153 0 .301-.043.442-.11v.916c-.209.117-.485.19-.812.19-.7 0-1.12-.307-1.12-1.1m-15.65-3.584a.62.62 0 100 1.24.62.62 0 000-1.24m10.502 3.952c-.303.013-.483-.161-.483-.371 0-.203.16-.307.454-.307h.667v.036c-.004.137-.06.617-.638.642zm1.746-1.008c0-1.033-.739-1.729-1.784-1.729-.665 0-1.126.271-1.447.677l.647.536c.24-.234.461-.34.738-.34.359 0 .621.182.716.537l.001.025-.77.003c-.956.013-1.458.37-1.458 1.045 0 .65.464.999 1.262.999.432 0 .764-.17.987-.401v.32h1.106v-1.628l.002-.032V17.4M3.458 15.99h-.043a.61.61 0 00-.61.61v2.474h1.263v-2.474a.61.61 0 00-.61-.61"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+</svg>
+
+<canvas id="room-canvas" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-back" href="../index.html" aria-label="SanderSax hub">SanderSax</a>
+    <a class="hub-back" href="../index.html">All releases</a>
+  </div>
+</header>
+
+<main class="page">
+  <div class="stage">
+    <div class="cover-stage">
+      <figure class="cover-frame" id="cover-frame">
+        <img src="../../holdat/cover-1080.webp" srcset="../../holdat/cover-720.webp 720w, ../../holdat/cover-1080.webp 1080w" sizes="(min-width:960px) 460px, calc(100vw - 32px)" width="1080" height="1080" alt="HOLDAT! cover, SanderSax holding white orchids against a brick wall with masks and a gold ornament" fetchpriority="high" decoding="async">
+      </figure>
+    </div>
+
+    <div class="details">
+      <h1 class="record-title">HOLDAT!</h1>
+      <p class="record-by"><strong>SanderSax</strong>, 2 October 2026</p>
+
+      <div class="lead-wrap">
+        <a class="lead-btn" href="https://open.spotify.com/album/2E9YnAnBStDGYa9sSO6QCh" aria-label="Listen to HOLDAT! on Spotify"><svg aria-hidden="true" focusable="false"><use href="#i-spotify"/></svg><span>Spotify</span></a>
+      </div>
+
+      <ul class="services-grid" aria-label="Streaming services">
+        <li><a class="svc-link" href="https://music.apple.com/us/album/holdat/6818808817" aria-label="Listen to HOLDAT! on Apple Music"><svg aria-hidden="true" focusable="false"><use href="#i-applemusic"/></svg><span>Apple Music</span></a></li>
+        <li><a class="svc-link" href="https://music.youtube.com/playlist?list=OLAK5uy_nzLSriU8zJoQuCspM1D_rDyxQ5zC_Wff4" aria-label="Listen to HOLDAT! on YouTube Music"><svg aria-hidden="true" focusable="false"><use href="#i-youtubemusic"/></svg><span>YouTube Music</span></a></li>
+        <li><a class="svc-link" href="https://www.youtube.com/playlist?list=OLAK5uy_nzLSriU8zJoQuCspM1D_rDyxQ5zC_Wff4" aria-label="Watch HOLDAT! on YouTube"><svg aria-hidden="true" focusable="false"><use href="#i-youtube"/></svg><span>YouTube</span></a></li>
+        <li><a class="svc-link" href="https://music.amazon.com/albums/B0HLTY6WQZ" aria-label="Listen to HOLDAT! on Amazon Music"><svg aria-hidden="true" focusable="false"><use href="#i-amazon"/></svg><span>Amazon Music</span></a></li>
+        <li><a class="svc-link" href="https://tidal.com/album/566684767" aria-label="Listen to HOLDAT! on TIDAL"><svg aria-hidden="true" focusable="false"><use href="#i-tidal"/></svg><span>TIDAL</span></a></li>
+        <li><a class="svc-link" href="https://www.deezer.com/album/1112355592" aria-label="Listen to HOLDAT! on Deezer"><svg aria-hidden="true" focusable="false"><use href="#i-deezer"/></svg><span>Deezer</span></a></li>
+        <li><a class="svc-link" href="https://play.anghami.com/album/1101354655" aria-label="Listen to HOLDAT! on Anghami"><svg aria-hidden="true" focusable="false"><use href="#i-note"/></svg><span>Anghami</span></a></li>
+        <li><a class="svc-link" href="https://www.boomplay.com/albums/EQVxO4Dww0VGif54DwYGFnr1" aria-label="Listen to HOLDAT! on Boomplay"><svg aria-hidden="true" focusable="false"><use href="#i-note"/></svg><span>Boomplay</span></a></li>
+        <li><a class="svc-link" href="https://www.iheart.com/artist/sandersax-33520732/albums/holdat-437271312/" aria-label="Listen to HOLDAT! on iHeartRadio"><svg aria-hidden="true" focusable="false"><use href="#i-iheartradio"/></svg><span>iHeartRadio</span></a></li>
+      </ul>
+      
+      <section class="tracks-block" aria-label="Tracklist">
+        <ol class="tracks-list">
+          <li><a class="track-link" href="https://open.spotify.com/track/4O5dMBLjPsDa0R0adyeW6d"><span class="track-num">1</span><span class="track-name">wish that i !DID!</span><span class="track-dur">3:21</span></a></li>
+          <li><a class="track-link" href="https://open.spotify.com/track/76UI2Snx6WQnnJvv4BN2Yh"><span class="track-num">2</span><span class="track-name">a different line</span><span class="track-dur">3:13</span></a></li>
+          <li><a class="track-link" href="https://open.spotify.com/track/44FhWKbScKpM6HGPIxpbZe"><span class="track-num">3</span><span class="track-name">!PROBLEMATICS!</span><span class="track-dur">2:04</span></a></li>
+          <li><a class="track-link" href="https://open.spotify.com/track/0C0tz9yIQeJA1oGY5qMc9D"><span class="track-num">4</span><span class="track-name">Past Midnight</span><span class="track-dur">3:43</span></a></li>
+          <li><a class="track-link" href="https://open.spotify.com/track/5aslVfxiVJBLixL97PSmUv"><span class="track-num">5</span><span class="track-name">psych ward !SKIT!</span><span class="track-dur">0:37</span></a></li>
+          <li><a class="track-link" href="https://open.spotify.com/track/5mDB0Mq99kDsooj0r5jeo5"><span class="track-num">6</span><span class="track-name">unpreserved</span><span class="track-dur">2:27</span></a></li>
+          <li><a class="track-link" href="https://open.spotify.com/track/7COPh9pJlPFuVTq90QIayo"><span class="track-num">7</span><span class="track-name">Insane !GRAC!</span><span class="track-dur">2:35</span></a></li>
+          <li><a class="track-link" href="https://open.spotify.com/track/1527goCw8C6RIcKPr9QE12"><span class="track-num">8</span><span class="track-name">SALUT!</span><span class="track-dur">2:29</span></a></li>
+          <li><a class="track-link" href="https://open.spotify.com/track/5krg41nEkJ8cLb2NcuEl4M"><span class="track-num">9</span><span class="track-name">Patina !AGE!</span><span class="track-dur">3:15</span></a></li>
+          <li><a class="track-link" href="https://open.spotify.com/track/6QeUqXr70F1Ola7hd684Or"><span class="track-num">10</span><span class="track-name">Commas! and Dots!</span><span class="track-dur">2:42</span></a></li>
+        </ol>
+      </section>
+      <p class="buy-row"><span>Buy on</span> <a class="buy-link" href="https://music.apple.com/us/album/holdat/6818808817?app=itunes" aria-label="Buy HOLDAT! on iTunes">iTunes</a> or <a class="buy-link" href="https://www.amazon.com/dp/B0HLTY6WQZ" aria-label="Buy HOLDAT! on Amazon">Amazon</a></p>
+
+      <footer class="footer">
+        <ul class="follow" aria-label="Follow SanderSax">
+          <li><a href="https://www.tiktok.com/@sandersax_create" aria-label="SanderSax on TikTok"><svg aria-hidden="true" focusable="false"><use href="#i-tiktok"/></svg><span>TikTok</span></a></li>
+          <li><a href="https://www.instagram.com/sandersax_character/" aria-label="SanderSax on Instagram"><svg aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg><span>Instagram</span></a></li>
+          <li><a href="https://www.youtube.com/@sandersax4337" aria-label="SanderSax on YouTube"><svg aria-hidden="true" focusable="false"><use href="#i-youtube"/></svg><span>YouTube</span></a></li>
+          <li><a href="https://open.spotify.com/artist/3oVtU3dTk11pApcAzKdjXL" aria-label="SanderSax on Spotify"><svg aria-hidden="true" focusable="false"><use href="#i-spotify"/></svg><span>Spotify</span></a></li>
+        </ul>
+        <a class="footer-back" href="../index.html">All releases</a>
+      </footer>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const CFG = {"mode": "holdat", "c1": [196, 108, 88], "c2": [223, 169, 106], "c3": [146, 128, 118]};
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canvas = document.getElementById("room-canvas");
+  const ctx = canvas.getContext("2d");
+  const coverFrame = document.getElementById("cover-frame");
+
+  // Pause CSS glow animation on singles when cover scrolls off screen
+  if (coverFrame && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      coverFrame.classList.toggle("offscreen", !entries[0].isIntersecting);
+    }, { threshold: 0.01 });
+    io.observe(coverFrame);
+  }
+
+  let w = 0;
+  let h = 0;
+  let dpr = 1;
+  let scrollY = 0;
+  let rafId = 0;
+  let lastDraw = 0;
+  const FRAME_MS = 1000 / 30;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+    w = window.innerWidth || 375;
+    h = window.innerHeight || 800;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function draw(t) {
+    if (!w || !h) return;
+    ctx.clearRect(0, 0, w, h);
+    const [r1, g1, b1] = CFG.c1;
+    const [r2, g2, b2] = CFG.c2;
+    const [r3, g3, b3] = CFG.c3;
+    const p = scrollY * 0.045;
+
+    if (CFG.mode === "holdat") {
+      // Warm tungsten light grazing staggered terracotta brick courses & antique gold leaf sheen
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, `rgba(${r2},${g2},${b2},0.13)`);
+      g.addColorStop(0.45, `rgba(${r1},${g1},${b1},0.10)`);
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      // Quiet staggered mortar-course hairlines
+      const rowH = 38;
+      const brickW = 112;
+      const yShift = (p * 0.45) % rowH;
+      ctx.strokeStyle = `rgba(${r3},${g3},${b3},0.055)`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let r = -1; r * rowH < h + rowH; r++) {
+        const y = Math.round(r * rowH - yShift) + 0.5;
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        const offset = (r & 1) ? brickW * 0.5 : 0;
+        for (let x = offset; x < w; x += brickW) {
+          const xr = Math.round(x) + 0.5;
+          ctx.moveTo(xr, y);
+          ctx.lineTo(xr, y + rowH);
+        }
+      }
+      ctx.stroke();
+
+      // Slow grazing tungsten-gold light shelf from left
+      const driftX = w * (0.24 + Math.sin(t * 0.00028) * 0.08);
+      const beam = ctx.createRadialGradient(driftX, h * 0.28, 0, driftX, h * 0.28, Math.max(w, h) * 0.65);
+      beam.addColorStop(0, `rgba(${r2},${g2},${b2},0.14)`);
+      beam.addColorStop(0.5, `rgba(${r1},${g1},${b1},0.06)`);
+      beam.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = beam;
+      ctx.fillRect(0, 0, w, h);
+    } else if (CFG.mode === "red-sun") {
+      // Twilight peach-amber sky fading into deep red treeline horizon & calm water reflection
+      const horizonY = h * 0.42 + Math.sin(t * 0.00026) * 14 - (p % 60) * 0.3;
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, `rgba(${r2},${g2},${b2},0.16)`);
+      sky.addColorStop(0.36, `rgba(${r1},${g1},${b1},0.14)`);
+      sky.addColorStop(0.72, `rgba(${r3},${g3},${b3},0.09)`);
+      sky.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      // Feathered solar horizon shelf
+      const bandH = h * 0.44;
+      const band = ctx.createLinearGradient(0, horizonY - bandH * 0.5, 0, horizonY + bandH * 0.5);
+      band.addColorStop(0, "rgba(0,0,0,0)");
+      band.addColorStop(0.46, `rgba(${r1},${g1},${b1},0.17)`);
+      band.addColorStop(0.54, `rgba(${r2},${g2},${b2},0.12)`);
+      band.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = band;
+      ctx.fillRect(0, horizonY - bandH * 0.5, w, bandH);
+
+      // Calm horizontal water-glint streaks below horizon
+      for (let i = 0; i < 12; i++) {
+        const k = i / 11;
+        const y = horizonY + 18 + k * k * (h * 0.46);
+        const span = w * (0.28 + (1 - k) * 0.42);
+        const cx = w * 0.5 + Math.sin(t * 0.00038 + i * 1.3) * w * 0.07;
+        const lg = ctx.createLinearGradient(cx - span * 0.5, y, cx + span * 0.5, y);
+        lg.addColorStop(0, "rgba(0,0,0,0)");
+        lg.addColorStop(0.5, `rgba(${r2},${g2},${b2},${(0.12 * (1 - k * 0.65)).toFixed(3)})`);
+        lg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = lg;
+        ctx.fillRect(cx - span * 0.5, y, span, 1.2);
+      }
+    } else if (CFG.mode === "magic-worn-off") {
+      // Night sky above weathered cliff limestone strata & soft torchlight falloff
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, "rgba(0,0,0,0)");
+      sky.addColorStop(0.52, `rgba(${r3},${g3},${b3},0.09)`);
+      sky.addColorStop(1, `rgba(${r1},${g1},${b1},0.16)`);
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle architectural limestone ledge strata across lower half
+      for (let i = 0; i < 6; i++) {
+        const baseY = h * (0.52 + i * 0.085) + Math.sin(t * 0.0002 + i) * 5;
+        ctx.beginPath();
+        ctx.moveTo(0, baseY);
+        for (let s = 1; s <= 12; s++) {
+          const x = (s / 12) * w;
+          const ridge = Math.sin(s * 1.7 + i * 2.3) * 8 + Math.cos(s * 0.9 - i) * 5;
+          ctx.lineTo(x, baseY + ridge);
+        }
+        ctx.strokeStyle = `rgba(${r2},${g2},${b2},${(0.045 + i * 0.012).toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // Slow cold flash-light falloff low in the room
+      const lx = w * (0.46 + Math.sin(t * 0.00024) * 0.09);
+      const beam = ctx.createRadialGradient(lx, h * 0.86, 0, lx, h * 0.86, Math.max(w, h) * 0.58);
+      beam.addColorStop(0, `rgba(${r2},${g2},${b2},0.13)`);
+      beam.addColorStop(0.55, `rgba(${r1},${g1},${b1},0.05)`);
+      beam.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = beam;
+      ctx.fillRect(0, 0, w, h);
+    } else if (CFG.mode === "full-extension") {
+      // Subtle low-contrast orthogonal macro pixel grid + calm expanding vertical olive-gold slit light
+      const wash = ctx.createLinearGradient(0, 0, 0, h);
+      wash.addColorStop(0, `rgba(${r1},${g1},${b1},0.12)`);
+      wash.addColorStop(0.55, `rgba(${r2},${g2},${b2},0.10)`);
+      wash.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = wash;
+      ctx.fillRect(0, 0, w, h);
+
+      const cell = 32;
+      const offY = (p * 0.4) % cell;
+      ctx.strokeStyle = `rgba(${r3},${g3},${b3},0.045)`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = 0; x < w; x += cell) {
+        const xr = Math.round(x) + 0.5;
+        ctx.moveTo(xr, 0);
+        ctx.lineTo(xr, h);
+      }
+      for (let y = -cell; y < h + cell; y += cell) {
+        const yr = Math.round(y - offY) + 0.5;
+        ctx.moveTo(0, yr);
+        ctx.lineTo(w, yr);
+      }
+      ctx.stroke();
+
+      // Quiet vertical slit light band breathing gently
+      const slitW = w * (0.26 + Math.sin(t * 0.00035) * 0.06);
+      const cx = w * (w >= 960 ? 0.28 : 0.5);
+      const slit = ctx.createLinearGradient(cx - slitW, 0, cx + slitW, 0);
+      slit.addColorStop(0, "rgba(0,0,0,0)");
+      slit.addColorStop(0.5, `rgba(${r1},${g1},${b1},0.14)`);
+      slit.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = slit;
+      ctx.fillRect(cx - slitW, 0, slitW * 2, h);
+    } else if (CFG.mode === "face") {
+      // Calm emerald clinical depth balanced by a faint crimson-rim hairline register
+      const leftWash = ctx.createLinearGradient(0, 0, w, 0);
+      leftWash.addColorStop(0, `rgba(${r1},${g1},${b1},0.17)`);
+      leftWash.addColorStop(0.45, `rgba(${r1},${g1},${b1},0.07)`);
+      leftWash.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = leftWash;
+      ctx.fillRect(0, 0, w, h);
+
+      // Slow emerald light drift
+      const dy = h * (0.35 + Math.sin(t * 0.00028) * 0.07);
+      const band = ctx.createLinearGradient(0, dy - h * 0.25, 0, dy + h * 0.25);
+      band.addColorStop(0, "rgba(0,0,0,0)");
+      band.addColorStop(0.5, `rgba(${r1},${g1},${b1},0.11)`);
+      band.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = band;
+      ctx.fillRect(0, dy - h * 0.25, w, h * 0.5);
+
+      // Restrained optical registration lines (emerald + quiet crimson accent)
+      const regY = Math.round(h * 0.26 + Math.sin(t * 0.00022) * 8) + 0.5;
+      ctx.fillStyle = `rgba(${r2},${g2},${b2},0.14)`;
+      ctx.fillRect(0, regY, w, 1);
+      ctx.fillStyle = `rgba(${r3},${g3},${b3},0.07)`;
+      ctx.fillRect(0, regY + 6, w, 1);
+    } else if (CFG.mode === "through-the-time") {
+      // Warm smoky charcoal room with slowly rising ember haze bands
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, `rgba(${r1},${g1},${b1},0.18)`);
+      g.addColorStop(0.42, `rgba(${r2},${g2},${b2},0.08)`);
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      for (let i = 0; i < 3; i++) {
+        const cy = h * (0.20 + i * 0.22) + Math.sin(t * 0.00034 + i * 2.1) * 18;
+        const bh = h * 0.28;
+        const bg = ctx.createLinearGradient(0, cy - bh * 0.5, 0, cy + bh * 0.5);
+        bg.addColorStop(0, "rgba(0,0,0,0)");
+        bg.addColorStop(0.5, `rgba(${r1},${g1},${b1},${(0.11 - i * 0.025).toFixed(3)})`);
+        bg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, cy - bh * 0.5, w, bh);
+      }
+    } else if (CFG.mode === "breadcrumbs") {
+      // Deep midnight indigo sky above a warm sodium-grass foreground horizon
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, `rgba(${r2},${g2},${b2},0.14)`);
+      sky.addColorStop(0.58, "rgba(0,0,0,0)");
+      sky.addColorStop(1, `rgba(${r1},${g1},${b1},0.14)`);
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      // Soft foreground sodium-flash ground sweep
+      const gx = w * (0.5 + Math.sin(t * 0.00024) * 0.12);
+      const glow = ctx.createRadialGradient(gx, h * 0.96, 0, gx, h * 0.96, Math.max(w, h) * 0.55);
+      glow.addColorStop(0, `rgba(${r1},${g1},${b1},0.15)`);
+      glow.addColorStop(0.55, `rgba(${r1},${g1},${b1},0.05)`);
+      glow.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, h);
+
+      // Quiet distant tree-line horizon register
+      ctx.fillStyle = `rgba(${r3},${g3},${b3},0.09)`;
+      ctx.fillRect(0, Math.round(h * 0.62) + 0.5, w, 1);
+    } else if (CFG.mode === "on-sound") {
+      // Empty auditorium: subtle acoustic ceiling ribs above + warm crimson-rose stage wash
+      const wash = ctx.createLinearGradient(0, 0, 0, h);
+      wash.addColorStop(0, `rgba(${r1},${g1},${b1},0.14)`);
+      wash.addColorStop(0.5, `rgba(${r2},${g2},${b2},0.09)`);
+      wash.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = wash;
+      ctx.fillRect(0, 0, w, h);
+
+      // Parallel architectural ceiling ribs receding softly
+      for (let i = 0; i < 8; i++) {
+        const y = Math.round(34 + i * i * 5.5 + Math.sin(t * 0.00025 + i * 0.6) * 2) + 0.5;
+        ctx.fillStyle = `rgba(${r1},${g1},${b1},${(0.09 - i * 0.008).toFixed(3)})`;
+        ctx.fillRect(0, y, w, 1);
+      }
+
+      // Slow auditorium house-light drift
+      const sx = w * (0.5 + Math.sin(t * 0.0003) * 0.18);
+      const spot = ctx.createRadialGradient(sx, h * 0.18, 0, sx, h * 0.18, Math.max(w, h) * 0.52);
+      spot.addColorStop(0, `rgba(${r1},${g1},${b1},0.12)`);
+      spot.addColorStop(0.55, `rgba(${r2},${g2},${b2},0.05)`);
+      spot.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = spot;
+      ctx.fillRect(0, 0, w, h);
+    } else if (CFG.mode === "fantasy") {
+      // Warm olive-clay studio wall + calm drifting sapphire-glass caustic light
+      const wall = ctx.createLinearGradient(0, 0, 0, h);
+      wall.addColorStop(0, `rgba(${r2},${g2},${b2},0.11)`);
+      wall.addColorStop(0.55, `rgba(${r3},${g3},${b3},0.08)`);
+      wall.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = wall;
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = w * (0.36 + Math.sin(t * 0.00032) * 0.14);
+      const cy = h * (0.34 + Math.cos(t * 0.00025) * 0.08);
+      const blue = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h) * 0.48);
+      blue.addColorStop(0, `rgba(${r1},${g1},${b1},0.16)`);
+      blue.addColorStop(0.55, `rgba(${r1},${g1},${b1},0.05)`);
+      blue.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = blue;
+      ctx.fillRect(0, 0, w, h);
+    } else if (CFG.mode === "my-dose") {
+      // Bare concrete room crossed by a slow overcast window-daylight shaft
+      const room = ctx.createLinearGradient(0, 0, w, h);
+      room.addColorStop(0, `rgba(${r2},${g2},${b2},0.11)`);
+      room.addColorStop(0.5, `rgba(${r1},${g1},${b1},0.07)`);
+      room.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = room;
+      ctx.fillRect(0, 0, w, h);
+
+      // Architectural diagonal daylight shaft
+      const shift = Math.sin(t * 0.00024) * w * 0.04;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(w * 0.56 + shift, 0);
+      ctx.lineTo(w * 0.94 + shift, 0);
+      ctx.lineTo(w * 0.46 + shift, h);
+      ctx.lineTo(w * 0.14 + shift, h);
+      ctx.closePath();
+      const shaft = ctx.createLinearGradient(w * 0.72, 0, w * 0.30, h);
+      shaft.addColorStop(0, `rgba(${r3},${g3},${b3},0.12)`);
+      shaft.addColorStop(0.55, `rgba(${r1},${g1},${b1},0.06)`);
+      shaft.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = shaft;
+      ctx.fill();
+      ctx.restore();
+
+      // Quiet concrete joint line
+      ctx.fillStyle = `rgba(${r1},${g1},${b1},0.07)`;
+      ctx.fillRect(Math.round(w * 0.38) + 0.5, 0, 1, h);
+    } else if (CFG.mode === "panned-out") {
+      // Night asphalt room with slow panning headlight sweep and golden centre-line horizon
+      const pan = Math.sin(t * 0.0003) * w * 0.12;
+      const beam = ctx.createRadialGradient(w * 0.5 + pan, h * 0.88, 0, w * 0.5 + pan, h * 0.88, Math.max(w, h) * 0.62);
+      beam.addColorStop(0, `rgba(${r1},${g1},${b1},0.15)`);
+      beam.addColorStop(0.45, `rgba(${r3},${g3},${b3},0.07)`);
+      beam.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = beam;
+      ctx.fillRect(0, 0, w, h);
+
+      // Distant warm red roadside marker wash on upper-left
+      const sign = ctx.createRadialGradient(w * 0.12, h * 0.22, 0, w * 0.12, h * 0.22, Math.max(w, h) * 0.34);
+      sign.addColorStop(0, `rgba(${r2},${g2},${b2},0.10)`);
+      sign.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = sign;
+      ctx.fillRect(0, 0, w, h);
+
+      // Single crisp highway-gold horizon line
+      const hy = Math.round(h * 0.72) + 0.5;
+      const hl = ctx.createLinearGradient(0, hy, w, hy);
+      hl.addColorStop(0, "rgba(0,0,0,0)");
+      hl.addColorStop(0.5, `rgba(${r1},${g1},${b1},0.22)`);
+      hl.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = hl;
+      ctx.fillRect(0, hy, w, 1);
+    }
+  }
+
+  function tick(now) {
+    if (!document.hidden) {
+      if (now - lastDraw >= FRAME_MS) {
+        lastDraw = now;
+        draw(now);
+      }
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function startLoop() {
+    if (reduced || document.hidden) return;
+    if (!rafId) {
+      lastDraw = 0;
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function stopLoop() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopLoop();
+    else startLoop();
+  });
+
+  window.addEventListener("scroll", () => {
+    scrollY = window.scrollY || 0;
+    if (reduced) draw(1200);
+  }, { passive: true });
+
+  window.addEventListener("resize", () => {
+    resize();
+    draw(performance.now());
+  });
+
+  resize();
+  draw(1200);
+  startLoop();
+})();
+</script>
+</body>
+</html>
