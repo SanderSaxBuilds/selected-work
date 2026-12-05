@@ -249,7 +249,7 @@ vec3 ca=vec3(tl(k.x,m+vec2(c,0.)).r,tl(k.x,m).g,tl(k.x,m-vec2(c,0.)).b);
 vec3 cb=vec3(tl(k.y,m+vec2(c,0.)).r,tl(k.y,m).g,tl(k.y,m-vec2(c,0.)).b);
 float d=smoothstep(mx-.18,mx+.18,fb(p*.7+9.)*1.0+(uv.y-.5)*.15);
 vec3 o=mix(cb,ca,d);o=mix(o,o.gbr,.3*bell);
-o*=1.-.28*smoothstep(.3,0.,abs(uv.y-.52));o*=.6+.4*smoothstep(0.,.1,uv.x)*smoothstep(1.,.9,uv.x);
+o*=1.-.4*smoothstep(.3,0.,abs(uv.y-.52));o*=.6+.4*smoothstep(0.,.1,uv.x)*smoothstep(1.,.9,uv.x);
 gl_FragColor=vec4(o*.86,1.);}`;
 function pinit(img){try{gl=pc.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'low-power'})}catch(e){}if(!gl)return;
  const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
