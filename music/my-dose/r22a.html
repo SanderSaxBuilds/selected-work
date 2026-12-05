@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>My Dose, SanderSax</title>
+<meta name="description" content="My Dose by SanderSax. Listen on Spotify, Apple Music, YouTube Music, Amazon Music, TIDAL, Deezer, SoundCloud, Anghami, Boomplay and iHeartRadio.">
+<meta name="theme-color" content="#1d1e1e">
+<link rel="canonical" href="https://sandersaxbuilds.github.io/selected-work/music/my-dose/">
+<meta property="og:type" content="music.song">
+<meta property="og:site_name" content="SanderSax">
+<meta property="og:title" content="My Dose, SanderSax">
+<meta property="og:description" content="My Dose by SanderSax. Listen on Spotify, Apple Music, YouTube Music, Amazon Music, TIDAL, Deezer, SoundCloud, Anghami, Boomplay and iHeartRadio.">
+<meta property="og:url" content="https://sandersaxbuilds.github.io/selected-work/music/my-dose/">
+<meta property="og:image" content="https://sandersaxbuilds.github.io/selected-work/music/my-dose/cover.jpg">
+<meta property="og:image:secure_url" content="https://sandersaxbuilds.github.io/selected-work/music/my-dose/cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="My Dose cover, a hand reaching into a bare concrete room">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="My Dose, SanderSax">
+<meta name="twitter:description" content="My Dose by SanderSax. Listen on Spotify, Apple Music, YouTube Music, Amazon Music, TIDAL, Deezer, SoundCloud, Anghami, Boomplay and iHeartRadio.">
+<meta name="twitter:image" content="https://sandersaxbuilds.github.io/selected-work/music/my-dose/cover.jpg">
+<meta name="twitter:image:alt" content="My Dose cover, a hand reaching into a bare concrete room">
+<link rel="icon" href="cover-300.jpg">
+<link rel="preload" as="font" type="font/woff2" href="r22a/fonts/Frick-Regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../neon-b/fonts/syne/Syne-Variable.woff2" crossorigin>
+<style>
+@font-face{font-family:"Frick";src:url("r22a/fonts/Frick-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Guidy";src:url("r22a/fonts/Guidy.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Syne";src:url("../neon-b/fonts/syne/Syne-Variable.woff2") format("woff2");font-weight:400 800;font-display:swap}
+:root{--dark:#070808;--plaster:#d6dbda;--lit:#e9eef0;--dust:#9aa3a5;--ink:#0b0d0d;--gut:16px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--dark)}
+body{margin:0;min-height:100vh;background:var(--dark);color:var(--lit);font-family:"Guidy",sans-serif;font-size:1.0625rem;line-height:1.45;-webkit-font-smoothing:antialiased;font-synthesis:none;overflow-x:hidden}
+ul{list-style:none;margin:0;padding:0}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+a:focus-visible{outline:2px solid var(--lit);outline-offset:4px}
+body{position:relative;z-index:0}
+/* a painted still of the same scene sits under the canvas from first paint, so no device ever sees black */
+.stills{position:absolute;inset:0;z-index:-1;display:flex;flex-direction:column;pointer-events:none}
+.stills i{display:block;flex:none;height:100svh;background:#0b0c0c url("r22a/still-wall-tall.webp") center top/cover no-repeat}
+.stills b{display:block;flex:1;margin-top:-90px;-webkit-mask-image:linear-gradient(transparent,#000 90px);mask-image:linear-gradient(transparent,#000 90px);background:#0b0c0c url("r22a/still-floor-tall.webp") 85% top/auto 125% no-repeat}
+#torch{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;opacity:0;pointer-events:none}
+.on #torch{opacity:1}
+main,.top{position:relative;z-index:1}
+
+/* the name, small, in the hub's chrome */
+.top{position:absolute;left:0;right:0;top:0;padding:max(18px,env(safe-area-inset-top)) var(--gut) 0;display:flex;align-items:center;gap:14px;z-index:2}
+.name{font-family:"Syne",sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:-.01em;line-height:1;text-decoration:none;display:inline-block;padding:10px 0;
+ background:linear-gradient(100deg,#f6f8f8 0%,#a7b0b3 24%,#ffffff 44%,#6b7579 64%,#dfe5e6 84%,#8f989b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 1px 1px rgba(0,0,0,.9)) drop-shadow(0 0 10px rgba(0,0,0,.6))}
+
+/* the wall */
+.wall{position:relative;min-height:100svh;padding:0 var(--gut);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:42px}
+h1{margin:0;font-family:"Frick",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(5.4rem,29vw,15rem);line-height:.86;letter-spacing:-.01em;color:#c9cfcf}
+h1 span{display:block}
+.on h1{color:transparent}
+.id{display:flex;align-items:center;gap:14px;margin:26px 0 0}
+.id img{width:52px;height:52px;display:block;filter:grayscale(1) contrast(1.05);box-shadow:0 0 0 1px rgba(233,238,240,.18)}
+.id p{margin:0;color:var(--plaster);font-size:1rem}
+.id b{display:block;font-weight:400;color:var(--lit)}
+.line{margin:22px 0 0;max-width:24ch;font-size:1.1875rem;line-height:1.4;color:var(--plaster)}
+.spot{display:flex;align-items:center;gap:14px;margin-top:28px;min-height:74px;padding:0 20px;background:var(--plaster);color:var(--ink);text-decoration:none;
+ font-family:"Guidy",sans-serif;font-size:1.625rem;letter-spacing:0;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.spot svg{width:30px;height:30px;fill:var(--ink);flex:none}
+.on .spot{background:transparent;box-shadow:none}
+@media (hover:hover) and (pointer:fine){html:not(.on) .spot:hover{background:#f3f6f6}}
+
+/* the floor */
+.floor{position:relative;padding:72px var(--gut) 40px}
+.ways li a{display:flex;align-items:center;gap:16px;min-height:58px;text-decoration:none;font-size:1.3125rem;color:var(--lit);text-shadow:0 0 2px #000,0 0 14px rgba(0,0,0,.95),0 0 28px rgba(0,0,0,.8)}
+.ways svg,.follow svg{width:22px;height:22px;fill:var(--plaster);flex:none;filter:drop-shadow(0 0 6px rgba(0,0,0,.9))}
+@media (hover:hover) and (pointer:fine){.ways li a:hover,.follow a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}}
+.buy{margin:34px 0 0;color:var(--plaster);text-shadow:0 0 12px #000}
+.buy a{text-underline-offset:5px;text-decoration-color:var(--dust)}
+.follow{display:grid;grid-template-columns:repeat(2,max-content);gap:0 40px;margin-top:34px}
+@media (min-width:560px){.follow{display:flex;flex-wrap:wrap;gap:0 26px}}
+.follow a{display:flex;align-items:center;gap:10px;min-height:48px;text-decoration:none;color:var(--plaster);text-shadow:0 0 12px #000}
+.follow svg{width:18px;height:18px}
+.back{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;color:var(--plaster);text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--dust);text-shadow:0 0 12px #000}
+.end{height:50svh}
+
+@media (min-width:900px){
+ :root{--gut:clamp(40px,6vw,96px)}
+ .top{padding-top:28px}
+ .name{font-size:1.375rem}
+ .wall{padding-bottom:9vh}
+ h1{font-size:clamp(8rem,15.5vw,15.5rem);line-height:.84}
+ h1 span{display:inline}
+ .low{display:grid;grid-template-columns:minmax(0,auto) minmax(0,420px);align-items:end;column-gap:64px;justify-content:start}
+ .spot{margin-top:0;min-width:360px}
+ .floor{padding-top:15vh;max-width:none}
+ .stills i{background-image:url("r22a/still-wall-wide.webp")}
+ .stills b{background:#0b0c0c url("r22a/still-floor-wide.webp") center top/cover no-repeat}
+ .ways{display:grid;grid-template-columns:repeat(2,minmax(0,260px));column-gap:48px}
+ .end{height:26vh}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-amazon" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 01-10.951-.577 17.88 17.88 0 01-5.43-3.35c-.1-.074-.151-.15-.151-.22 0-.047.021-.09.051-.13zm6.565-6.218c0-1.005.247-1.863.743-2.577.495-.71 1.17-1.25 2.04-1.615.796-.335 1.756-.575 2.912-.72.39-.046 1.033-.103 1.92-.174v-.37c0-.93-.105-1.558-.3-1.875-.302-.43-.78-.65-1.44-.65h-.182c-.48.046-.896.196-1.246.46-.35.27-.575.63-.675 1.096-.06.3-.206.465-.435.51l-2.52-.315c-.248-.06-.372-.18-.372-.39 0-.046.007-.09.022-.15.247-1.29.855-2.25 1.82-2.88.976-.616 2.1-.975 3.39-1.05h.54c1.65 0 2.957.434 3.888 1.29.135.15.27.3.405.48.12.165.224.314.283.45.075.134.15.33.195.57.06.254.105.42.135.51.03.104.062.3.076.615.01.313.02.493.02.553v5.28c0 .376.06.72.165 1.036.105.313.21.54.315.674l.51.674c.09.136.136.256.136.36 0 .12-.06.226-.18.314-1.2 1.05-1.86 1.62-1.963 1.71-.165.135-.375.15-.63.045a6.062 6.062 0 01-.526-.496l-.31-.347a9.391 9.391 0 01-.317-.42l-.3-.435c-.81.886-1.603 1.44-2.4 1.665-.494.15-1.093.227-1.83.227-1.11 0-2.04-.343-2.76-1.034-.72-.69-1.08-1.665-1.08-2.94l-.05-.076zm3.753-.438c0 .566.14 1.02.425 1.364.285.34.675.512 1.155.512.045 0 .106-.007.195-.02.09-.016.134-.023.166-.023.614-.16 1.08-.553 1.424-1.178.165-.28.285-.58.36-.91.09-.32.12-.59.135-.8.015-.195.015-.54.015-1.005v-.54c-.84 0-1.484.06-1.92.18-1.275.36-1.92 1.17-1.92 2.43l-.035-.02zm9.162 7.027c.03-.06.075-.11.132-.17.362-.243.714-.41 1.05-.5a8.094 8.094 0 011.612-.24c.14-.012.28 0 .41.03.65.06 1.05.168 1.172.33.063.09.099.228.099.39v.15c0 .51-.149 1.11-.424 1.8-.278.69-.664 1.248-1.156 1.68-.073.06-.14.09-.197.09-.03 0-.06 0-.09-.012-.09-.044-.107-.12-.064-.24.54-1.26.806-2.143.806-2.64 0-.15-.03-.27-.087-.344-.145-.166-.55-.257-1.224-.257-.243 0-.533.016-.87.046-.363.045-.7.09-1 .135-.09 0-.148-.014-.18-.044-.03-.03-.036-.047-.02-.077 0-.017.006-.03.02-.063v-.06z"/></symbol><symbol id="i-applemusic" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M23.994 6.124a9.23 9.23 0 00-.24-2.19c-.317-1.31-1.062-2.31-2.18-3.043a5.022 5.022 0 00-1.877-.726 10.496 10.496 0 00-1.564-.15c-.04-.003-.083-.01-.124-.013H5.986c-.152.01-.303.017-.455.026-.747.043-1.49.123-2.193.4-1.336.53-2.3 1.452-2.865 2.78-.192.448-.292.925-.363 1.408-.056.392-.088.785-.1 1.18 0 .032-.007.062-.01.093v12.223c.01.14.017.283.027.424.05.815.154 1.624.497 2.373.65 1.42 1.738 2.353 3.234 2.801.42.127.856.187 1.293.228.555.053 1.11.06 1.667.06h11.03a12.5 12.5 0 001.57-.1c.822-.106 1.596-.35 2.295-.81a5.046 5.046 0 001.88-2.207c.186-.42.293-.87.37-1.324.113-.675.138-1.358.137-2.04-.002-3.8 0-7.595-.003-11.393zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.157-1.07.173-.95.045-1.773-.6-1.943-1.536a1.88 1.88 0 011.038-2.022c.323-.16.67-.25 1.018-.324.378-.082.758-.153 1.134-.24.274-.063.457-.23.51-.516a.904.904 0 00.02-.193c0-1.815 0-3.63-.002-5.443a.725.725 0 00-.026-.185c-.04-.15-.15-.243-.304-.234-.16.01-.318.035-.475.066-.76.15-1.52.303-2.28.456l-2.325.47-1.374.278c-.016.003-.032.01-.048.013-.277.077-.377.203-.39.49-.002.042 0 .086 0 .13-.002 2.602 0 5.204-.003 7.805 0 .42-.047.836-.215 1.227-.278.64-.77 1.04-1.434 1.233-.35.1-.71.16-1.075.172-.96.036-1.755-.6-1.92-1.544-.14-.812.23-1.685 1.154-2.075.357-.15.73-.232 1.108-.31.287-.06.575-.116.86-.177.383-.083.583-.323.6-.714v-.15c0-2.96 0-5.922.002-8.882 0-.123.013-.25.042-.37.07-.285.273-.448.546-.518.255-.066.515-.112.774-.165.733-.15 1.466-.296 2.2-.444l2.27-.46c.67-.134 1.34-.27 2.01-.403.22-.043.442-.088.663-.106.31-.025.523.17.554.482.008.073.012.148.012.223.002 1.91.002 3.822 0 5.732z"/></symbol><symbol id="i-deezer" viewBox="0 0 24 24"><path d="M.693 10.024c.381 0 .693-1.256.693-2.807 0-1.55-.312-2.807-.693-2.807C.312 4.41 0 5.666 0 7.217s.312 2.808.693 2.808ZM21.038 1.56c-.364 0-.684.805-.91 2.096C19.765 1.446 19.184 0 18.526 0c-.78 0-1.464 2.036-1.784 5-.312-2.158-.788-3.536-1.325-3.536-.745 0-1.386 2.704-1.62 6.472-.442-1.932-1.083-3.145-1.793-3.145s-1.35 1.213-1.793 3.145c-.242-3.76-.874-6.463-1.628-6.463-.537 0-1.013 1.378-1.325 3.535C6.938 2.036 6.262 0 5.474 0c-.658 0-1.247 1.447-1.602 3.665-.217-1.291-.546-2.105-.91-2.105-.675 0-1.221 2.807-1.221 6.272 0 3.466.546 6.273 1.221 6.273.277 0 .537-.476.736-1.273.32 2.928.996 4.938 1.776 4.938.606 0 1.143-1.204 1.507-3.11.251 3.622.875 6.195 1.602 6.195.46 0 .875-1.023 1.187-2.677C10.142 21.6 11 24 12.004 24c1.005 0 1.863-2.4 2.235-5.822.312 1.654.727 2.677 1.186 2.677.728 0 1.352-2.573 1.603-6.195.364 1.906.9 3.11 1.507 3.11.78 0 1.455-2.01 1.775-4.938.208.797.46 1.273.737 1.273.675 0 1.22-2.807 1.22-6.273-.008-3.457-.553-6.272-1.23-6.272ZM23.307 10.024c.381 0 .693-1.256.693-2.807 0-1.55-.312-2.807-.693-2.807-.381 0-.693 1.256-.693 2.807s.312 2.808.693 2.808Z"/></symbol><symbol id="i-iheartradio" viewBox="2.3 -2.6 19.4 19.4"><clipPath id="ih-cut"><rect x="0" y="-1" width="24" height="15"/></clipPath><path clip-path="url(#ih-cut)" d="M4.403 21.983c.597 0 1.023-.306 1.023-.817v-.012c0-.489-.375-.784-1.017-.784H3.182v1.613zm-1.67-1.8c0-.125.102-.228.221-.228h1.489c.488 0 .88.148 1.13.398.193.193.307.472.307.784v.011c0 .654-.443 1.034-1.062 1.154l.988 1.272c.046.051.074.102.074.164 0 .12-.114.222-.227.222-.091 0-.16-.05-.21-.12l-1.12-1.453H3.183v1.346a.228.228 0 01-.228.227.227.227 0 01-.221-.227v-3.55m6.674 2.29l-.914-2.035-.915 2.034zm-2.812 1.164l1.614-3.528c.056-.125.142-.2.284-.2h.022c.137 0 .228.075.279.2l1.613 3.522a.31.31 0 01.029.113c0 .12-.097.216-.216.216-.108 0-.182-.074-.222-.165l-.415-.914H7.402l-.415.926c-.04.097-.113.153-.216.153a.204.204 0 01-.204-.204.26.26 0 01.028-.12m6.078-.118c1.005 0 1.647-.682 1.647-1.563v-.011c0-.88-.642-1.574-1.647-1.574h-.932v3.148zm-1.38-3.335c0-.125.102-.228.221-.228h1.16c1.249 0 2.112.858 2.112 1.977v.012c0 1.119-.863 1.988-2.113 1.988h-1.159a.226.226 0 01-.221-.227v-3.522m4.481-.029c0-.124.103-.227.222-.227.125 0 .227.103.227.227v3.579a.228.228 0 01-.227.227.227.227 0 01-.222-.227v-3.579m5.027 1.801v-.011c0-.904-.659-1.642-1.568-1.642s-1.556.727-1.556 1.63v.012c0 .903.659 1.642 1.567 1.642.91 0 1.557-.728 1.557-1.631zm-3.59 0v-.011c0-1.097.824-2.057 2.033-2.057 1.21 0 2.023.949 2.023 2.045v.012c0 1.096-.824 2.056-2.034 2.056s-2.022-.949-2.022-2.045m2.03-17.192c0 1.397-.754 2.773-2.242 4.092a.345.345 0 01-.458-.517c1.333-1.182 2.01-2.385 2.01-3.575v-.016c0-.966-.606-2.103-1.38-2.588a.345.345 0 11.367-.586c.97.61 1.703 1.974 1.703 3.174zM14.76 7.677a.345.345 0 11-.337-.602c.799-.448 1.336-1.318 1.339-2.167a2.096 2.096 0 00-1.124-1.855.345.345 0 11.321-.611 2.785 2.785 0 011.493 2.46v.011c-.004 1.09-.683 2.199-1.692 2.764zm-2.772-1.015a1.498 1.498 0 11.001-2.997 1.498 1.498 0 01-.001 2.997zm-2.303.882a.345.345 0 01-.47.133c-1.009-.565-1.688-1.674-1.692-2.764v-.01a2.785 2.785 0 011.493-2.461.346.346 0 01.321.611 2.096 2.096 0 00-1.124 1.855c.003.849.54 1.719 1.34 2.166a.345.345 0 01.132.47zM7.464 8.825a.344.344 0 01-.488.03C5.49 7.536 4.734 6.16 4.734 4.763v-.016c0-1.2.732-2.564 1.703-3.174a.346.346 0 01.367.586c-.774.485-1.38 1.622-1.38 2.588v.016c0 1.19.677 2.393 2.01 3.575a.345.345 0 01.03.487zM16.152 0c-1.727 0-3.27.915-4.164 2.252C11.094.915 9.55 0 7.823 0A4.982 4.982 0 002.84 4.983c0 1.746 1.106 3.005 2.261 4.17l4.518 4.272a.371.371 0 00.626-.27V9.827c0-.963.78-1.743 1.743-1.745a1.745 1.745 0 011.742 1.745v3.328c0 .326.39.493.626.27l4.518-4.272c1.155-1.165 2.261-2.424 2.261-4.17A4.982 4.982 0 0016.152 0M4.582 14.766h1.194v1.612h1.532v-1.612H8.5v4.307H7.308v-1.637H5.776v1.637H4.582v-4.307m6.527 2.353a.563.563 0 00-.578-.587c-.308 0-.55.238-.578.587zm-2.264.305v-.012c0-.972.696-1.741 1.68-1.741 1.15 0 1.68.842 1.68 1.82 0 .075 0 .16-.007.24H9.971c.093.364.357.549.72.549.277 0 .498-.105.738-.34l.647.536c-.32.406-.782.677-1.447.677-1.045 0-1.784-.695-1.784-1.729m7.29-1.68h1.17v.67c.19-.454.498-.75 1.051-.725v1.23h-.098c-.609 0-.954.351-.954 1.12v1.034h-1.168v-3.329m2.95 2.295v-1.353h-.393v-.942h.393v-.842h1.17v.842h.775v.942h-.775v1.126c0 .234.105.332.32.332.153 0 .301-.043.442-.11v.916c-.209.117-.485.19-.812.19-.7 0-1.12-.307-1.12-1.1m-15.65-3.584a.62.62 0 100 1.24.62.62 0 000-1.24m10.502 3.952c-.303.013-.483-.161-.483-.371 0-.203.16-.307.454-.307h.667v.036c-.004.137-.06.617-.638.642zm1.746-1.008c0-1.033-.739-1.729-1.784-1.729-.665 0-1.126.271-1.447.677l.647.536c.24-.234.461-.34.738-.34.359 0 .621.182.716.537l.001.025-.77.003c-.956.013-1.458.37-1.458 1.045 0 .65.464.999 1.262.999.432 0 .764-.17.987-.401v.32h1.106v-1.628l.002-.032V17.4M3.458 15.99h-.043a.61.61 0 00-.61.61v2.474h1.263v-2.474a.61.61 0 00-.61-.61"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="i-itunes" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M11.977 23.999c-2.483 0-4.898-.777-6.954-2.262a11.928 11.928 0 01-4.814-7.806A11.954 11.954 0 012.3 4.994 11.85 11.85 0 0110.08.159a11.831 11.831 0 018.896 2.104 11.933 11.933 0 014.815 7.807 11.958 11.958 0 01-2.091 8.937 11.855 11.855 0 01-7.78 4.835 12.17 12.17 0 01-1.943.157zm-6.474-2.926a11.022 11.022 0 008.284 1.96 11.044 11.044 0 007.246-4.504c3.583-5.003 2.445-12.003-2.538-15.603a11.022 11.022 0 00-8.284-1.96A11.046 11.046 0 002.966 5.47C-.618 10.474.521 17.473 5.503 21.073zm10.606-3.552a2.08 2.08 0 001.458-1.468l.062-.216.008-5.786c.006-4.334 0-5.814-.024-5.895a.535.535 0 00-.118-.214.514.514 0 00-.276-.073c-.073 0-.325.035-.56.078-1.041.19-7.176 1.411-7.281 1.45a.786.786 0 00-.399.354l-.065.128s-.031 9.07-.078 9.172a.7.7 0 01-.376.35 9.425 9.425 0 01-.609.137c-1.231.245-1.688.421-2.075.801-.22.216-.382.51-.453.82-.067.294-.045.736.051 1.005.1.281.262.521.473.71.192.148.419.258.674.324.563.144 1.618-.016 2.158-.328a2.36 2.36 0 00.667-.629c.06-.089.15-.268.2-.399.176-.456.181-8.581.204-8.683a.44.44 0 01.32-.344c.147-.04 6.055-1.207 6.222-1.23.146-.02.284.027.36.12a.29.29 0 01.109.096c.048.07.051.213.058 2.785.008 2.96.012 2.892-.149 3.079-.117.136-.263.189-.864.31-.914.188-1.226.276-1.576.447-.437.213-.679.446-.867.835a1.58 1.58 0 00-.182.754c.001.49.169.871.55 1.245.035.034.069.066.104.097.192.148.387.238.633.294.37.082 1.124.025 1.641-.126z"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm0 2a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM9.5 7.2v9.6l7.4-4.8z"/></symbol><symbol id="i-soundcloud" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M23.999 14.165c-.052 1.796-1.612 3.169-3.4 3.169h-8.18a.68.68 0 0 1-.675-.683V7.862a.747.747 0 0 1 .452-.724s.75-.513 2.333-.513a5.364 5.364 0 0 1 2.763.755 5.433 5.433 0 0 1 2.57 3.54c.282-.08.574-.121.868-.12.884 0 1.73.358 2.347.992s.948 1.49.922 2.373ZM10.721 8.421c.247 2.98.427 5.697 0 8.672a.264.264 0 0 1-.53 0c-.395-2.946-.22-5.718 0-8.672a.264.264 0 0 1 .53 0ZM9.072 9.448c.285 2.659.37 4.986-.006 7.655a.277.277 0 0 1-.55 0c-.331-2.63-.256-5.02 0-7.655a.277.277 0 0 1 .556 0Zm-1.663-.257c.27 2.726.39 5.171 0 7.904a.266.266 0 0 1-.532 0c-.38-2.69-.257-5.21 0-7.904a.266.266 0 0 1 .532 0Zm-1.647.77a26.108 26.108 0 0 1-.008 7.147.272.272 0 0 1-.542 0 27.955 27.955 0 0 1 0-7.147.275.275 0 0 1 .55 0Zm-1.67 1.769c.421 1.865.228 3.5-.029 5.388a.257.257 0 0 1-.514 0c-.21-1.858-.398-3.549 0-5.389a.272.272 0 0 1 .543 0Zm-1.655-.273c.388 1.897.26 3.508-.01 5.412-.026.28-.514.283-.54 0-.244-1.878-.347-3.54-.01-5.412a.283.283 0 0 1 .56 0Zm-1.668.911c.4 1.268.257 2.292-.026 3.572a.257.257 0 0 1-.514 0c-.241-1.262-.354-2.312-.023-3.572a.283.283 0 0 1 .563 0Z"/></symbol><symbol id="i-spotify" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></symbol><symbol id="i-tidal" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.012 3.992L8.008 7.996 4.004 3.992 0 7.996 4.004 12l4.004-4.004L12.012 12l-4.004 4.004 4.004 4.004 4.004-4.004L12.012 12l4.004-4.004-4.004-4.004zM16.042 7.996l3.979-3.979L24 7.996l-3.979 3.979z"/></symbol><symbol id="i-tiktok" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol><symbol id="i-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol><symbol id="i-youtubemusic" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228s6.228-2.796 6.228-6.228S15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z"/></symbol><symbol id="i-anghami" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"><path d="M35.397 42.23A21.5 21.5 0 0 1 24 45.5C12.126 45.5 2.5 35.874 2.5 24S12.126 2.5 24 2.5S45.5 12.126 45.5 24v19.5"/><path d="M33.261 34.94a14.33 14.33 0 0 1-9.26 3.394c-7.917 0-14.334-6.418-14.334-14.333S16.085 9.668 24 9.668S38.333 16.085 38.333 24v17.484"/></g></symbol><symbol id="i-boomplay" viewBox="4 3 40 42"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"><circle cx="25.8" cy="15.3" r="3.3"/><circle cx="24.8" cy="31.8" r="4.1"/><path d="m26 12l-10.7-1.2m9.8 16.9l-13.3-1.5m17.6-3.6c5.5 0 10 4.5 10 10s-4.5 10-10 10H12.2c-2.1 0-3.6-1.9-3.2-4l7-32c.1-.6.7-1 1.3-1h11.8c4.7 0 8.4 3.8 8.4 8.5c0 4.5-3.5 8.3-8.1 8.5"/></g></symbol></svg>
+<div class="stills" aria-hidden="true"><i></i><b></b></div>
+<canvas id="torch" aria-hidden="true"></canvas>
+<header class="top"><a class="name" href="../" aria-label="SanderSax, all releases">SanderSax</a></header>
+<main>
+<section class="wall" id="wall">
+ <h1 id="title"><span>My</span> <span>Dose</span></h1>
+ <div class="low">
+  <div>
+   <div class="id"><img src="cover-300.jpg" width="52" height="52" alt="My Dose cover"><p><b>SanderSax</b>9 October 2026</p></div>
+   <p class="line">Before it all was ruined,<br>before I was mad</p>
+  </div>
+  <a class="spot s-spotify" href="https://open.spotify.com/track/1WhPwU3qOAsm9ykYwFq45g" aria-label="Listen to My Dose on Spotify"><svg aria-hidden="true" focusable="false"><use href="#i-spotify"/></svg><span>Spotify</span></a>
+ </div>
+</section>
+<section class="floor" id="floor">
+ <ul class="ways">
+  <li><a class="s-apple" href="https://music.apple.com/us/album/my-dose-single/6821047514?i=6821047515" aria-label="Listen to My Dose on Apple Music"><svg aria-hidden="true" focusable="false"><use href="#i-applemusic"/></svg><span>Apple Music</span></a></li>
+  <li><a class="s-ytm" href="https://music.youtube.com/watch?v=mp4VplSF_SI" aria-label="Listen to My Dose on YouTube Music"><svg aria-hidden="true" focusable="false"><use href="#i-youtubemusic"/></svg><span>YouTube Music</span></a></li>
+  <li><a class="s-yt" href="https://www.youtube.com/watch?v=mp4VplSF_SI" aria-label="Watch My Dose on YouTube"><svg aria-hidden="true" focusable="false"><use href="#i-youtube"/></svg><span>YouTube</span></a></li>
+  <li><a class="s-amazonmusic" href="https://music.amazon.com/albums/B0HMFRP6PG?trackAsin=B0HMG329FV" aria-label="Listen to My Dose on Amazon Music"><svg aria-hidden="true" focusable="false"><use href="#i-amazon"/></svg><span>Amazon Music</span></a></li>
+  <li><a class="s-tidal" href="https://tidal.com/track/568381617" aria-label="Listen to My Dose on TIDAL"><svg aria-hidden="true" focusable="false"><use href="#i-tidal"/></svg><span>TIDAL</span></a></li>
+  <li><a class="s-deezer" href="https://www.deezer.com/track/4336908572" aria-label="Listen to My Dose on Deezer"><svg aria-hidden="true" focusable="false"><use href="#i-deezer"/></svg><span>Deezer</span></a></li>
+  <li><a class="s-soundcloud" href="https://soundcloud.com/user-785950860/my-dose" aria-label="Listen to My Dose on SoundCloud"><svg aria-hidden="true" focusable="false"><use href="#i-soundcloud"/></svg><span>SoundCloud</span></a></li>
+  <li><a class="s-anghami" href="https://play.anghami.com/song/1306627232" aria-label="Listen to My Dose on Anghami"><svg aria-hidden="true" focusable="false"><use href="#i-anghami"/></svg><span>Anghami</span></a></li>
+  <li><a class="s-boomplay" href="https://www.boomplay.com/songs/EQsJ_3CzxT1yW1fButJrKMDO" aria-label="Listen to My Dose on Boomplay"><svg aria-hidden="true" focusable="false"><use href="#i-boomplay"/></svg><span>Boomplay</span></a></li>
+  <li><a class="s-iheart" href="https://www.iheart.com/artist/sandersax-33520732/albums/my-dose-438784386/" aria-label="Listen to My Dose on iHeartRadio"><svg aria-hidden="true" focusable="false"><use href="#i-iheartradio"/></svg><span>iHeartRadio</span></a></li>
+ </ul>
+ <p class="buy">Buy on <a href="https://music.apple.com/us/album/my-dose-single/6821047514?i=6821047515&amp;app=itunes" aria-label="Buy My Dose on iTunes">iTunes</a> or <a href="https://www.amazon.com/dp/B0HMG329FV" aria-label="Buy My Dose on Amazon">Amazon</a></p>
+ <ul class="follow">
+  <li><a class="s-tiktok" href="https://www.tiktok.com/@sandersax_create" aria-label="SanderSax on TikTok"><svg aria-hidden="true" focusable="false"><use href="#i-tiktok"/></svg><span>TikTok</span></a></li>
+  <li><a class="s-instagram" href="https://www.instagram.com/sandersax_character/" aria-label="SanderSax on Instagram"><svg aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg><span>Instagram</span></a></li>
+  <li><a class="s-youtube" href="https://www.youtube.com/@sandersax4337" aria-label="SanderSax on YouTube"><svg aria-hidden="true" focusable="false"><use href="#i-youtube"/></svg><span>YouTube</span></a></li>
+  <li><a class="s-spotify" href="https://open.spotify.com/artist/3oVtU3dTk11pApcAzKdjXL" aria-label="SanderSax on Spotify"><svg aria-hidden="true" focusable="false"><use href="#i-spotify"/></svg><span>Spotify</span></a></li>
+ </ul>
+ <a class="back" href="../">All SanderSax releases</a>
+ <div class="end" aria-hidden="true"></div>
+</section>
+</main>
+<script>
+(()=>{
+const cv=document.getElementById('torch'),gl=cv.getContext('webgl',{alpha:false,antialias:false,premultipliedAlpha:false,powerPreference:'high-performance'});
+if(!gl)return;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const title=document.getElementById('title'),wallEl=document.getElementById('wall'),spotEl=document.querySelector('.spot');
+const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;
+uniform sampler2D uWall,uFloor,uText,uWallR;uniform vec2 uRes,uTorch,uTextSize,uV;
+uniform float uDpr,uScroll,uWallH,uOn,uR,uTime,uDawn,uCam,uF,uHov,uSS;
+/* the rooms behind the wall, in units of half a door width: room half width, ceiling above the eye,
+   floor below the eye, door top above the eye, room depth, wall thickness, number of walls (the last door opens outside) */
+const float RW=3.6,HC=2.9,FL=3.4,HU=1.2,DZ=10.,TH=.55,NW=8.;
+float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float vn(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(hash(vec2(i,7.)),hash(vec2(i+1.,7.)),f);}
+float vn2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
+vec4 mk(vec2 w){return texture2D(uText,w/uTextSize);}
+/* the title cut cleanly into the plaster, only the faintest unevenness of a hand-held chisel */
+float cutAt(vec2 w){return smoothstep(.46,.54,mk(w).r+(vn2(w/23.)-.5)*.05);}
+/* every room is its own: the walls stand at uneven depths, the doors are off centre, of different widths and heights */
+float zw(float k){return k>NW-.5?k*DZ:k*DZ+(hash(vec2(k,25.))-.5)*5.;}
+float cx(float k){return k>NW-.5?0.:(hash(vec2(k,21.))-.5)*1.3;}
+float hw(float k){return k>NW-.5?1.:.85+.35*hash(vec2(k,22.));}
+float hu(float k){return k>NW-.5?HU:HU+(hash(vec2(k,23.))-.5)*.7;}
+float rw(float k){return RW*(.8+.4*hash(vec2(k,24.)));}
+float roomOf(float z){float k=floor(z/DZ)+1.;if(z>=zw(k))k+=1.;else if(k>1.5&&z<zw(k-1.))k-=1.;return k;}
+float opening(vec2 h,float k){
+ float jx=vn(h.y*2.3+k*13.)*.16+vn(h.y*9.+k*7.)*.06+vn(h.y*29.+k)*.02;
+ float jy=vn(h.x*2.1+k*5.)*.22+vn(h.x*8.+k*3.)*.07+vn(h.x*27.+k)*.02;
+ return min(hw(k)-jx-abs(h.x-cx(k)),h.y+hu(k)-jy);}
+/* light from the last doorway reaches a point only through every doorway between them */
+float dawnVis(vec3 p,vec3 dv){float v=1.;
+ for(int j=1;j<9;j++){float fj=float(j);float zj=zw(fj);if(zj<=p.z+.02)continue;
+  float s=(zj-p.z)/dv.z;vec2 y=p.xy+dv.xy*s;v*=smoothstep(-.3,.3,min(hw(fj)-abs(y.x-cx(fj)),y.y+hu(fj)));if(v<.002)break;}
+ return v;}
+vec3 sdir(){return normalize(vec3((uTorch-uV)/uF,1.));}
+float beamK(vec3 li,vec3 a){vec3 b=normalize(cross(vec3(0.,1.,0.),a));vec3 c=cross(a,b);float z=max(dot(li,a),1e-3);
+ vec2 q=vec2(dot(li,b),dot(li,c))/z;q=mat2(.95,.31,-.31,.95)*q;q*=vec2(1./2.4,1./.7);float r=length(q);
+ return smoothstep(.5,.05,r)*.85+smoothstep(1.1,.3,r)*.18;}
+/* broken plaster and brick on the floor, two sizes, each piece with its own contact shadow */
+vec2 debris(vec2 xz,float sc,float pr,inout vec3 n){
+ vec2 s=xz*sc,ci=floor(s),fi=fract(s);
+ if(hash(ci+9.)>pr)return vec2(0.,1.);
+ vec2 hc=vec2(hash(ci+3.1),hash(ci+7.7))*.44+.28;float an=hash(ci+2.2)*6.283;mat2 R=mat2(cos(an),-sin(an),sin(an),cos(an));
+ vec2 hs=vec2(.09+.16*hash(ci+1.3),.06+.09*hash(ci+5.));vec2 d=R*(fi-hc);
+ d+=(vec2(vn2(s*7.+ci),vn2(s*7.+ci+3.))-.5)*.05;
+ vec2 e=abs(d)-hs;float sd=max(e.x,e.y);
+ if(sd<0.){float bv=smoothstep(-.035,0.,sd);vec2 g=e.x>e.y?vec2(sign(d.x),0.):vec2(0.,sign(d.y));g=g*R;
+  n=normalize(vec3(g.x*bv*1.4+(hash(ci)-.5)*.3,-1.,g.y*bv*1.4+(hash(ci+.5)-.5)*.3));return vec2(1.,1.);}
+ return vec2(0.,1.-.5*exp(-sd/.025));}
+/* one ray into the rooms, returns torch light, dawn light, distance */
+vec3 room(vec2 css,vec3 ro,float S){
+ vec3 rd=normalize(vec3((css-uV)/uF,1.));if(abs(rd.x)<1e-4)rd.x=1e-4;
+ vec3 p=ro;float tt=0.;float kind=-1.;vec3 nn=vec3(0.,0.,-1.);float rk=1.;bool out_=false;
+ for(int i=0;i<14;i++){
+  float k=roomOf(p.z);float zp=k>1.5?zw(k-1.):-1e4;
+  if(k>1.5&&p.z<zp+TH-.001){ /* inside the thickness of a doorway */
+   float kk=k-1.;float tz=(zp+TH-p.z)/rd.z;float tx=(cx(kk)+sign(rd.x)*hw(kk)-p.x)/rd.x;
+   float ty=rd.y<0.?(-hu(kk)-p.y)/rd.y:1e4;float tf=rd.y>0.?(FL-p.y)/rd.y:1e4;
+   float tm=min(min(tx,ty),min(tz,tf));
+   if(tm==tz){p+=rd*(tz+.002);tt+=tz+.002;if(kk>NW-.5){out_=true;break;}continue;}
+   tt+=tm;p+=rd*tm;rk=kk;
+   if(tm==tx){nn=vec3(-sign(rd.x),0.,0.);kind=4.;}else if(tm==ty){nn=vec3(0.,1.,0.);kind=5.;}else{nn=vec3(0.,-1.,0.);kind=3.;}
+   break;}
+  float W=zw(k);float tx=(sign(rd.x)*rw(k)-p.x)/rd.x;float ty=rd.y<0.?(-HC-p.y)/rd.y:(FL-p.y)/rd.y;float tz=(W-p.z)/rd.z;
+  float tm=min(min(tx,ty),tz);vec3 q=p+rd*tm;
+  if(tm==tz){if(opening(q.xy,k)>0.){p=q+rd*.002;tt+=tm+.002;continue;}tt+=tm;p=q;rk=k;nn=vec3(0.,0.,-1.);kind=0.;break;}
+  tt+=tm;p=q;rk=k;
+  if(tm==tx){nn=vec3(-sign(rd.x),0.,0.);kind=1.;}else if(rd.y<0.){nn=vec3(0.,1.,0.);kind=2.;}else{nn=vec3(0.,-1.,0.);kind=3.;}
+  break;}
+ vec3 dc=vec3(0.,(FL-HU)*.5,NW*DZ+TH);
+ if(out_||kind<0.){ /* outside the last door: a cold dawn with torn cloud over a field of ruins */
+  float el=-rd.y/length(rd.xz),az=rd.x/rd.z;
+  float sky=S*(.42+.9*exp(-max(el,0.)*7.));
+  float cl=vn2(vec2(az*2.6+3.,el*16.))*.65+vn2(vec2(az*7.,el*42.)+5.)*.35;
+  sky*=.5+.85*smoothstep(.3,.85,cl)*(1.-exp(-max(el,0.)*10.))+.2*(1.-smoothstep(0.,.06,el));
+  float sk=.012+.035*vn(az*4.+3.)+.05*step(.55,vn(az*19.))*(.4+.6*vn(az*70.))+.03*step(.8,vn(az*47.+2.));
+  if(el>0.&&el<sk)sky=S*(.16+.1*vn(az*60.+el*80.));
+  if(rd.y>0.){float tg=(FL-p.y)/rd.y;vec2 g=(p+rd*tg).xz;float gr=texture2D(uFloor,g/4.).r;
+   vec3 gn=vec3(0.,-1.,0.);vec2 db=debris(g,.7,.6,gn);
+   vec3 gn2=vec3(0.,-1.,0.);vec2 db2=debris(g*.35+9.,1.,.6,gn2);
+   /* backlit by the dawn: the ground facing us is dark, the tops of the broken pieces and the crests of the heaps catch the sky */
+   float hp=vn2(g*.06)*.6+vn2(g*.21+4.)*.4;float cr=smoothstep(.5,.62,hp)-smoothstep(.62,.8,hp);
+   float fnd=1.-.8*smoothstep(.9,1.,max(abs(fract(g.x*.11+.3)*2.-1.),abs(fract(g.y*.07)*2.-1.)))*step(.5,vn2(floor(g*.11)));
+   float gv=S*(.012+.05*gr+.05*smoothstep(.45,.8,hp)+.2*cr*gr)*db.y*db2.y*fnd;
+   if(db.x>.5)gv=S*(.05+.16*max(gn.z,0.)+.08*gr);
+   if(db2.x>.5)gv=S*(.06+.2*max(gn2.z,0.)+.1*gr);
+   sky=mix(gv,S*(.13+.05*vn(az*60.)),1.-exp(-tg/110.));}
+  return vec3(0.,sky,tt+30.);}
+ /* surface */
+ vec2 uv;vec3 tn;float hr=hash(vec2(rk,3.));
+ if(kind==3.){uv=p.xz/5.5+hr;tn=texture2D(uFloor,uv).rgb;}
+ else{uv=(kind==0.?p.xy:kind==1.?p.zy:kind==4.?vec2(p.z*1.3,p.y):p.xz)/5.+vec2(hr,hash(vec2(rk,9.)));tn=texture2D(uWallR,uv).rgb;}
+ float alb=tn.r;vec2 nm=vec2(tn.g*2.-1.,-(tn.b*2.-1.));vec3 n;
+ if(kind==0.)n=normalize(vec3(nm.x,nm.y,-1.));
+ else if(kind==1.||kind==4.)n=normalize(nn+vec3(0.,nm.y,nm.x*nn.x*-1.)*.9);
+ else n=normalize(nn+vec3(nm.x,0.,nm.y)*(kind==3.?1.:.7));
+ alb*=.78+.32*hr;alb*=1.-.38*smoothstep(.55,.8,vn2((kind==3.?p.xz:kind==1.?p.zy:p.xy)*.45+rk*7.3));
+ float RWk=rw(rk),dn=zw(rk)-p.z,dp=p.z-(rk>1.5?zw(rk-1.)+TH:-1e4);
+ float wet=0.,ao=1.;
+ if(kind==3.){alb*=.9;wet=smoothstep(.6,.72,vn2(p.xz*.32+rk*4.1))*.45;alb*=1.-.4*wet;
+  /* rubble heaped against the walls and each threshold, loose pieces across the floor */
+  float edge=min(RWk-abs(p.x),min(dn,dp));
+  float hp=smoothstep(1.3,0.,edge-.5*vn(p.z*1.7+p.x+rk))*smoothstep(.25,.7,vn2(p.xz*2.2));
+  alb=mix(alb,.5+.3*vn2(p.xz*9.),hp*.7);n=normalize(n+vec3(vn2(p.xz*6.)-.5,0.,vn2(p.xz*6.+4.)-.5)*hp*1.6);
+  vec2 d1=debris(p.xz,1.6,.12+.45*hp,n);vec2 d2=debris(p.xz+17.,4.,.25+.4*hp,n);
+  if(d1.x+d2.x>.5){alb=.42+.3*hash(floor(p.xz*(d1.x>.5?1.6:4.)));wet*=.2;}
+  ao*=d1.y*d2.y;}
+ else if(kind==2.){alb*=.8;}
+ else{float dl=FL-1.2-.7*vn(p.x*.6+p.z*.6+rk*3.);float damp=smoothstep(dl-.1,dl+.35,p.y);
+  alb*=1.-.4*damp;alb*=1.-.16*exp(-pow((p.y-dl)/.07,2.));
+  float sx=kind==1.?p.z:p.x;float st=smoothstep(.62,.92,vn(sx*2.7+rk*11.))*smoothstep(FL,-HC,p.y);alb*=1.-.32*st;
+  wet=damp*.25;}
+ /* the torch, held at the chest, a real beam with inverse square falloff */
+ vec3 Lp=ro+vec3(.25,.5,.15);vec3 lv=p-Lp;float ld=length(lv);vec3 li=lv/ld;float ca=dot(li,sdir());
+ float cone=beamK(li,sdir())+.01;
+ float ndl=max(dot(n,-li),0.);
+ float tor=uOn*(1.-.4*uDawn)*cone*36./(ld*ld+5.);
+ vec3 rr=reflect(li,n);float sp=pow(max(dot(rr,-rd),0.),36.)*wet;
+ float ct=alb*tor*ndl+tor*sp*1.6;
+ /* the dawn through the doorways */
+ vec3 dv=dc-p;float dd=length(dv);vec3 dl=dv/dd;float vis=dawnVis(p,dv);
+ float em=max(dl.z,0.);
+ float cd=alb*S*vis*max(dot(n,dl),0.)*em*55./(dd*dd+40.);
+ cd+=alb*S*3./(dd*dd+90.)*(.5+.5*max(-n.y,0.)+.3);
+ vec3 r2=reflect(rd,n);cd+=wet*S*vis*pow(max(dot(r2,dl),0.),60.)*1.2;
+ /* corners and the foot of each wall stay in shadow */
+ if(kind==1.){ao*=(1.-.6*exp(-(FL-p.y)/.5))*(1.-.45*exp(-(p.y+HC)/.6))*(1.-.5*exp(-dn/.6))*(1.-.4*exp(-max(dp,0.)/.6));}
+ else if(kind==3.){ao*=(1.-.6*exp(-(RWk-abs(p.x))/.5))*(1.-.6*exp(-dn/.5))*(1.-.35*exp(-max(dp,0.)/.5));}
+ else if(kind==0.){ao*=(1.-.6*exp(-(FL-p.y)/.5))*(1.-.5*exp(-(RWk-abs(p.x))/.6))*(1.-.72*exp(-(p.y+HC)/1.))*(.8+.2*smoothstep(-HC,-HC+2.5,p.y));}
+ else if(kind==2.){ao*=(1.-.5*exp(-(RWk-abs(p.x))/.6))*(1.-.5*exp(-dn/.6));}
+ return vec3(ct*ao,cd*ao,tt);}
+vec2 wallC(vec2 w,vec2 tw){
+ float s=max(uRes.x/1600.,uWallH/1100.);vec2 sz=vec2(1600.,1100.)*s;vec2 off=(vec2(uRes.x,uWallH)-sz)*.5;
+ vec3 t=texture2D(uWall,(w-off)/sz).rgb;float alb=t.r;vec3 n=vec3(t.g*2.-1.,-(t.b*2.-1.),0.);float ao=1.;
+ vec4 M=mk(w);
+ /* the torch is held high to the left and pointed down across the wall: a long slanted beam,
+    hot near the hand, spreading and fading along the plaster, never a round spot */
+ vec2 bd=normalize(vec2(1.,.3)),bn=vec2(-bd.y,bd.x);
+ vec2 rel=(w-tw)/uR;float u=dot(rel,bd),v=dot(rel,bn);
+ float along=smoothstep(-1.3,-.5,u)*exp(-max(u+.5,0.)*.7);
+ float wd=.12+.2*max(u+1.3,0.);
+ float beam=along*exp(-v*v/(wd*wd)*1.4)+.07*exp(-(u*u/5.+v*v/.8));
+ vec3 Lp=vec3(tw-bd*1.7*uR,.26*uR);
+ vec3 lv=vec3(w,0.)-Lp;float ld=length(lv);vec3 li=lv/ld;float L0=length(vec3(tw,0.)-Lp);
+ vec2 toL=normalize(Lp.xy-w+vec2(.001));
+ /* the title is cut shallow into the plaster: a thin shadow under the edge nearest the torch,
+    the far edge of each cut catches the light, the floor of the cut is fresh plaster, paler than the old wall in light and in shadow */
+ float wash0=smoothstep(.3,.7,M.b);float halo=clamp(M.b/.18,0.,1.)*(1.-wash0);
+ n.xy*=1.-.7*halo;alb=mix(alb,.46+.06*vn2(w/50.),halo*.7);
+ float cut=cutAt(w);
+ float sh1=cut*(1.-cutAt(w+toL*3.));
+ float lip=cut*(1.-cutAt(w-toL*1.8));
+ alb=mix(alb,.92+.05*vn2(w/40.),cut*.8);
+ n.xy*=1.-.55*cut;n.xy=mix(n.xy,toL*vec2(1.,-1.)*.85,lip);
+ ao*=(1.-.12*cut*(1.-lip))*(1.-.8*sh1);
+ /* knife scratches: a hairline groove, its far edge catching the torch */
+ float g0=M.g,g1=mk(w-toL*1.6).g;float gr=clamp(g0*1.2,0.,1.);
+ alb*=1.-.6*gr;n.xy+=toL*vec2(1.,-1.)*clamp(g1-g0,0.,1.)*1.6;
+ /* lime wash brushed on the plaster where the Spotify link is, ragged only where the brush ran out */
+ float brush=vn2(vec2(w.x/60.,w.y/1.8))*.6+vn2(vec2(w.x/11.,w.y/1.2))*.4;
+ float wash=smoothstep(.3,.7,M.b+(vn2(w/vec2(5.,40.))-.5)*.22*(1.-M.b*M.b));
+ alb=mix(alb,.7+.1*brush,wash);n.xy=mix(n.xy,n.xy*.45+vec2(0.,(brush-.5)*.25),wash);
+ n.z=sqrt(max(.05,1.-dot(n.xy,n.xy)));n=normalize(n);
+ vec3 l=-li;l.y=-l.y;
+ float ndl=max(dot(n,l),0.);float g0n=Lp.z/L0;
+ float light=beam*ndl/g0n*.95*uOn*(1.-.45*uDawn);
+ float c=alb*(.08+light)*ao;
+ /* the name stays readable where the beam has left it: the cut floor a shade lighter, the lit edge faint */
+ c=max(c,cut*(.1+.03*vn2(w/30.))*(1.-.6*sh1))+lip*.05;
+ c=max(c,wash*alb*(.78+.16*uHov)*(.85+.15*ndl));
+ return vec2(c,0.);}
+vec2 roomsC(vec2 css){
+ float cT=0.,cD=0.;
+  float S=.2+.7*uDawn;
+  /* the walk keeps to the line of the doors, which do not line up */
+  float kc=roomOf(uCam),z0=kc>1.5?zw(kc-1.):0.,z1=zw(kc),fc=clamp((uCam-z0)/(z1-z0),0.,1.);
+  vec3 ro=vec3(mix(kc>1.5?cx(kc-1.):.35,cx(kc),smoothstep(.15,1.,fc)),0.,uCam);
+  vec3 a=vec3(0.);float tc=0.;float ns=0.;
+  for(int sI=0;sI<4;sI++){if(float(sI)>=uSS)break;
+   vec2 o=uSS<1.5?vec2(0.):uSS<2.5?(sI==0?vec2(-.25,-.25):vec2(.25,.25)):(sI==0?vec2(-.125,-.375):sI==1?vec2(.375,-.125):sI==2?vec2(.125,.375):vec2(-.375,.125));
+   vec3 rs=room(css+o/uDpr,ro,S);a+=rs;ns+=1.;if(sI==0)tc=rs.z;}
+  a/=ns;cT=a.x;cD=a.y;
+  /* dust in the air: the torch beam and the dawn coming through the doorways */
+  vec3 rd=normalize(vec3((css-uV)/uF,1.));vec3 sd=sdir();vec3 Lp=ro+vec3(.25,.5,.15);
+  vec3 dc=vec3(0.,(FL-HU)*.5,NW*DZ+TH);
+  float dust=.55+.9*vn2(css/85.+vec2(uTime*.05,uTime*.02))*vn2(css/23.-vec2(uTime*.11,0.));
+  float tmax=min(tc,95.);float vb=0.,vd=0.;float jt=.5+.7*(hash(gl_FragCoord.xy+fract(uTime))-.5);
+  for(int s=0;s<4;s++){float ts=tmax*(float(s)+jt)/4.;vec3 x=ro+rd*ts;
+   vec3 lv=x-Lp;float l=length(lv);float ca=dot(lv/l,sd);
+   vb+=beamK(lv/l,sd)*6./(l*l+5.);
+   vec3 dv=dc-x;float dd=length(dv);vd+=dawnVis(x,dv)*max(dv.z/dd,0.)*30./(dd*dd+30.);}
+  float seg=tmax/4.;
+  cT+=uOn*(1.-.4*uDawn)*vb*seg*.022*dust;
+  cD+=S*vd*seg*.004*dust;
+  /* bloom round the bright doorway */
+  float zd=max(NW*DZ-uCam,.5);vec2 dcp=uV+uF*vec2(-ro.x,(FL-HU)*.5)/zd;vec2 hs=uF*vec2(1.,(FL+HU)*.5)/zd;
+  vec2 q=max(abs(css-dcp)-hs,0.);float bl=exp(-length(q)/(hs.x*1.6+6.));cD+=S*bl*.1;
+ return vec2(cT,cD);}
+void main(){
+ vec2 css=vec2(gl_FragCoord.x,uRes.y*uDpr-gl_FragCoord.y)/uDpr;
+ vec2 w=css+vec2(0.,uScroll);
+ vec2 tw=uTorch+vec2(0.,uScroll);
+ /* the wall breaks off along a ragged line and the rooms come up out of the dark below it, blended, no seam */
+ float edgeY=uWallH-30.+(vn(w.x/140.)*.6+vn(w.x/37.)*.4)*40.;
+ float F=90.;float m=smoothstep(edgeY-F,edgeY+F,w.y+(vn2(w/vec2(30.,12.))-.5)*50.);
+ vec2 c=vec2(0.);
+ if(m<.999)c+=wallC(w,tw)*(1.-m);
+ if(m>.001)c+=roomsC(css)*m;
+ c*=1.-.55*exp(-abs(w.y-edgeY)/55.);
+ float cT=c.x,cD=c.y;
+ vec2 vg=(css-uRes*.5)/uRes;float vig=1.-.32*dot(vg,vg)*2.;
+ cT*=vig;cD*=vig;
+ vec3 col=vec3(cT*.93+.012,cT*.97+.014,cT+.018)+cD*vec3(.80,.9,1.08);
+ col=1.-exp(-col*1.6);
+ col+=(hash(gl_FragCoord.xy+fract(uTime))-.5)/255.;
+ gl_FragColor=vec4(col,1.);
+}
+`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(o));return o}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
+gl.useProgram(pr);
+const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const ap=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
+const U={};['uWall','uFloor','uText','uWallR','uRes','uTorch','uTextSize','uDpr','uScroll','uWallH','uOn','uR','uTime','uDawn','uCam','uF','uHov','uV','uSS'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
+function tex(unit,src,rep){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src);
+ const wr=rep?gl.REPEAT:gl.CLAMP_TO_EDGE;gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wr);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wr);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,rep?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);if(rep)gl.generateMipmap(gl.TEXTURE_2D);return t}
+gl.uniform1i(U.uWall,0);gl.uniform1i(U.uFloor,1);gl.uniform1i(U.uText,2);gl.uniform1i(U.uWallR,3);
+/* the title, the scratches and the lime-wash band are drawn into one mask: red the cut, green the knife, blue the wash */
+const mk=document.createElement('canvas'),mx=mk.getContext('2d');let textTex=null;
+let vw=0,vh=0,dpr=1,wallH=0,spots=[];
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+/* capitals scratched with a knife, one line per stroke, as a hand would */
+const GL={A:[.8,[[0,1,.4,0,.8,1],[.16,.62,.64,.62]]],B:[.72,[[0,1,0,0,.5,0,.68,.1,.68,.34,.5,.47,0,.47],[.5,.47,.72,.58,.72,.88,.52,1,0,1]]],
+C:[.75,[[.75,.15,.55,0,.25,0,.04,.22,0,.5,.04,.78,.25,1,.55,1,.75,.86]]],D:[.75,[[0,0,0,1,.42,1,.68,.82,.75,.5,.68,.18,.42,0,0,0]]],
+E:[.65,[[.65,0,0,0,0,1,.65,1],[0,.48,.5,.48]]],G:[.78,[[.75,.15,.55,0,.25,0,.04,.22,0,.5,.04,.78,.25,1,.55,1,.76,.86,.76,.56,.45,.56]]],
+H:[.72,[[0,0,0,1],[.72,0,.72,1],[0,.5,.72,.5]]],I:[.12,[[.06,0,.06,1]]],L:[.6,[[0,0,0,1,.6,1]]],M:[.9,[[0,1,0,0,.45,.62,.9,0,.9,1]]],
+N:[.75,[[0,1,0,0,.75,1,.75,0]]],O:[.82,[[.41,0,.12,.12,0,.5,.12,.88,.41,1,.7,.88,.82,.5,.7,.12,.41,0]]],P:[.68,[[0,1,0,0,.5,0,.68,.12,.68,.36,.5,.5,0,.5]]],
+R:[.72,[[0,1,0,0,.5,0,.68,.12,.68,.36,.5,.5,0,.5],[.36,.5,.72,1]]],S:[.7,[[.68,.12,.48,0,.2,0,.03,.14,.07,.36,.4,.5,.64,.62,.7,.84,.5,1,.2,1,0,.86]]],
+T:[.72,[[0,0,.72,0],[.36,0,.36,1]]],U:[.72,[[0,0,0,.74,.16,1,.56,1,.72,.74,.72,0]]],V:[.8,[[0,0,.4,1,.8,0]]],W:[1.05,[[0,0,.24,1,.52,.32,.8,1,1.05,0]]],
+Y:[.76,[[0,0,.38,.5,.76,0],[.38,.5,.38,1]]],"’":[.12,[[.08,0,.03,.26]]]," ":[.42,[]]};
+function scratch(text,x,y,h,rot,seed){mx.save();mx.translate(x,y);mx.rotate(rot);mx.strokeStyle='rgb(0,235,0)';mx.lineCap='round';mx.lineJoin='round';mx.globalCompositeOperation='lighter';
+ let cx=0,n=seed;for(const ch of text){const g=GL[ch]||GL[' '];const ox=cx,oy=(rnd(n)-.5)*h*.1,sl=.06+(rnd(n+1)-.5)*.08,sc=h*(.94+rnd(n+2)*.12);
+  for(const st of g[1]){n+=3;const P=[];for(let i=0;i<st.length;i+=2){const yy=st[i+1];P.push([ox+(st[i]+sl*(1-yy))*sc+(rnd(n+i)-.5)*h*.07,oy+yy*sc-h+(rnd(n+i+50)-.5)*h*.07])}
+   const ov=.07,a=P[0],b2=P[1]||P[0],c=P[P.length-1],d=P[P.length-2]||c;
+   P[0]=[a[0]+(a[0]-b2[0])*ov,a[1]+(a[1]-b2[1])*ov];P[P.length-1]=[c[0]+(c[0]-d[0])*ov,c[1]+(c[1]-d[1])*ov];
+   const pass=rnd(n+7)>.62?2:1;for(let k=0;k<pass;k++){mx.lineWidth=k?.9:1.25+rnd(n+9)*.7;mx.beginPath();P.forEach((p,i)=>{const q=[p[0]+k*1.3,p[1]-k*.7];i?mx.lineTo(q[0],q[1]):mx.moveTo(q[0],q[1])});mx.stroke()}}
+  cx+=(g[0]+.24)*h*(.96+rnd(n+3)*.1);n+=11}
+ mx.restore();return cx}
+/* the lime wash is painted in one clean band, exactly the size of the link */
+function band(r){mx.save();mx.globalCompositeOperation='lighter';mx.filter='blur(5px)';mx.fillStyle='rgb(0,0,255)';mx.fillRect(Math.round(r.x),Math.round(r.y),Math.round(r.w),Math.round(r.h));mx.restore()}
+/* how wide a scratched line comes out at a given letter height, so it can be fitted inside the gutter */
+function scratchW(text,h){let w=0;for(const ch of text){const g=GL[ch]||GL[' '];w+=(g[0]+.24)*h*1.01}return w}
+function fitScratch(text,x,y,h,rot,seed,maxW){const s=Math.min(h,maxW/scratchW(text,1)*.94);const w=scratch(text,x,y,s,rot,seed);return[x+w/2,y-s*.5]}
+function mask(){const sy=scrollY;mk.width=Math.max(1,Math.round(vw));mk.height=Math.max(1,Math.round(wallH));
+ mx.fillStyle='#000';mx.fillRect(0,0,mk.width,mk.height);
+ const cs=getComputedStyle(title),fs=parseFloat(cs.fontSize);mx.font=`400 ${fs}px Frick`;mx.textBaseline='alphabetic';
+ const OFF=20000;mx.save();mx.shadowColor='#f00';mx.shadowBlur=Math.max(3,fs*.035);mx.shadowOffsetX=OFF;mx.fillStyle='#f00';
+ let tb=null;
+ for(const sp of title.querySelectorAll('span')){const bb=sp.getBoundingClientRect();const T=sp.textContent.toUpperCase();
+  const m=mx.measureText(T),asc=m.fontBoundingBoxAscent||fs*.8,dsc=m.fontBoundingBoxDescent||fs*.2;
+  if(!ST)mx.fillText(T,bb.left-OFF,bb.top+sy+(bb.height-(asc+dsc))/2+asc);tb=tb?{t:Math.min(tb.t,bb.top+sy),b:Math.max(tb.b,bb.bottom+sy),l:Math.min(tb.l,bb.left),r:Math.max(tb.r,bb.right)}:{t:bb.top+sy,b:bb.bottom+sy,l:bb.left,r:bb.right}}
+ mx.restore();
+ /* a soft patch of smoothed plaster round the name, where it was cut, so the busy wall never swallows a letter */
+ if(!ST){mx.save();mx.globalCompositeOperation='lighten';mx.shadowColor=mx.fillStyle=mx.strokeStyle='rgb(0,0,46)';mx.shadowBlur=fs*.2;mx.shadowOffsetX=OFF;mx.lineWidth=fs*.14;mx.lineJoin='round';
+  for(const sp of title.querySelectorAll('span')){const bb=sp.getBoundingClientRect();const T=sp.textContent.toUpperCase();
+   const m=mx.measureText(T),asc=m.fontBoundingBoxAscent||fs*.8,dsc=m.fontBoundingBoxDescent||fs*.2,y=bb.top+sy+(bb.height-(asc+dsc))/2+asc;
+   mx.strokeText(T,bb.left-OFF,y);mx.fillText(T,bb.left-OFF,y)}
+  mx.restore()}
+ const sr=spotEl.getBoundingClientRect();if(!ST)band({x:sr.left,y:sr.top+sy,w:sr.width,h:sr.height});
+ /* what someone scratched into the wall, found only by the torch */
+ const ph=vw<900;spots=[[(tb.l+tb.r)/2,(tb.t+tb.b)/2]];
+ const G=parseFloat(getComputedStyle(wallEl).paddingLeft)||16;
+ if(ST){}else if(ph){const top=86,bot=tb.t-24,hh=Math.max(120,bot-top);
+  spots.push(fitScratch('GIVE ME ANOTHER CHANCE',G+4,top+hh*.4,Math.min(24,vw*.058),-.06,11,vw-2*G-8));
+  spots.push(fitScratch('BLOW THE DUST AWAY',vw*.3,top+hh*.8,Math.min(20,vw*.05),.04,23,vw*.7-G-6))}
+ else{const x0=vw*.58;
+  spots.push(fitScratch('GIVE ME ANOTHER CHANCE',x0,vh*.22,34,-.05,11,vw-G-x0));
+  spots.push(fitScratch('BLOW THE DUST AWAY',x0+50,vh*.37,28,.035,23,vw-G-x0-50));
+  spots.push(fitScratch('I’LL HEAL MY SPIRITS',vw*.1,vh*.2,27,.03,37,vw*.4))}
+ if(!textTex){textTex=gl.createTexture()}
+ gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,textTex);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,mk);
+ for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+ gl.uniform2f(U.uTextSize,mk.width,mk.height)}
+const PL=/^#plate=/.test(location.hash)?parseFloat(location.hash.slice(7)):-1,ST=/#still/.test(location.hash);
+const stW=document.querySelector('.stills i');let SS=2,slow=0,lastT=0;
+let Vx=0,Vy0=0,Vy1=0,Vy=0,Fl=400;
+function size(){vw=document.documentElement.clientWidth;vh=innerHeight;dpr=Math.min(devicePixelRatio||1,vw<900?1.5:1);
+ cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);gl.viewport(0,0,cv.width,cv.height);
+ wallH=wallEl.offsetHeight;gl.uniform2f(U.uRes,vw,vh);gl.uniform1f(U.uDpr,dpr);gl.uniform1f(U.uWallH,wallH);gl.uniform1f(U.uR,Math.max(260,Math.min(vw,vh)*(vw<900?.62:.5)));
+ if(vw<900){Vx=vw*.7;Vy0=vh*.34;Vy1=vh*.63;Fl=vw}else{Vx=vw*.7;Vy0=vh*.36;Vy1=vh*.42;Fl=vh}
+ if(PL>=0){Vx=vw*.55;Vy0=Vy1=vh*.44;Fl=vh*1.05}
+ gl.uniform1f(U.uF,Fl);gl.uniform1f(U.uSS,SS);if(stW)stW.style.height=wallH+'px';mask()}
+/* where the torch points: the title first, then down the rooms toward the far door, or wherever the hand points it */
+let tx=0,ty=0,px=null,py=null,lastPoint=-1e9,on=0,onT=0,t0=0,hov=0,hv=0;
+const NWD=80;
+function walk(){const mxs=document.documentElement.scrollHeight-vh;return Math.min(1,Math.max(0,(scrollY-wallH*.5)/Math.max(1,mxs-wallH*.5)))}
+const home=now=>{const p=Math.min(1,Math.max(0,scrollY/(wallH*.85))),e=p*p*(3-2*p);
+ let ax=spots[0]?spots[0][0]:vw/2,ay=spots[0]?spots[0][1]-scrollY:vh/2;
+ if(!still&&spots.length>1&&now>0){/* idle: the torch searches the wall, stop by stop, and comes back to the name */
+  const per=4.2,s=now/1000/per,L=(spots.length-1)*3,i=((Math.floor(s)%L)+L)%L,f=s-Math.floor(s),k=f<.55?f/.55:1,kk=k*k*(3-2*k);
+  const seq=[];spots.forEach((v,j)=>{if(j){seq.push(0);seq.push(0);seq.push(j)}});const a=spots[seq[i]],b2=spots[seq[(i+1)%seq.length]];
+  ax=a[0]+(b2[0]-a[0])*kk;ay=a[1]+(b2[1]-a[1])*kk-scrollY}
+ const bx=Vx-Fl*.35/20,by=Vy+Fl*1.2/14;return[ax+(bx-ax)*e,ay+(by-ay)*e]};
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){px=e.clientX;py=e.clientY;lastPoint=performance.now()}},{passive:true});
+addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;lastPoint=performance.now()},{passive:true});
+addEventListener('touchmove',e=>{const t=e.touches[0];if(t){px=t.clientX;py=t.clientY;lastPoint=performance.now()}},{passive:true});
+spotEl.addEventListener('pointerenter',()=>{hov=1;draw()});spotEl.addEventListener('pointerleave',()=>{hov=0;draw()});
+spotEl.addEventListener('focus',()=>{hov=1;draw()});spotEl.addEventListener('blur',()=>{hov=0;draw()});
+let raf=0,last=0;
+function frame(now){raf=0;
+ const fp=walk(),ss=x=>x*x*(3-2*x),endD=Fl/(vw<900?vw*.2:vh*.15);
+ Vy=Vy0+(Vy1-Vy0)*ss(Math.min(1,Math.max(0,(fp-.55)/.45)));gl.uniform2f(U.uV,Vx,Vy);
+ const cam=PL>=0?PL:ss(fp)*(NWD-endD);gl.uniform1f(U.uCam,cam);
+ const dn=Math.min(1,Math.max(0,(fp-.5)/.5));gl.uniform1f(U.uDawn,PL>=0?.35:dn*dn);
+ const[hx,hy]=home(now-t0);let gx=hx,gy=hy;
+ if(px!==null&&now-lastPoint<(matchMedia('(pointer:fine)').matches?1e9:2600)){gx=px;gy=py}
+ const k=still?1:.1;tx+=(gx-tx)*k;ty+=(gy-ty)*k;
+ const s=now/1000,jx=still?0:Math.sin(s*.9)*5+Math.sin(s*2.3)*1.6,jy=still?0:Math.cos(s*.67)*4+Math.sin(s*1.7)*1.4;
+ if(onT){on=Math.min(1,(now-onT)/90)}
+ hv+=(hov-hv)*(still?1:.2);gl.uniform1f(U.uHov,hv);
+ gl.uniform2f(U.uTorch,tx+jx,ty+jy);gl.uniform1f(U.uScroll,scrollY);gl.uniform1f(U.uOn,on);gl.uniform1f(U.uTime,still?0:(s%1000));
+ gl.drawArrays(gl.TRIANGLES,0,3);
+ if(!still||on<1)loop()}
+function loop(){if(raf||document.hidden)return;raf=requestAnimationFrame(t=>{if(t-last<33){raf=0;loop();return}
+ if(last&&t-last>70&&SS>1&&++slow>8){SS=1;gl.uniform1f(U.uSS,1)}last=t;frame(t)})}
+const draw=()=>{if(still){if(!raf)raf=requestAnimationFrame(frame)}else loop()};
+addEventListener('scroll',draw,{passive:true});
+addEventListener('resize',()=>{size();if(raf){cancelAnimationFrame(raf);raf=0}if(on)frame(performance.now());draw()});
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();document.documentElement.classList.remove('on')});
+document.addEventListener('visibilitychange',draw);
+function img(src){return new Promise((res,rej)=>{const i=new Image();i.decoding='async';i.onload=()=>res(i);i.onerror=rej;i.src=src})}
+const go=()=>Promise.all([img('r22a/wall.webp'),img('r22a/floor.webp'),img('r22a/room.webp'),document.fonts?document.fonts.load('400 100px Frick'):0]).then(([w,f,rw])=>{
+ tex(0,w,false);tex(1,f,true);
+ /* the rooms get a seamless square of the same plaster */
+ tex(3,rw,true);
+ size();t0=performance.now();const[hx,hy]=home(0);tx=hx;ty=hy;
+ onT=performance.now();frame(onT);document.documentElement.classList.add('on');draw()}).catch(()=>{});
+if(document.readyState==='complete')go();else addEventListener('load',go);
+})();
+</script>
+</body>
+</html>
