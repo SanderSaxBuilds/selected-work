@@ -30,7 +30,7 @@
 <link rel="preload" as="image" href="r22b/hero-m.webp" media="(max-width:899px)">
 <link rel="preload" as="image" href="r22b/hero-d.webp" media="(min-width:900px)">
 <style>
-@font-face{font-family:"Career";src:url("r22b/career.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Career";src:url("r22b/career.woff2") format("woff2");font-weight:500;font-style:normal;font-display:optional}
 @font-face{font-family:"Schibsted Grotesk";src:url("r22b/schibsted-grotesk.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Syne";src:url("r22b/syne.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
 :root{--ground:#0a0908;--ink:#efece6;--dim:#d6d0c5;--gold:#d7a63e;--arena:#8fd4e8;--safe:#1c0605;--safe-ink:#f0d9cf;--safe-dim:#e6bfb0}
@@ -59,7 +59,8 @@ h1{margin:0;font-family:"Career",serif;font-weight:500;font-size:clamp(4.5rem,23
 
 /* 2. the vest panel: where the round stopped, the services across the carrier */
 .ledger{position:relative;isolation:isolate;overflow:hidden;padding:36px 16px 108vw;background:#16130f}
-.ledger .bg{object-position:50% 100%}
+.ledger .bg{object-position:50% 100%;visibility:hidden}
+.ledger .bg.loaded{visibility:visible}
 .ledger .tag{margin:0 0 22px;font-size:1rem;line-height:1.45;color:var(--dim);max-width:30ch}
 .p-lead{display:inline-flex;align-items:center;gap:14px;text-decoration:none;min-height:72px;margin-bottom:26px}
 .p-lead b{font-family:"Career",serif;font-weight:500;font-size:3.6rem;line-height:1;letter-spacing:-.02em;color:#fff;
@@ -118,6 +119,9 @@ h1{margin:0;font-family:"Career",serif;font-weight:500;font-size:clamp(4.5rem,23
  .foot{padding:56px 48px 72px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:32px}
  .all{margin-top:0}
 }
+@media (max-width:899px){
+ .name,.all{display:inline-flex;align-items:center;min-height:44px}
+}
 @media (prefers-reduced-motion:reduce){.hero .bg.dim{animation:none!important;opacity:0}}
 </style>
 </head>
@@ -159,6 +163,8 @@ h1{margin:0;font-family:"Career",serif;font-weight:500;font-size:clamp(4.5rem,23
 (()=>{
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const hero=document.querySelector('.hero');
+const vest=document.querySelector('.ledger .bg');
+vest.addEventListener('load',()=>vest.classList.add('loaded'),{once:true});
 const fill=el=>{el.querySelectorAll('[data-srcset]').forEach(s=>{s.srcset=s.dataset.srcset;s.removeAttribute('data-srcset')});el.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')})};
 const late=()=>{
  if(!still){fill(hero);const d=hero.querySelector('.bg.dim');const on=()=>hero.classList.add('cue');d.complete&&d.naturalWidth?on():d.addEventListener('load',on,{once:true});

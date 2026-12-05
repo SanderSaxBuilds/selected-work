@@ -49,7 +49,8 @@ body{font-synthesis:none}
 body{background:var(--chart);color:var(--ink);font-family:"Archivo",sans-serif}
 .copy{padding:40px 16px 60px;container-type:inline-size}
 h1{margin:0;font-weight:800;text-align:center;line-height:1;letter-spacing:-.02em}
-h1 span{display:block;animation:rise .32s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes title-rise{from{transform:translateY(.3em)}to{transform:none}}
+h1 span{display:block;animation:title-rise .32s cubic-bezier(.2,.7,.2,1) backwards}
 h1 .l1{font-size:23cqi;animation-delay:.05s}
 h1 .l2{font-size:17cqi;margin-top:.12em;animation-delay:.17s}
 h1 .l3{font-size:16cqi;margin-top:.14em;animation-delay:.29s}
@@ -112,6 +113,10 @@ body{padding-bottom:env(safe-area-inset-bottom,0px)}
  .art{display:flex;flex-direction:column;align-items:center;background:var(--ink)}
  .art>img:first-child{flex:none;width:min(100%,100vh);height:auto;aspect-ratio:1}
  .art img.plate{flex:1 1 0;min-height:0;height:auto;aspect-ratio:auto}
+}
+@media (max-width:899px){
+ .buy a,.all,.jump a{display:inline-flex;align-items:center;min-height:44px}
+ .tracks a{min-height:44px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>

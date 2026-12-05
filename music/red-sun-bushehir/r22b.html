@@ -121,6 +121,9 @@ a:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
  .side .b img{width:44px;height:44px;display:block;box-shadow:0 0 0 2px rgba(232,214,176,.55)}
 }
 @media (prefers-reduced-motion:reduce){.loom{display:none!important}}
+@media (max-width:899px){
+ .name,.buy a{display:inline-flex;align-items:center;min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -168,8 +171,12 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const head=document.getElementById('head'),loom=document.getElementById('loom');
 if(scrollY>200||location.hash)return;
 let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(head);
-loom.classList.add('on');let r=0,last=0;
-function go(){requestAnimationFrame(step)}
+let r=0,last=0;
+function go(){
+  if(document.hidden||!vis)return;
+  loom.classList.add('on');
+  requestAnimationFrame(step);
+ }
 function step(now){
  if(document.hidden||!vis){loom.classList.remove('on');return;}
  if(now-last<33){requestAnimationFrame(step);return;}last=now;
@@ -177,7 +184,7 @@ function step(now){
  if(r>=220){loom.classList.remove('on');return;}
  requestAnimationFrame(step);
 }
-if(head.complete)go();else{head.addEventListener('load',go);head.addEventListener('error',()=>loom.classList.remove('on'));}
+head.decode().then(go,()=>{});
 })();
 </script>
 </body>
