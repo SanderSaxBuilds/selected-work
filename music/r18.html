@@ -124,6 +124,8 @@ h2{font-family:"Syne",sans-serif;font-weight:700;letter-spacing:-.03em;font-size
 .bg .b-full-extension{background:#2f3014}
 .bg .b-face{background:linear-gradient(rgba(244,242,239,.9),rgba(244,242,239,.9)),#f4f2ef url("face/bertillon-r14.webp") 50% 50%/cover}
 .g-al .t,.g-al .m{transition:color .3s linear}
+@media (max-width:899px){.bg .b-red-sun-bushehir{background-image:url("red-sun-bushehir/insert-900.webp")}.bg .b-magic-worn-off{background-image:linear-gradient(rgba(30,27,24,.38),rgba(30,27,24,.38)),url("magic-worn-off/canyon-900.webp")}.bg .b-face{background-image:linear-gradient(rgba(244,242,239,.9),rgba(244,242,239,.9)),url("face/bertillon-900.webp")}}
+.g-al .bg.drag i{transition:none}
 .g-al.light h2,.g-al.light .t{color:#1d1a17}
 .g-al.light .m{color:#38332d}
 .albums{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin:18px -16px 0;padding:4px 16px 8px;scroll-padding-inline:16px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
@@ -251,7 +253,11 @@ requestAnimationFrame(()=>setTimeout(()=>slugs.forEach(layer),0));
 const first=G.querySelector('a[data-s]').dataset.s;band(first);
 const ul=G.querySelector('.albums');
 if(matchMedia('(min-width:900px)').matches){G.querySelectorAll('a[data-s]').forEach(a=>{a.addEventListener('pointerenter',()=>band(a.dataset.s));a.addEventListener('focus',()=>band(a.dataset.s))});G.addEventListener('pointerleave',()=>band(first))}
-else{ul.addEventListener('scroll',hush,{passive:true});const vis=new Map();const io=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.intersectionRatio));let best=null,br=0;for(const[li,v]of vis)if(v>br){br=v;best=li}if(best&&br>.5)band(best.querySelector('a').dataset.s)},{root:ul,threshold:[0,.25,.5,.6,.75,1]});ul.querySelectorAll('li').forEach(li=>io.observe(li))}
+else{ul.addEventListener('scroll',hush,{passive:true});const lis=[...ul.querySelectorAll('li')],ss=lis.map(li=>li.querySelector('a').dataset.s),n=lis.length;slugs.forEach(layer);B.classList.add('drag');
+ let q=0,lp=0;const blend=()=>{q=0;const step=(lis[1].offsetLeft-lis[0].offsetLeft)||1,max=Math.max(1,ul.scrollWidth-ul.clientWidth),sl=Math.min(max,Math.max(0,ul.scrollLeft)),k=(n-2)*step;
+  const p=sl<=k?sl/step:(n-2)+(sl-k)/Math.max(1,max-k),i=Math.min(n-1,Math.floor(p)),f0=p-i,f=p>=lp?Math.min(1,f0*1.8):Math.max(0,1-(1-f0)*1.8);lp=p;
+  ss.forEach((s,j)=>{lay[s].style.opacity=j===i?1:j===i+1?f.toFixed(3):0});cur=ss[f>.5?Math.min(n-1,i+1):i];G.classList.toggle('light',LIGHT.includes(cur))};
+ ul.addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(blend)},{passive:true});addEventListener('resize',blend);blend()}
 })();
 </script></body>
 </html>
