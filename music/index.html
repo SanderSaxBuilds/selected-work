@@ -115,7 +115,7 @@ h2{font-family:"Syne",sans-serif;font-weight:700;letter-spacing:-.03em;font-size
 .g-al{position:relative;isolation:isolate;padding:24px 0 26px}
 .g-al .bg{position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;overflow:hidden;background:#2a1e26}
 .g-al .bg{-webkit-mask-image:linear-gradient(180deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(180deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
-.g-al .bg i{position:absolute;inset:0;opacity:0;transition:opacity .45s linear;background-repeat:no-repeat;background-size:cover;background-position:50% 30%}
+.g-al .bg i{position:absolute;inset:0;opacity:0;transition:opacity .6s linear;will-change:opacity;background-repeat:no-repeat;background-size:cover;background-position:50% 30%}
 .g-al .bg i.on{opacity:1}
 .bg .b-holdat{background:#2c2028}
 .bg .b-red-sun-bushehir{background:#d8c7a6 url("red-sun-bushehir/insert-1400.webp") 50% 30%/cover}
@@ -125,9 +125,9 @@ h2{font-family:"Syne",sans-serif;font-weight:700;letter-spacing:-.03em;font-size
 .g-al .t,.g-al .m{transition:color .3s linear}
 .g-al.light h2,.g-al.light .t{color:#1d1a17}
 .g-al.light .m{color:#38332d}
-.albums{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;margin:18px -16px 0;padding:4px 16px 8px;scroll-padding-inline:16px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.albums{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin:18px -16px 0;padding:4px 16px 8px;scroll-padding-inline:16px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .albums::-webkit-scrollbar{display:none}
-.albums li{flex:0 0 72vw;max-width:340px;scroll-snap-align:start}
+.albums li{flex:0 0 72vw;max-width:340px;scroll-snap-align:start;scroll-snap-stop:always}
 .albums a{display:block;padding:0;border:0}
 .albums img{box-shadow:0 14px 28px -12px rgba(0,0,0,.55)}
 .albums .tx{display:block;margin-top:16px}
@@ -245,16 +245,12 @@ recs.forEach(a=>{const on=()=>{held=true;show(a);i=recs.indexOf(a)},off=()=>{hel
 /* ---- albums band ---- */
 const G=document.querySelector('.g-al'),B=G.querySelector('.bg'),LIGHT=['red-sun-bushehir','face'];const lay={};
 const slugs=[...G.querySelectorAll('a[data-s]')].map(a=>a.dataset.s);const layer=s=>{if(!lay[s]){const el=document.createElement('i');el.className='b-'+s;B.appendChild(el);lay[s]=el}return lay[s]};
-let cur='';const band=s=>{if(s===cur)return;cur=s;layer(s);requestAnimationFrame(()=>{for(const k in lay)lay[k].classList.toggle('on',k===s)});G.classList.toggle('light',LIGHT.includes(s))};
-addEventListener('load',()=>setTimeout(()=>slugs.forEach(layer),400));
+let cur='';const band=s=>{if(s===cur)return;cur=s;layer(s);for(const k in lay)lay[k].classList.toggle('on',k===s);G.classList.toggle('light',LIGHT.includes(s))};
+requestAnimationFrame(()=>setTimeout(()=>slugs.forEach(layer),0));
 const first=G.querySelector('a[data-s]').dataset.s;band(first);
 const ul=G.querySelector('.albums');
 if(matchMedia('(min-width:900px)').matches){G.querySelectorAll('a[data-s]').forEach(a=>{a.addEventListener('pointerenter',()=>band(a.dataset.s));a.addEventListener('focus',()=>band(a.dataset.s))});G.addEventListener('pointerleave',()=>band(first))}
-else{const lis=[...ul.querySelectorAll('li')];let tm=0;
- const pick=()=>{const x0=ul.getBoundingClientRect().left+16;let best=lis[0],bd=1e9;for(const li of lis){const d=Math.abs(li.getBoundingClientRect().left-x0);if(d<bd){bd=d;best=li}}
-  if(ul.scrollLeft+ul.clientWidth>=ul.scrollWidth-4)best=lis[lis.length-1];band(best.querySelector('a').dataset.s)};
- ul.addEventListener('scroll',()=>{hush();clearTimeout(tm);tm=setTimeout(pick,160)},{passive:true});
- if('onscrollend' in window)ul.addEventListener('scrollend',()=>{clearTimeout(tm);pick()})}
+else{ul.addEventListener('scroll',hush,{passive:true});const vis=new Map();const io=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.intersectionRatio));let best=null,br=0;for(const[li,v]of vis)if(v>br){br=v;best=li}if(best&&br>.5)band(best.querySelector('a').dataset.s)},{root:ul,threshold:[0,.25,.5,.6,.75,1]});ul.querySelectorAll('li').forEach(li=>io.observe(li))}
 })();
 </script></body>
 </html>
