@@ -22,6 +22,7 @@ vec3 cov(vec2 uv,float b){return texture2D(uTex,vec2(uv.x,1.-uv.y),b).rgb;}
 vec2 MUV(vec2 P){return vec2(P.x/uRes.x,1.-P.y/uRes.y);}
 float edge(vec2 P){return smoothstep(0.,12.,P.y)*smoothstep(0.,12.,uRes.y-P.y);}
 float fadeR(vec2 P){return 1.-.62*smoothstep(uCov.x+uCov.z*.6,uRes.x,P.x);}
+vec3 fin(vec2 P,vec3 c){vec2 m=MUV(P);float z=clamp(max(texture2D(uMask,m,3.).r*1.6,texture2D(uMask,m,5.).r*2.6),0.,1.);float l=dot(c,vec3(.3,.59,.11));c*=mix(1.,min(1.,.16/max(l,.001)),z);return c;}
 float textDark(vec2 P,float k){vec2 m=MUV(P);float a=max(texture2D(uMask,m,2.6).r,min(texture2D(uMask,m,4.6).r*2.2,1.));return 1.-max(k,.72)*a;}
 `;
 
@@ -62,7 +63,7 @@ void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;vec2 d=(P-uCov.xy)/uCov.z;float r
  if(b.y>0.)col+=disk(b,inc,Rin,Rout,2.)*.8;
  if(d.y<0.)col+=disk(d,inc,Rin,Rout,2.)*.8;
  col*=fadeR(P)*edge(P)*textDark(P,.55);
- gl_FragColor=vec4(grade(col),1);}`;
+ gl_FragColor=vec4(grade(fin(P,col)),1);}`;
 
 /* ---------- 2 heavy letters: the name and the titles have mass, the covers behind bend round them ---------- */
 const H2=HP+`
@@ -90,7 +91,7 @@ void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;vec2 m=MUV(P);
  vec2 q=P+al;
  vec3 col=sat(cov(vec2(fract(q.x/uRes.x*.12+uT*.004),q.y/uRes.y*.8+.1),.4),1.3)*(.25+.35*pow(abs(sin(q.y*.42)),16.))*(1.+length(al)*.01);
  col*=fadeR(P)*edge(P)*textDark(P,.5);
- gl_FragColor=vec4(grade(col),1);}`;
+ gl_FragColor=vec4(grade(fin(P,col)),1);}`;
 
 /* ---------- 3 deep field: covers as far galaxies, an unseen mass stretches them into arcs ---------- */
 const GAL=`
@@ -133,7 +134,7 @@ void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;vec2 p=P/uRes.y;
  {vec2 e=(cu-.5)*2.;float sm=exp(-dot(e,e)*2.2);col+=sat(cov(clamp(cu,0.,1.),3.5),1.6)*sm*1.1;}
  col+=star(p,3.)*.6;
  col*=edge(P)*textDark(P,.5);
- gl_FragColor=vec4(grade(col),1);}`;
+ gl_FragColor=vec4(grade(fin(P,col)),1);}`;
 
 /* ---------- 4 time tunnel: the covers stretched into light, flying forward through time ---------- */
 const H4=HP+`
@@ -154,7 +155,7 @@ void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;
  vec3 c=cov(vec2(fract(lat*.05+.5+(d.y>0.?0.:.37)),abs(fract(dep*.03)*2.-1.)),min(z*.3,4.));
  vec3 col=sat(c,1.3)*smoothstep(0.,.5,y)*.6;
  col*=edge(P)*smoothstep(0.,30.,P.y)*smoothstep(0.,30.,uRes.y-P.y)*textDark(P,.7);
- gl_FragColor=vec4(grade(col),1);}`;
+ gl_FragColor=vec4(grade(fin(P,col)),1);}`;
 
 /* ---------- 5 caustics: light through moving water thrown on a dark wall, coloured by the covers ---------- */
 const CAU=`
@@ -178,7 +179,7 @@ void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;vec2 p=P/uRes.y;
  vec3 c=sat(cov(fract(m.xy*.35+vec2(.2,.3)),3.),1.5);
  vec3 col=min(c*(.04+.12*pow(m.z,1.25)),vec3(.5));
  col*=fadeR(P)*edge(P)*textDark(P,.55);
- gl_FragColor=vec4(grade(col),1);}`;
+ gl_FragColor=vec4(grade(fin(P,col)),1);}`;
 
 /* ---------- 6 star trails: a long exposure, the covers' colours wheel round a pole ---------- */
 const TR=`
@@ -204,7 +205,7 @@ const R6=RP+`#define TC(u) cov(vec2(u,fract(u*7.1)),3.5)
 void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;
  vec3 col=trails((P-uCov.xy)/uRes.y,1./uRes.y,.032,uCov.z*1.05/uRes.y)*.85;
  col*=fadeR(P)*edge(P)*textDark(P,.6);
- gl_FragColor=vec4(grade(col),1);}`;
+ gl_FragColor=vec4(grade(fin(P,col)),1);}`;
 
 /* ---------- 7 light leak: the film burns in the covers' colours, the covers show through the burn ---------- */
 const H7=HP+`
@@ -229,7 +230,7 @@ void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;vec2 p=P/uRes.y;float fr=floor(uT
  vec3 col=c*la*1.8+vec3(1.,.9,.74)*pow(la,3.)*.35+cov(fract(p*.42+vec2(uT*.006,.3)),1.)*la*.4;
  col+=(hash(P*1.31+fr)-.5)*.04;
  col*=fadeR(P)*edge(P)*textDark(P,.6);
- gl_FragColor=vec4(grade(col),1);}`;
+ gl_FragColor=vec4(grade(fin(P,col)),1);}`;
 
 /* ---------- 8 halftone: the covers printed in two screens of dots, a light passes and swells them ---------- */
 const HT=`
@@ -255,7 +256,7 @@ void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;vec2 p=P/uRes.y;
  float r1=sqrt(L1)*.6;float dot1=1.-smoothstep(r1-px,r1+px,d1);
  vec3 col=min(c1,vec3(.55))*dot1*.75;
  col*=fadeR(P)*edge(P)*textDark(P,.55);
- gl_FragColor=vec4(grade(col),1);}`;
+ gl_FragColor=vec4(grade(fin(P,col)),1);}`;
 
 /* ---------- 9 rays: a light behind the covers, the letters cut shadows into the rays ---------- */
 const H9=HP+`
@@ -276,7 +277,7 @@ void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;
  for(int i=0;i<26;i++){s-=dp;float o=texture2D(uMask,MUV(s),.4).r;acc+=lit(s)*(1.-o)*wt;wt*=.96;}
  vec3 col=min(acc/13.,vec3(.6))*smoothstep(uCov.x+uCov.z-4.,uCov.x+uCov.z+24.,P.x);
  col*=fadeR(P)*edge(P)*textDark(P,.72);
- gl_FragColor=vec4(grade(col),1);}`;
+ gl_FragColor=vec4(grade(fin(P,col)),1);}`;
 
 const WAYS=[['Black hole',H1,R1],['Heavy letters',H2,R2],['Deep field',H3,R3],['Time tunnel',H4,R4],['Caustics',H5,R5],['Star trails',H6,R6],['Light leak',H7,R7],['Halftone',H8,R8],['Rays through the letters',H9,R9]];
 const SINGLES=[['through-the-time','10 Nov','2026-11-10','Through the Time'],['breadcrumbs','30 Oct','2026-10-30','Breadcrumbs'],['my-dose','9 Oct','2026-10-09','My Dose']];
