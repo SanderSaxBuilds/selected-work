@@ -22,7 +22,7 @@ vec3 cov(vec2 uv,float b){return texture2D(uTex,vec2(uv.x,1.-uv.y),b).rgb;}
 vec2 MUV(vec2 P){return vec2(P.x/uRes.x,1.-P.y/uRes.y);}
 float edge(vec2 P){return smoothstep(0.,12.,P.y)*smoothstep(0.,12.,uRes.y-P.y);}
 float fadeR(vec2 P){return 1.-.62*smoothstep(uCov.x+uCov.z*.6,uRes.x,P.x);}
-float textDark(vec2 P,float k){return 1.-k*texture2D(uMask,MUV(P),2.6).r;}
+float textDark(vec2 P,float k){vec2 m=MUV(P);float a=max(texture2D(uMask,m,2.6).r,min(texture2D(uMask,m,4.6).r*2.2,1.));return 1.-max(k,.72)*a;}
 `;
 
 /* ---------- 1 black hole: the covers orbit a dark mass, the far side of the ring bends over the top ---------- */
@@ -51,7 +51,7 @@ void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;float a=A();vec2 p=P/uRes.y;
  col*=smoothstep(Rs,Rs+2.5/uRes.y,r);
  col+=vec3(1.,.82,.62)*exp(-pow((r-Rs*1.04)/(1.4/uRes.y),2.))*.75;
  if(d.y<0.)col+=disk(d,inc,Rin,Rout,11.);
- col*=1.-.5*texture2D(uMask,MUV(P),3.4).r;
+ col*=1.-.68*texture2D(uMask,MUV(P),3.4).r;
  gl_FragColor=vec4(grade(col),1);}`;
 const R1=RP+`#define TEX(u,v) texture2D(uTex,vec2(u,1.-(v)),1.).rgb
 `+DISKH+`
@@ -81,7 +81,7 @@ void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;float a=A();vec2 p=P/uRes.y;vec2 
  col*=1.-.5*M(m,3.2);
  gl_FragColor=vec4(grade(col),1);}`;
 const R2=RP+`
-float M(vec2 uv,float b){return texture2D(uMask,uv,b).a;}
+float M(vec2 uv,float b){return texture2D(uMask,uv,b).r;}
 void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;vec2 m=MUV(P);
  vec2 ex=vec2(1./512.,0.),ey=vec2(0.,1./128.);
  vec2 g1=vec2(M(m+ex*5.,3.)-M(m-ex*5.,3.),M(m-ey*5.,3.)-M(m+ey*5.,3.));
@@ -127,10 +127,10 @@ const R3=RP+`#define GC(u) cov(vec2(u,fract(u*7.3)),4.5)
 `+GAL+`
 void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;vec2 p=P/uRes.y;
  vec2 c=vec2((uRes.x-uRes.y*.55)/uRes.y,.5);vec2 d=p-c;
- vec2 b=p-.14*d/max(dot(d,d),1e-4);
+ vec2 b=p-.2*d/max(dot(d,d),1e-4);
  vec3 col=vec3(.006,.008,.016)+gal(b+vec2(uT*.01,0.),4.,8.)*1.1;
  vec2 sk=vec2(c.x+mod(uT*.02,2.6)-1.3,.52);vec2 cu=(b-sk)/.3+.5;
- if(cu.x>0.&&cu.x<1.&&cu.y>0.&&cu.y<1.){float sm=smoothstep(0.,.1,cu.x)*smoothstep(1.,.9,cu.x)*smoothstep(0.,.1,cu.y)*smoothstep(1.,.9,cu.y);col+=cov(cu,.3)*sm*.9;}
+ {vec2 e=(cu-.5)*2.;float sm=exp(-dot(e,e)*2.2);col+=sat(cov(clamp(cu,0.,1.),3.5),1.6)*sm*1.1;}
  col+=star(p,3.)*.6;
  col*=edge(P)*textDark(P,.5);
  gl_FragColor=vec4(grade(col),1);}`;
@@ -152,8 +152,8 @@ void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;
  vec2 vp=vec2(uRes.x+uRes.y*.6,uRes.y*.5);vec2 d=(P-vp)/uRes.y;
  float y=abs(d.y)+.002;float z=.09/y;float lat=d.x*z;float dep=z+uT*.45;
  vec3 c=cov(vec2(fract(lat*.05+.5+(d.y>0.?0.:.37)),abs(fract(dep*.03)*2.-1.)),min(z*.3,4.));
- vec3 col=sat(c,1.3)*smoothstep(0.,.5,y)*.95;
- col*=edge(P)*textDark(P,.55);
+ vec3 col=sat(c,1.3)*smoothstep(0.,.5,y)*.6;
+ col*=edge(P)*smoothstep(0.,30.,P.y)*smoothstep(0.,30.,uRes.y-P.y)*textDark(P,.7);
  gl_FragColor=vec4(grade(col),1);}`;
 
 /* ---------- 5 caustics: light through moving water thrown on a dark wall, coloured by the covers ---------- */
@@ -168,15 +168,15 @@ vec3 caus(vec2 p,float D){vec2 g=vec2(0);vec3 H=vec3(0);
 const H5=HP+CAU+`
 void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;vec2 p=P/uRes.y;
  vec3 m=caus(p,1.5+uTA*.8);
- vec3 c=sat(wall(vec2(m.x*.75+uT*.01,.5+(m.y-.5)*.75),3.),1.5);
- vec3 col=c*(.06+.2*pow(m.z,1.35));
+ vec3 c=sat(wall(vec2(m.x*.75+uT*.01,.5+(m.y-.5)*.75),3.),1.15);
+ vec3 col=c*(.05+.17*pow(m.z,1.3));
  col*=1.-.5*texture2D(uMask,MUV(P),3.4).r;
  gl_FragColor=vec4(grade(col),1);}`;
 const R5=RP+CAU+`
 void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;vec2 p=P/uRes.y;
  vec3 m=caus(p*.8,1.4);
  vec3 c=sat(cov(fract(m.xy*.35+vec2(.2,.3)),3.),1.5);
- vec3 col=c*(.05+.16*pow(m.z,1.35));
+ vec3 col=min(c*(.04+.12*pow(m.z,1.25)),vec3(.5));
  col*=fadeR(P)*edge(P)*textDark(P,.55);
  gl_FragColor=vec4(grade(col),1);}`;
 
@@ -224,9 +224,9 @@ void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;float a=A();vec2 p=P/uRes.y;
 const R7=RP+`
 void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;vec2 p=P/uRes.y;float fr=floor(uT*12.);
  float x0=(uCov.x+uCov.z)/uRes.y;
- float la=exp(-max(p.x-x0+.15*sin(uT*.15),0.)*1.3)*smoothstep(.2,.85,fbm(p*vec2(1.1,2.)+vec2(uT*.06,0.))+.2*sin(uT*.23));
+ float la=exp(-max(p.x-x0-.6+.5*sin(uT*.15),0.)*.7)*smoothstep(.2,.85,fbm(p*vec2(1.1,2.)+vec2(uT*.06,0.))+.2*sin(uT*.23));
  vec3 c=sat(cov(vec2(fract(uT*.01),.5),5.),2.);
- vec3 col=c*la*1.1+vec3(1.,.9,.74)*pow(la,3.)*.35+cov(fract(p*.42+vec2(uT*.006,.3)),1.)*la*.4;
+ vec3 col=c*la*1.8+vec3(1.,.9,.74)*pow(la,3.)*.35+cov(fract(p*.42+vec2(uT*.006,.3)),1.)*la*.4;
  col+=(hash(P*1.31+fr)-.5)*.04;
  col*=fadeR(P)*edge(P)*textDark(P,.6);
  gl_FragColor=vec4(grade(col),1);}`;
@@ -253,7 +253,7 @@ void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;vec2 p=P/uRes.y;
  float sw=mod(uT*.08,uRes.x/uRes.y+1.)-.5;
  vec2 cp;float d1=scr(p,.26,cell,px,cp);vec3 c1=sat(cov(fract(cp/S+o),.8),1.6);float L1=dot(c1,vec3(.33))*(.4+.8*exp(-pow((cp.x-sw)/.5,2.)));
  float r1=sqrt(L1)*.6;float dot1=1.-smoothstep(r1-px,r1+px,d1);
- vec3 col=c1*dot1*.8;
+ vec3 col=min(c1,vec3(.55))*dot1*.75;
  col*=fadeR(P)*edge(P)*textDark(P,.55);
  gl_FragColor=vec4(grade(col),1);}`;
 
@@ -269,13 +269,13 @@ void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;float a=A();vec2 p=P/uRes.y;
  col*=1.-.3*texture2D(uMask,MUV(P),2.).r;
  gl_FragColor=vec4(grade(col),1);}`;
 const R9=RP+`
-vec3 lit(vec2 P){vec2 u=(P-uCov.xy)/(uCov.z*2.)+.5;float inr=step(0.,u.x)*step(u.x,1.)*step(0.,u.y)*step(u.y,1.);vec3 c=cov(clamp(u,0.,1.),1.5);return c*c*inr;}
+vec3 lit(vec2 P){vec2 u=(P-uCov.xy)/(uCov.z*2.)+.5;float inr=step(0.,u.x)*step(u.x,1.)*step(0.,u.y)*step(u.y,1.);vec3 c=sat(cov(clamp(u,0.,1.),1.5),1.4);return (c*.6+c*c)*inr*1.2;}
 void main(){vec2 P=(gl_FragCoord.xy-uOff)/uDpr;
  vec2 ls=uCov.xy+vec2(-uCov.z*.4,sin(uT*.2)*uCov.z*.5);
  vec2 dp=(P-ls)*.9/26.;vec2 s=P;float wt=1.;vec3 acc=vec3(0);
  for(int i=0;i<26;i++){s-=dp;float o=texture2D(uMask,MUV(s),.4).r;acc+=lit(s)*(1.-o)*wt;wt*=.96;}
- vec3 col=acc/10.;
- col*=fadeR(P)*edge(P)*textDark(P,.3);
+ vec3 col=min(acc/13.,vec3(.6))*smoothstep(uCov.x+uCov.z-4.,uCov.x+uCov.z+24.,P.x);
+ col*=fadeR(P)*edge(P)*textDark(P,.72);
  gl_FragColor=vec4(grade(col),1);}`;
 
 const WAYS=[['Black hole',H1,R1],['Heavy letters',H2,R2],['Deep field',H3,R3],['Time tunnel',H4,R4],['Caustics',H5,R5],['Star trails',H6,R6],['Light leak',H7,R7],['Halftone',H8,R8],['Rays through the letters',H9,R9]];
