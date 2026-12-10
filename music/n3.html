@@ -16,14 +16,6 @@ font-style: normal;
 font-display: swap;
 }
 
-@font-face {
-font-family: "Commit Mono";
-src: url("n3/fonts/CommitMono-Regular.woff") format("woff");
-font-weight: 400;
-font-style: normal;
-font-display: swap;
-}
-
 :root {
 --bg: #070808;
 --surface-hover: #101211;
@@ -36,7 +28,7 @@ font-display: swap;
 --cover-border: rgba(242, 240, 235, 0.09);
 --cover-border-hover: rgba(242, 240, 235, 0.24);
 --font-serif: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
---font-mono: "Commit Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+--font-mono: var(--font-serif);
 --ease-optic: cubic-bezier(0.16, 1, 0.3, 1);
 --dur-optic: 220ms;
 }
@@ -88,7 +80,7 @@ max-width: 100%;
 position: relative;
 min-height: 100dvh;
 width: 100%;
-padding: 0 16px 0 24px;
+padding: 0 20px 0 20px;
 }
 
 /* Phone: single continuous 1px red rail at x = 12px */
@@ -97,7 +89,7 @@ content: "";
 position: fixed;
 top: 0;
 bottom: 0;
-left: 12px;
+left: 8px;
 width: 1px;
 background: var(--red-rail-mobile);
 pointer-events: none;
@@ -114,7 +106,7 @@ display: flex;
 align-items: center;
 justify-content: space-between;
 gap: 16px;
-height: 56px;
+height: 64px;
 border-bottom: 1px solid var(--rule);
 }
 
@@ -122,9 +114,9 @@ border-bottom: 1px solid var(--rule);
 margin: 0;
 font-family: var(--font-serif);
 font-weight: 400;
-font-size: 24px;
+font-size: 32px;
 line-height: 1;
-letter-spacing: -0.015em;
+letter-spacing: -0.02em;
 color: var(--ink);
 }
 
@@ -165,6 +157,7 @@ gap: 4px;
 }
 
 .nav-link {
+font-size: 15px;
 display: inline-flex;
 align-items: center;
 justify-content: center;
@@ -190,11 +183,11 @@ margin: 0 0 12px;
 
 .section-title {
 margin: 0;
-font-family: var(--font-mono);
+font-family: var(--font-serif);
 font-weight: 400;
-font-size: 13px;
+font-size: 16px;
 line-height: 1.2;
-color: var(--ink-muted);
+color: #9A9D99;
 }
 
 /* Albums section — Phone scroll-snap rail */
@@ -208,11 +201,11 @@ gap: 16px;
 overflow-x: auto;
 overflow-y: hidden;
 scroll-snap-type: x mandatory;
-scroll-padding-left: 24px;
+scroll-padding-left: 20px;
 -webkit-overflow-scrolling: touch;
 scrollbar-width: none;
-margin: 0 -16px 0 -24px;
-padding: 2px 24px 4px 24px;
+margin: 0 -20px 0 -20px;
+padding: 2px 20px 4px 20px;
 }
 
 .albums-rail::-webkit-scrollbar {
@@ -280,6 +273,7 @@ background: var(--rule);
 }
 
 .calibration-tick {
+opacity: 0;
 position: absolute;
 top: -7px;
 left: 0;
@@ -294,6 +288,10 @@ will-change: transform;
 
 .calibration-tick.is-scrubbing {
 transition: none;
+}
+
+.calibration-tick.is-on {
+opacity: 1;
 }
 
 /* Singles section — Phone 80px rows */
@@ -372,9 +370,9 @@ max-width: 100%;
 position: absolute;
 left: -6px;
 bottom: -5px;
-width: 140px;
+width: 160px;
 max-width: calc(100% + 16px);
-height: 14px;
+height: 18px;
 border-radius: 50%;
 background: radial-gradient(
 ellipse at 32% 50%,
@@ -382,15 +380,15 @@ rgba(var(--glow), 0.95) 0%,
 rgba(var(--glow), 0.38) 54%,
 rgba(var(--glow), 0) 100%
 );
-filter: blur(8px);
-opacity: 0.40;
+filter: blur(10px);
+opacity: 0.72;
 pointer-events: none;
 transition: opacity var(--dur-optic) var(--ease-optic);
 }
 
 .single-row:hover .single-glow,
 .single-row:focus-visible .single-glow {
-opacity: 0.56;
+opacity: 0.88;
 }
 
 .single-title {
@@ -471,11 +469,11 @@ right: 0;
 }
 
 .topbar {
-height: 72px;
+height: 84px;
 }
 
 .brand {
-font-size: 28px;
+font-size: 42px;
 }
 
 .topbar-year {
@@ -525,6 +523,8 @@ padding: 18px 0 20px;
 
 .singles-grid {
 grid-template-columns: repeat(2, minmax(0, 1fr));
+grid-template-rows: repeat(3, auto);
+grid-auto-flow: column;
 column-gap: 48px;
 }
 
@@ -569,7 +569,12 @@ padding: 12px 12px 12px 0;
 border-bottom: 1px solid rgba(242, 240, 235, 0.08);
 }
 
-.single-row:nth-last-child(-n+2) {
+.single-row:nth-of-type(4) {
+border-bottom: 1px solid rgba(242, 240, 235, 0.08);
+}
+
+.single-row:nth-of-type(3),
+.single-row:nth-of-type(6) {
 border-bottom: 0;
 }
 
@@ -613,9 +618,7 @@ transition: none !important;
 <h1 class="brand">
 <a class="brand-link" href="#top" id="top">SanderSax</a>
 </h1>
-<span class="topbar-year" aria-label="2026 catalog">2026</span>
 <div class="topbar-desktop-meta">
-<span class="catalog-count">5 albums, 6 singles</span>
 <nav class="topbar-nav" aria-label="Follow SanderSax">
 <a class="nav-link" href="https://www.instagram.com/sandersax_character/" target="_blank" rel="noopener noreferrer">Instagram</a>
 <a class="nav-link" href="https://www.tiktok.com/@sandersax_create" target="_blank" rel="noopener noreferrer">TikTok</a>
@@ -770,7 +773,6 @@ transition: none !important;
 <a class="nav-link" href="https://www.instagram.com/sandersax_character/" target="_blank" rel="noopener noreferrer">Instagram</a>
 <a class="nav-link" href="https://www.tiktok.com/@sandersax_create" target="_blank" rel="noopener noreferrer">TikTok</a>
 </nav>
-<span class="mobile-footer-count">5 albums, 6 singles</span>
 </footer>
 </div>
 
@@ -793,6 +795,7 @@ function setRuleTickX(px, scrubbing) {
 const maxX = Math.max(0, rule.clientWidth - 1);
 const clamped = Math.max(0, Math.min(maxX, Math.round(px)));
 tick.classList.toggle("is-scrubbing", Boolean(scrubbing));
+tick.classList.add("is-on");
 tick.style.transform = `translateX(${clamped}px)`;
 }
 
@@ -891,9 +894,11 @@ syncMobileRailTick(false);
 }
 };
 
+document.querySelector("main").addEventListener("pointerleave", () => { if (desktopMQ.matches) tick.classList.remove("is-on"); });
 window.addEventListener("resize", syncAll, { passive: true });
 desktopMQ.addEventListener("change", syncAll);
 syncAll();
+if (desktopMQ.matches) tick.classList.remove("is-on");
 })();
 </script>
 </body>

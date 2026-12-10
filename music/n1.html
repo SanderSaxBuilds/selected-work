@@ -61,8 +61,8 @@ h2{margin:0 0 10px;font:400 15px/20px "Host Grotesk",system-ui,sans-serif;color:
 .singles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap);margin:0;padding:0;list-style:none}
 .singles .plate{padding:8px}
 .singles .title{position:relative;display:inline-block;isolation:isolate;font-weight:500;font-size:19px;line-height:1.2}
-.singles .title::after{content:"";position:absolute;z-index:-1;left:-8px;right:-8px;bottom:-5px;height:14px;
-  background:radial-gradient(closest-side,var(--c),transparent);mix-blend-mode:multiply;opacity:.42;filter:blur(3px)}
+.singles .title::after{content:"";position:absolute;z-index:-1;left:-6px;right:-6px;bottom:-3px;height:10px;
+  background:radial-gradient(closest-side,var(--c),transparent);mix-blend-mode:multiply;opacity:.5;filter:blur(2px) saturate(1.25)}
 
 @media (max-width:759px){
   :root{--pad:16px;--gap:16px}
@@ -73,7 +73,8 @@ h2{margin:0 0 10px;font:400 15px/20px "Host Grotesk",system-ui,sans-serif;color:
   .albums{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 24px;padding:0 16px 6px;scroll-padding:0 16px;scrollbar-width:none}
   .albums::-webkit-scrollbar{display:none}
   .albums li{flex:0 0 264px;scroll-snap-align:start}
-  .albums .title{font-size:21px}
+  .albums .title{font-size:20px;line-height:1.15}
+  .albums{align-items:flex-start}
   .rel:hover .plate::before{transform:scaleY(0)}
   .rel:focus-visible .plate::before{transform:scaleY(1)}
   .singles{display:block}
