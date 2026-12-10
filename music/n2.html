@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#2429A0">
+  <title>SanderSax</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="n2/fonts/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="n2/fonts/chivo.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: 'Barlow Condensed';
+      src: url('n2/fonts/barlow-condensed-black.woff2') format('woff2');
+      font-style: normal;
+      font-weight: 900;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: Chivo;
+      src: url('n2/fonts/chivo.woff2') format('woff2');
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+    }
+
+    :root {
+      --cobalt: #2429a0;
+      --white: #f9f7f0;
+      --lavender: #cfd1ff;
+      --yellow: #f3e96a;
+      --rule: rgb(207 209 255 / 32%);
+      --gutter: 12px;
+      background: var(--cobalt);
+      color: var(--white);
+      font-family: Chivo, sans-serif;
+      font-size: 17px;
+      line-height: 1.25;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    a { color: inherit; }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 4px;
+    }
+
+    .shell { width: min(calc(100% - 36px), 680px); margin-inline: auto; }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 17px 49px;
+    }
+
+    .wordmark {
+      margin: 0;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(44px, calc(11.43vw + 7.424px), 52px);
+      font-weight: 900;
+      letter-spacing: -.004em;
+      line-height: .885;
+    }
+
+    .view-control {
+      flex-shrink: 0;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 4px;
+      border: 0;
+      background: transparent;
+      color: var(--yellow);
+      font: inherit;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: .32em;
+      text-decoration-thickness: 1px;
+      cursor: pointer;
+    }
+
+    .view-control:hover { text-decoration-thickness: 2px; }
+    .picture-group + .picture-group { margin-top: clamp(62px, 13vw, 90px); }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 24px var(--gutter);
+      align-items: start;
+    }
+
+    .release {
+      grid-column: var(--phone-columns);
+      grid-row: var(--phone-row, auto);
+      display: block;
+      min-width: 0;
+      min-height: 44px;
+      margin-top: var(--phone-offset, 0px);
+      text-decoration: none;
+      scroll-margin-block: 16px;
+    }
+
+    .release img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+    }
+
+    .release .title {
+      display: block;
+      margin-top: 9px;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+
+    .release:hover .title, .release:focus-visible .title,
+    .index-link:hover .title, .index-link:focus-visible .title {
+      text-decoration: underline;
+      text-underline-offset: .16em;
+      text-decoration-thickness: 1px;
+    }
+
+    .release-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px .5em;
+      margin-top: 4px;
+      color: var(--lavender);
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .pair .release-meta { display: block; }
+    .pair time { display: block; }
+
+    .title-index {
+      width: min(100%, 824px);
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--rule);
+      list-style: none;
+    }
+
+    .title-index li { border-bottom: 1px solid var(--rule); }
+
+    .index-link {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) max-content;
+      align-items: baseline;
+      gap: 16px;
+      min-height: 54px;
+      padding-block: 15px;
+      text-decoration: none;
+      scroll-margin-block: 16px;
+    }
+
+    .index-link .title { font-weight: 650; overflow-wrap: anywhere; }
+    .index-link time { color: var(--lavender); font-size: 14px; }
+
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 20px;
+      margin-top: 68px;
+      padding-block: 10px 24px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .footer a {
+      display: inline-flex;
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      text-underline-offset: .22em;
+      text-decoration-thickness: 1px;
+    }
+
+    .footer a:hover { color: var(--yellow); }
+
+    @media (min-width: 900px) {
+      :root { --gutter: 16px; font-size: 20px; }
+      .shell { width: min(calc(100% - 64px), 1248px); }
+      .masthead { padding-block: 20px 33px; }
+      .wordmark { font-size: clamp(76px, 8vw, 112px); }
+      .view-control { padding-inline: 6px; }
+      .picture-group + .picture-group { margin-top: 82px; }
+      .cover-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px var(--gutter); }
+      .release {
+        grid-column: var(--wide-columns);
+        grid-row: var(--wide-row, 1);
+        margin-top: var(--wide-offset, 0px);
+      }
+      .release .title { margin-top: 11px; }
+      .release-meta, .index-link time { font-size: 15px; }
+      .pair .release-meta { display: flex; }
+      .pair time { display: inline; }
+      .index-link { min-height: 59px; padding-block: 17px; }
+      .footer { margin-top: 90px; padding-bottom: 34px; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead shell">
+    <h1 class="wordmark">SanderSax</h1>
+    <button class="view-control" type="button" aria-controls="title-index" aria-expanded="false" hidden>Title index</button>
+  </header>
+
+  <main class="shell" aria-label="Releases">
+    <div id="pictures">
+      <div class="picture-group cover-grid">
+        <a class="release" href="face/" aria-labelledby="title-face"
+           style="--phone-columns: 3 / 7; --wide-columns: 1 / 6;">
+          <img src="face/cover-720.webp" srcset="face/cover-720.webp 720w, face/cover-1080.webp 1080w"
+               sizes="(min-width: 1312px) 511px, (min-width: 900px) calc(41.667vw - 36px), (min-width: 716px) 450px, calc(66.667vw - 28px)"
+               width="720" height="720" fetchpriority="high" alt="Close-up of a green eye beside dark hair">
+          <span class="title" id="title-face">i look. at YOUR! FACE! and i FUCKING! feel nothing.</span>
+          <span class="release-meta"><time datetime="2026-01-06">6 January 2026</time></span>
+        </a>
+        <a class="release pair" href="full-extension/" aria-labelledby="title-full-extension"
+           style="--phone-columns: 1 / 4; --phone-row: 2; --wide-columns: 8 / 11; --wide-offset: 74px;">
+          <img src="full-extension/cover-720.webp" srcset="full-extension/cover-720.webp 720w, full-extension/cover-1080.webp 1080w"
+               sizes="(min-width: 1312px) 300px, (min-width: 900px) calc(25vw - 28px), (min-width: 716px) 334px, calc(50vw - 24px)"
+               width="720" height="720" alt="Gold-green reptile eye with a narrow black pupil">
+          <span class="title" id="title-full-extension">FULL EXTENSION</span>
+          <span class="release-meta"><time datetime="2026-02-23">23 February 2026</time></span>
+        </a>
+        <a class="release pair" href="fantasy/r28.html" aria-labelledby="title-fantasy"
+           style="--phone-columns: 4 / 7; --phone-row: 2; --phone-offset: 24px; --wide-columns: 11 / 13; --wide-offset: 200px;">
+          <img src="fantasy/cover-720.webp" srcset="fantasy/cover-720.webp 720w, fantasy/cover-1080.webp 1080w"
+               sizes="(min-width: 1312px) 195px, (min-width: 900px) calc(16.667vw - 24px), (min-width: 716px) 334px, calc(50vw - 24px)"
+               width="720" height="720" alt="A sculpted face with blue eyes and smaller eyes above it">
+          <span class="title" id="title-fantasy">Fantasy</span>
+          <span class="release-meta"><time datetime="2026-10-14">14 October 2026</time></span>
+        </a>
+      </div>
+
+      <div class="picture-group cover-grid">
+        <a class="release" href="through-the-time/r28.html" aria-labelledby="title-through-the-time"
+           style="--phone-columns: 1 / 5; --wide-columns: 4 / 9;">
+          <img src="through-the-time/cover-720.webp" srcset="through-the-time/cover-720.webp 720w, through-the-time/cover-1080.webp 1080w"
+               sizes="(min-width: 1312px) 511px, (min-width: 900px) calc(41.667vw - 36px), (min-width: 716px) 450px, calc(66.667vw - 28px)"
+               width="720" height="720" loading="lazy" alt="An irregular red-lit shape floating in darkness">
+          <span class="title" id="title-through-the-time">Through the Time</span>
+          <span class="release-meta"><time datetime="2026-11-10">10 November 2026</time></span>
+        </a>
+        <a class="release pair" href="red-sun-bushehir/" aria-labelledby="title-red-sun-bushehir"
+           style="--phone-columns: 1 / 4; --phone-row: 2; --wide-columns: 1 / 4; --wide-offset: 82px;">
+          <img src="red-sun-bushehir/cover-720.webp" srcset="red-sun-bushehir/cover-720.webp 720w, red-sun-bushehir/cover-1080.webp 1080w"
+               sizes="(min-width: 1312px) 300px, (min-width: 900px) calc(25vw - 28px), (min-width: 716px) 334px, calc(50vw - 24px)"
+               width="720" height="720" loading="lazy" alt="A bright red disc above a road under an orange sky">
+          <span class="title" id="title-red-sun-bushehir">Red Sun: Bushehir</span>
+          <span class="release-meta"><time datetime="2026-08-20">20 August 2026</time></span>
+        </a>
+        <a class="release pair" href="on-sound/r28.html" aria-labelledby="title-on-sound"
+           style="--phone-columns: 4 / 7; --phone-row: 2; --phone-offset: 24px; --wide-columns: 10 / 13; --wide-offset: 118px;">
+          <img src="on-sound/cover-720.webp" srcset="on-sound/cover-720.webp 720w, on-sound/cover-1080.webp 1080w"
+               sizes="(min-width: 1312px) 300px, (min-width: 900px) calc(25vw - 28px), (min-width: 716px) 334px, calc(50vw - 24px)"
+               width="720" height="720" loading="lazy" alt="View from a stage toward empty red seats beneath magenta lights">
+          <span class="title" id="title-on-sound">On Sound</span>
+          <span class="release-meta"><time datetime="2026-10-29">29 October 2026</time></span>
+        </a>
+      </div>
+
+      <div class="picture-group cover-grid">
+        <a class="release" href="magic-worn-off/" aria-labelledby="title-magic-worn-off"
+           style="--phone-columns: 3 / 7; --wide-columns: 1 / 5;">
+          <img src="magic-worn-off/cover-720.webp" srcset="magic-worn-off/cover-720.webp 720w, magic-worn-off/cover-1080.webp 1080w"
+               sizes="(min-width: 1312px) 405px, (min-width: 900px) calc(33.333vw - 32px), (min-width: 716px) 450px, calc(66.667vw - 28px)"
+               width="720" height="720" loading="lazy" alt="Shoes at the edge of a stone ledge at night">
+          <span class="title" id="title-magic-worn-off">Magic Worn Off</span>
+          <span class="release-meta"><time datetime="2026-08-19">19 August 2026</time></span>
+        </a>
+        <a class="release pair" href="my-dose/r28.html" aria-labelledby="title-my-dose"
+           style="--phone-columns: 1 / 4; --phone-row: 2; --wide-columns: 6 / 9; --wide-offset: 83px;">
+          <img src="my-dose/cover-720.webp" srcset="my-dose/cover-720.webp 720w, my-dose/cover-1080.webp 1080w"
+               sizes="(min-width: 1312px) 300px, (min-width: 900px) calc(25vw - 28px), (min-width: 716px) 334px, calc(50vw - 24px)"
+               width="720" height="720" loading="lazy" alt="An outstretched hand in a wrecked room">
+          <span class="title" id="title-my-dose">My Dose</span>
+          <span class="release-meta"><time datetime="2026-10-09">9 October 2026</time></span>
+        </a>
+        <a class="release pair" href="panned-out/r28.html" aria-labelledby="title-panned-out"
+           style="--phone-columns: 4 / 7; --phone-row: 2; --phone-offset: 24px; --wide-columns: 10 / 13; --wide-offset: 165px;">
+          <img src="panned-out/cover-720.webp" srcset="panned-out/cover-720.webp 720w, panned-out/cover-1080.webp 1080w"
+               sizes="(min-width: 1312px) 300px, (min-width: 900px) calc(25vw - 28px), (min-width: 716px) 334px, calc(50vw - 24px)"
+               width="720" height="720" loading="lazy" alt="Headlights on a bend in the road at night">
+          <span class="title" id="title-panned-out">Panned Out</span>
+          <span class="release-meta"><time datetime="2026-10-05">5 October 2026</time></span>
+        </a>
+
+        <a class="release pair" href="breadcrumbs/r28.html" aria-labelledby="title-breadcrumbs"
+           style="--phone-columns: 1 / 4; --phone-row: 3; --wide-columns: 3 / 8; --wide-row: 2;">
+          <img src="breadcrumbs/cover-720.webp" srcset="breadcrumbs/cover-720.webp 720w, breadcrumbs/cover-1080.webp 1080w"
+               sizes="(min-width: 1312px) 511px, (min-width: 900px) calc(41.667vw - 36px), (min-width: 716px) 334px, calc(50vw - 24px)"
+               width="720" height="720" loading="lazy" alt="A patch of lit ground against a dark tree line">
+          <span class="title" id="title-breadcrumbs">Breadcrumbs</span>
+          <span class="release-meta"><time datetime="2026-10-30">30 October 2026</time></span>
+        </a>
+        <a class="release pair" href="holdat/r28.html" aria-labelledby="title-holdat"
+           style="--phone-columns: 4 / 7; --phone-row: 3; --phone-offset: 24px; --wide-columns: 9 / 13; --wide-row: 2; --wide-offset: 52px;">
+          <img src="holdat/cover-720.webp" srcset="holdat/cover-720.webp 720w, holdat/cover-1080.webp 1080w"
+               sizes="(min-width: 1312px) 405px, (min-width: 900px) calc(33.333vw - 32px), (min-width: 716px) 334px, calc(50vw - 24px)"
+               width="720" height="720" loading="lazy" alt="A seated figure beside flowers against a brick wall">
+          <span class="title" id="title-holdat">HOLDAT!</span>
+          <span class="release-meta"><time datetime="2026-10-02">2 October 2026</time></span>
+        </a>
+      </div>
+    </div>
+
+    <ul class="title-index" id="title-index" role="list" aria-label="Title index" hidden></ul>
+  </main>
+
+  <footer class="footer shell" aria-label="Follow SanderSax">
+    <a href="https://www.instagram.com/sandersax_character/">Instagram</a>
+    <a href="https://www.tiktok.com/@sandersax_create">TikTok</a>
+  </footer>
+
+  <script>
+    const pictures = document.getElementById('pictures');
+    const index = document.getElementById('title-index');
+    const viewControl = document.querySelector('.view-control');
+    const titles = [...pictures.querySelectorAll('.release .title')];
+    const alphabet = new Intl.Collator('en', { sensitivity: 'base' });
+
+    titles.sort((left, right) => alphabet.compare(left.textContent, right.textContent));
+    for (const title of titles) {
+      const release = title.closest('.release');
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      const titleCopy = title.cloneNode(true);
+      titleCopy.removeAttribute('id');
+      link.className = 'index-link';
+      link.setAttribute('href', release.getAttribute('href'));
+      link.append(titleCopy, release.querySelector('time').cloneNode(true));
+      item.append(link);
+      index.append(item);
+    }
+
+    viewControl.addEventListener('click', () => {
+      const showIndex = index.hidden;
+      index.hidden = !showIndex;
+      pictures.hidden = showIndex;
+      viewControl.setAttribute('aria-expanded', String(showIndex));
+      viewControl.textContent = showIndex ? 'Pictures' : 'Title index';
+    });
+    viewControl.hidden = false;
+  </script>
+</body>
+</html>

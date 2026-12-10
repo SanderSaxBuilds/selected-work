@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark">
+<title>SanderSax</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face {
+font-family: "EB Garamond";
+src: url("n3/fonts/EBGaramond-Regular.woff2") format("woff2");
+font-weight: 400;
+font-style: normal;
+font-display: swap;
+}
+
+@font-face {
+font-family: "Commit Mono";
+src: url("n3/fonts/CommitMono-Regular.woff") format("woff");
+font-weight: 400;
+font-style: normal;
+font-display: swap;
+}
+
+:root {
+--bg: #070808;
+--surface-hover: #101211;
+--ink: #F2F0EB;
+--ink-muted: #7D827F;
+--red: #E02424;
+--red-rail-desktop: rgba(224, 36, 36, 0.50);
+--red-rail-mobile: rgba(224, 36, 36, 0.45);
+--rule: rgba(242, 240, 235, 0.12);
+--cover-border: rgba(242, 240, 235, 0.09);
+--cover-border-hover: rgba(242, 240, 235, 0.24);
+--font-serif: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+--font-mono: "Commit Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+--ease-optic: cubic-bezier(0.16, 1, 0.3, 1);
+--dur-optic: 220ms;
+}
+
+*,
+*::before,
+*::after {
+box-sizing: border-box;
+}
+
+html {
+background-color: var(--bg);
+color: var(--ink);
+overflow-x: clip;
+-webkit-text-size-adjust: 100%;
+}
+
+body {
+margin: 0;
+min-height: 100dvh;
+min-width: 0;
+background-color: var(--bg);
+color: var(--ink);
+font-family: var(--font-serif);
+font-weight: 400;
+line-height: 1.3;
+overflow-x: clip;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+
+a {
+color: inherit;
+text-decoration: none;
+}
+
+a:focus-visible {
+outline: 2px solid var(--ink);
+outline-offset: 3px;
+}
+
+img {
+display: block;
+max-width: 100%;
+}
+
+/* Optical frame & vertical red beacon rails */
+.frame {
+position: relative;
+min-height: 100dvh;
+width: 100%;
+padding: 0 16px 0 24px;
+}
+
+/* Phone: single continuous 1px red rail at x = 12px */
+.frame::before {
+content: "";
+position: fixed;
+top: 0;
+bottom: 0;
+left: 12px;
+width: 1px;
+background: var(--red-rail-mobile);
+pointer-events: none;
+z-index: 20;
+}
+
+.frame::after {
+content: none;
+}
+
+/* Top bar */
+.topbar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 16px;
+height: 56px;
+border-bottom: 1px solid var(--rule);
+}
+
+.brand {
+margin: 0;
+font-family: var(--font-serif);
+font-weight: 400;
+font-size: 24px;
+line-height: 1;
+letter-spacing: -0.015em;
+color: var(--ink);
+}
+
+.brand-link {
+display: inline-flex;
+align-items: center;
+min-height: 44px;
+min-width: 44px;
+padding: 0 2px;
+}
+
+.topbar-year {
+font-family: var(--font-mono);
+font-size: 13px;
+line-height: 1;
+font-variant-numeric: tabular-nums;
+color: var(--ink-muted);
+}
+
+.topbar-desktop-meta {
+display: none;
+align-items: center;
+gap: 20px;
+font-family: var(--font-mono);
+font-size: 13px;
+line-height: 1;
+font-variant-numeric: tabular-nums;
+}
+
+.catalog-count {
+color: var(--ink-muted);
+}
+
+.topbar-nav {
+display: inline-flex;
+align-items: center;
+gap: 4px;
+}
+
+.nav-link {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-height: 44px;
+min-width: 44px;
+padding: 0 10px;
+color: var(--ink);
+transition: background-color var(--dur-optic) var(--ease-optic),
+color var(--dur-optic) var(--ease-optic);
+}
+
+.nav-link:hover {
+background-color: var(--surface-hover);
+}
+
+/* Section labels (quiet mono, sentence case, zero tracking) */
+.section-head {
+display: flex;
+align-items: baseline;
+justify-content: space-between;
+margin: 0 0 12px;
+}
+
+.section-title {
+margin: 0;
+font-family: var(--font-mono);
+font-weight: 400;
+font-size: 13px;
+line-height: 1.2;
+color: var(--ink-muted);
+}
+
+/* Albums section — Phone scroll-snap rail */
+.albums-section {
+padding: 16px 0 18px;
+}
+
+.albums-rail {
+display: flex;
+gap: 16px;
+overflow-x: auto;
+overflow-y: hidden;
+scroll-snap-type: x mandatory;
+scroll-padding-left: 24px;
+-webkit-overflow-scrolling: touch;
+scrollbar-width: none;
+margin: 0 -16px 0 -24px;
+padding: 2px 24px 4px 24px;
+}
+
+.albums-rail::-webkit-scrollbar {
+display: none;
+}
+
+.album-card {
+flex: 0 0 min(272px, calc(100vw - 88px));
+scroll-snap-align: start;
+display: flex;
+flex-direction: column;
+min-width: 0;
+padding: 0 0 6px;
+outline-offset: 4px;
+}
+
+.album-cover-wrap {
+position: relative;
+width: 100%;
+aspect-ratio: 1 / 1;
+background-color: var(--bg);
+border: 1px solid var(--cover-border);
+transition: border-color var(--dur-optic) var(--ease-optic);
+}
+
+.album-card:hover .album-cover-wrap,
+.album-card:focus-visible .album-cover-wrap {
+border-color: var(--cover-border-hover);
+}
+
+.album-cover {
+width: 100%;
+height: 100%;
+aspect-ratio: 1 / 1;
+object-fit: contain;
+}
+
+.album-title {
+margin: 12px 0 0;
+font-family: var(--font-serif);
+font-weight: 400;
+font-size: 21px;
+line-height: 1.2;
+color: var(--ink);
+overflow-wrap: break-word;
+text-wrap: pretty;
+}
+
+.album-date {
+margin: 6px 0 0;
+font-family: var(--font-mono);
+font-weight: 400;
+font-size: 13px;
+line-height: 1.35;
+font-variant-numeric: tabular-nums;
+color: var(--ink-muted);
+}
+
+/* Horizontal divider rule + Sliding Calibration Hairline */
+.calibration-rule {
+position: relative;
+height: 1px;
+width: 100%;
+background: var(--rule);
+}
+
+.calibration-tick {
+position: absolute;
+top: -7px;
+left: 0;
+width: 1px;
+height: 15px;
+background: var(--red);
+transform: translateX(0);
+transition: transform var(--dur-optic) var(--ease-optic);
+pointer-events: none;
+will-change: transform;
+}
+
+.calibration-tick.is-scrubbing {
+transition: none;
+}
+
+/* Singles section — Phone 80px rows */
+.singles-section {
+padding: 16px 0 12px;
+}
+
+.singles-grid {
+position: relative;
+display: grid;
+grid-template-columns: minmax(0, 1fr);
+}
+
+.single-tick {
+display: none;
+}
+
+.single-row {
+position: relative;
+display: flex;
+align-items: center;
+gap: 16px;
+min-height: 80px;
+padding: 10px 8px 10px 0;
+border-bottom: 1px solid rgba(242, 240, 235, 0.08);
+min-width: 0;
+transition: background-color var(--dur-optic) var(--ease-optic);
+}
+
+.single-row:last-of-type {
+border-bottom: 0;
+}
+
+.single-row:hover,
+.single-row:focus-visible {
+background-color: var(--surface-hover);
+}
+
+.single-cover-wrap {
+flex: 0 0 60px;
+width: 60px;
+height: 60px;
+background-color: var(--bg);
+border: 1px solid var(--cover-border);
+transition: border-color var(--dur-optic) var(--ease-optic);
+}
+
+.single-row:hover .single-cover-wrap,
+.single-row:focus-visible .single-cover-wrap {
+border-color: var(--cover-border-hover);
+}
+
+.single-cover {
+width: 100%;
+height: 100%;
+aspect-ratio: 1 / 1;
+object-fit: contain;
+}
+
+.single-meta {
+flex: 1 1 auto;
+min-width: 0;
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+gap: 5px;
+}
+
+.single-title-wrap {
+position: relative;
+display: inline-block;
+max-width: 100%;
+}
+
+.single-glow {
+position: absolute;
+left: -6px;
+bottom: -5px;
+width: 140px;
+max-width: calc(100% + 16px);
+height: 14px;
+border-radius: 50%;
+background: radial-gradient(
+ellipse at 32% 50%,
+rgba(var(--glow), 0.95) 0%,
+rgba(var(--glow), 0.38) 54%,
+rgba(var(--glow), 0) 100%
+);
+filter: blur(8px);
+opacity: 0.40;
+pointer-events: none;
+transition: opacity var(--dur-optic) var(--ease-optic);
+}
+
+.single-row:hover .single-glow,
+.single-row:focus-visible .single-glow {
+opacity: 0.56;
+}
+
+.single-title {
+position: relative;
+z-index: 1;
+margin: 0;
+font-family: var(--font-serif);
+font-weight: 400;
+font-size: 19px;
+line-height: 1.2;
+color: var(--ink);
+}
+
+.single-date {
+position: relative;
+z-index: 1;
+margin: 0;
+font-family: var(--font-mono);
+font-weight: 400;
+font-size: 13px;
+line-height: 1.3;
+font-variant-numeric: tabular-nums;
+color: var(--ink-muted);
+}
+
+/* Mobile footer follow links */
+.mobile-footer {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+margin-top: 8px;
+padding: 8px 0 20px;
+border-top: 1px solid var(--rule);
+font-family: var(--font-mono);
+font-size: 13px;
+font-variant-numeric: tabular-nums;
+}
+
+.mobile-footer-links {
+display: inline-flex;
+align-items: center;
+gap: 4px;
+margin-left: -10px;
+}
+
+.mobile-footer-count {
+color: var(--ink-muted);
+}
+
+/* Desktop optical bench (>= 960px, exact geometry at 1440x900) */
+@media (min-width: 960px) {
+.frame {
+width: min(1344px, calc(100% - 48px));
+margin: 0 auto;
+padding: 0 28px;
+}
+
+/* Two full-height 1px red rails at x = 48px and x = 1392px on 1440px */
+.frame::before,
+.frame::after {
+content: "";
+position: absolute;
+top: 0;
+bottom: 0;
+width: 1px;
+background: var(--red-rail-desktop);
+pointer-events: none;
+z-index: 20;
+}
+
+.frame::before {
+left: 0;
+}
+
+.frame::after {
+right: 0;
+}
+
+.topbar {
+height: 72px;
+}
+
+.brand {
+font-size: 28px;
+}
+
+.topbar-year {
+display: none;
+}
+
+.topbar-desktop-meta {
+display: flex;
+}
+
+.nav-link:last-child {
+margin-right: -10px;
+}
+
+.albums-section {
+padding: 18px 0 20px;
+}
+
+.section-head {
+margin-bottom: 14px;
+}
+
+.albums-rail {
+display: grid;
+grid-template-columns: repeat(5, minmax(0, 1fr));
+gap: 22px;
+overflow: visible;
+scroll-snap-type: none;
+margin: 0;
+padding: 0;
+}
+
+.album-card {
+flex: none;
+width: auto;
+padding: 0;
+}
+
+.album-title {
+font-size: 20px;
+line-height: 1.18;
+}
+
+.singles-section {
+padding: 18px 0 20px;
+}
+
+.singles-grid {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+column-gap: 48px;
+}
+
+/* Faint 1px vertical hairline down the 48px gutter */
+.singles-grid::before {
+content: "";
+position: absolute;
+top: 6px;
+bottom: 6px;
+left: 50%;
+width: 1px;
+background: var(--rule);
+pointer-events: none;
+}
+
+/* Optical 1px red vertical registration hairline for hovered/focused single */
+.single-tick {
+display: block;
+position: absolute;
+top: 0;
+left: 0;
+width: 1px;
+height: 76px;
+background: var(--red);
+opacity: 0;
+transform: translate3d(0, 0, 0);
+transition: transform var(--dur-optic) var(--ease-optic),
+opacity var(--dur-optic) var(--ease-optic);
+pointer-events: none;
+z-index: 5;
+will-change: transform, opacity;
+}
+
+.single-tick.is-visible {
+opacity: 1;
+}
+
+.single-row {
+min-height: 100px;
+gap: 20px;
+padding: 12px 12px 12px 0;
+border-bottom: 1px solid rgba(242, 240, 235, 0.08);
+}
+
+.single-row:nth-last-child(-n+2) {
+border-bottom: 0;
+}
+
+.single-cover-wrap {
+flex: 0 0 76px;
+width: 76px;
+height: 76px;
+}
+
+.single-title {
+font-size: 21px;
+}
+
+.mobile-footer {
+display: none;
+}
+}
+
+@media (min-width: 1440px) {
+.frame {
+width: 1344px;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+.calibration-tick,
+.single-tick,
+.nav-link,
+.album-cover-wrap,
+.single-row,
+.single-cover-wrap,
+.single-glow {
+transition: none !important;
+}
+}
+</style>
+</head>
+<body>
+<div class="frame">
+<header class="topbar">
+<h1 class="brand">
+<a class="brand-link" href="#top" id="top">SanderSax</a>
+</h1>
+<span class="topbar-year" aria-label="2026 catalog">2026</span>
+<div class="topbar-desktop-meta">
+<span class="catalog-count">5 albums, 6 singles</span>
+<nav class="topbar-nav" aria-label="Follow SanderSax">
+<a class="nav-link" href="https://www.instagram.com/sandersax_character/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="nav-link" href="https://www.tiktok.com/@sandersax_create" target="_blank" rel="noopener noreferrer">TikTok</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="albums-section" aria-labelledby="albums-heading">
+<div class="section-head">
+<h2 class="section-title" id="albums-heading">Albums</h2>
+</div>
+
+<div class="albums-rail" id="albums-rail">
+<a class="album-card" href="holdat/r28.html">
+<div class="album-cover-wrap">
+<img class="album-cover" src="holdat/cover-720.webp" alt="HOLDAT! album cover" width="720" height="720" decoding="async" fetchpriority="high">
+</div>
+<span class="album-title">HOLDAT!</span>
+<time class="album-date" datetime="2026-10-02">2 October 2026</time>
+</a>
+
+<a class="album-card" href="red-sun-bushehir/">
+<div class="album-cover-wrap">
+<img class="album-cover" src="red-sun-bushehir/cover-720.webp" alt="Red Sun: Bushehir album cover" width="720" height="720" decoding="async" fetchpriority="high">
+</div>
+<span class="album-title">Red Sun: Bushehir</span>
+<time class="album-date" datetime="2026-08-20">20 August 2026</time>
+</a>
+
+<a class="album-card" href="magic-worn-off/">
+<div class="album-cover-wrap">
+<img class="album-cover" src="magic-worn-off/cover-720.webp" alt="Magic Worn Off album cover" width="720" height="720" decoding="async">
+</div>
+<span class="album-title">Magic Worn Off</span>
+<time class="album-date" datetime="2026-08-19">19 August 2026</time>
+</a>
+
+<a class="album-card" href="full-extension/">
+<div class="album-cover-wrap">
+<img class="album-cover" src="full-extension/cover-720.webp" alt="FULL EXTENSION album cover" width="720" height="720" decoding="async">
+</div>
+<span class="album-title">FULL EXTENSION</span>
+<time class="album-date" datetime="2026-02-23">23 February 2026</time>
+</a>
+
+<a class="album-card" href="face/">
+<div class="album-cover-wrap">
+<img class="album-cover" src="face/cover-720.webp" alt="i look. at YOUR! FACE! and i FUCKING! feel nothing. album cover" width="720" height="720" decoding="async">
+</div>
+<span class="album-title">i look. at YOUR! FACE! and i FUCKING! feel nothing.</span>
+<time class="album-date" datetime="2026-01-06">6 January 2026</time>
+</a>
+</div>
+</section>
+
+<div class="calibration-rule" id="calibration-rule" aria-hidden="true">
+<div class="calibration-tick" id="calibration-tick"></div>
+</div>
+
+<section class="singles-section" aria-labelledby="singles-heading">
+<div class="section-head">
+<h2 class="section-title" id="singles-heading">Singles</h2>
+</div>
+
+<div class="singles-grid" id="singles-grid">
+<div class="single-tick" id="single-tick" aria-hidden="true"></div>
+
+<a class="single-row" href="through-the-time/r28.html" style="--glow: 232, 46, 26;">
+<div class="single-cover-wrap">
+<img class="single-cover" src="through-the-time/cover-720.webp" alt="Through the Time single cover" width="720" height="720" decoding="async">
+</div>
+<div class="single-meta">
+<span class="single-title-wrap">
+<span class="single-glow" aria-hidden="true"></span>
+<span class="single-title">Through the Time</span>
+</span>
+<time class="single-date" datetime="2026-11-10">10 November 2026</time>
+</div>
+</a>
+
+<a class="single-row" href="breadcrumbs/r28.html" style="--glow: 188, 162, 102;">
+<div class="single-cover-wrap">
+<img class="single-cover" src="breadcrumbs/cover-720.webp" alt="Breadcrumbs single cover" width="720" height="720" decoding="async">
+</div>
+<div class="single-meta">
+<span class="single-title-wrap">
+<span class="single-glow" aria-hidden="true"></span>
+<span class="single-title">Breadcrumbs</span>
+</span>
+<time class="single-date" datetime="2026-10-30">30 October 2026</time>
+</div>
+</a>
+
+<a class="single-row" href="on-sound/r28.html" style="--glow: 218, 98, 134;">
+<div class="single-cover-wrap">
+<img class="single-cover" src="on-sound/cover-720.webp" alt="On Sound single cover" width="720" height="720" decoding="async">
+</div>
+<div class="single-meta">
+<span class="single-title-wrap">
+<span class="single-glow" aria-hidden="true"></span>
+<span class="single-title">On Sound</span>
+</span>
+<time class="single-date" datetime="2026-10-29">29 October 2026</time>
+</div>
+</a>
+
+<a class="single-row" href="fantasy/r28.html" style="--glow: 224, 186, 120;">
+<div class="single-cover-wrap">
+<img class="single-cover" src="fantasy/cover-720.webp" alt="Fantasy single cover" width="720" height="720" decoding="async">
+</div>
+<div class="single-meta">
+<span class="single-title-wrap">
+<span class="single-glow" aria-hidden="true"></span>
+<span class="single-title">Fantasy</span>
+</span>
+<time class="single-date" datetime="2026-10-14">14 October 2026</time>
+</div>
+</a>
+
+<a class="single-row" href="my-dose/r28.html" style="--glow: 128, 152, 158;">
+<div class="single-cover-wrap">
+<img class="single-cover" src="my-dose/cover-720.webp" alt="My Dose single cover" width="720" height="720" decoding="async">
+</div>
+<div class="single-meta">
+<span class="single-title-wrap">
+<span class="single-glow" aria-hidden="true"></span>
+<span class="single-title">My Dose</span>
+</span>
+<time class="single-date" datetime="2026-10-09">9 October 2026</time>
+</div>
+</a>
+
+<a class="single-row" href="panned-out/r28.html" style="--glow: 216, 168, 76;">
+<div class="single-cover-wrap">
+<img class="single-cover" src="panned-out/cover-720.webp" alt="Panned Out single cover" width="720" height="720" decoding="async">
+</div>
+<div class="single-meta">
+<span class="single-title-wrap">
+<span class="single-glow" aria-hidden="true"></span>
+<span class="single-title">Panned Out</span>
+</span>
+<time class="single-date" datetime="2026-10-05">5 October 2026</time>
+</div>
+</a>
+</div>
+</section>
+</main>
+
+<footer class="mobile-footer">
+<nav class="mobile-footer-links" aria-label="Follow SanderSax">
+<a class="nav-link" href="https://www.instagram.com/sandersax_character/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="nav-link" href="https://www.tiktok.com/@sandersax_create" target="_blank" rel="noopener noreferrer">TikTok</a>
+</nav>
+<span class="mobile-footer-count">5 albums, 6 singles</span>
+</footer>
+</div>
+
+<script>
+(() => {
+const desktopMQ = window.matchMedia("(min-width: 960px)");
+const rule = document.getElementById("calibration-rule");
+const tick = document.getElementById("calibration-tick");
+const rail = document.getElementById("albums-rail");
+const singlesGrid = document.getElementById("singles-grid");
+const singleTick = document.getElementById("single-tick");
+const albums = Array.from(document.querySelectorAll(".album-card"));
+const singles = Array.from(document.querySelectorAll(".single-row"));
+
+let activeEl = albums[0] || null;
+let activeSingle = null;
+let rafId = 0;
+
+function setRuleTickX(px, scrubbing) {
+const maxX = Math.max(0, rule.clientWidth - 1);
+const clamped = Math.max(0, Math.min(maxX, Math.round(px)));
+tick.classList.toggle("is-scrubbing", Boolean(scrubbing));
+tick.style.transform = `translateX(${clamped}px)`;
+}
+
+function alignRuleTickTo(el) {
+if (!el || !desktopMQ.matches) return;
+const cover = el.querySelector(".album-cover-wrap, .single-cover-wrap");
+if (!cover) return;
+const ruleRect = rule.getBoundingClientRect();
+const coverRect = cover.getBoundingClientRect();
+setRuleTickX(coverRect.left - ruleRect.left, false);
+}
+
+function alignSingleTickTo(row) {
+if (!row || !desktopMQ.matches) {
+singleTick.classList.remove("is-visible");
+return;
+}
+const cover = row.querySelector(".single-cover-wrap");
+if (!cover) return;
+const gridRect = singlesGrid.getBoundingClientRect();
+const coverRect = cover.getBoundingClientRect();
+const x = Math.round(coverRect.left - gridRect.left - 8);
+const y = Math.round(coverRect.top - gridRect.top);
+singleTick.style.height = `${Math.round(coverRect.height)}px`;
+singleTick.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+singleTick.classList.add("is-visible");
+}
+
+function syncMobileRailTick(scrubbing) {
+if (desktopMQ.matches) return;
+const maxScroll = rail.scrollWidth - rail.clientWidth;
+if (maxScroll <= 0) {
+setRuleTickX(0, scrubbing);
+return;
+}
+const ratio = rail.scrollLeft / maxScroll;
+const maxX = Math.max(0, rule.clientWidth - 1);
+setRuleTickX(ratio * maxX, scrubbing);
+}
+
+albums.forEach((card) => {
+const activate = () => {
+activeEl = card;
+activeSingle = null;
+singleTick.classList.remove("is-visible");
+alignRuleTickTo(card);
+};
+card.addEventListener("pointerenter", activate);
+card.addEventListener("focus", activate);
+});
+
+singles.forEach((row) => {
+const activate = () => {
+activeEl = row;
+activeSingle = row;
+alignRuleTickTo(row);
+alignSingleTickTo(row);
+};
+row.addEventListener("pointerenter", activate);
+row.addEventListener("focus", activate);
+});
+
+singlesGrid.addEventListener("pointerleave", () => {
+if (!singlesGrid.contains(document.activeElement)) {
+activeSingle = null;
+singleTick.classList.remove("is-visible");
+}
+});
+
+singlesGrid.addEventListener("focusout", (e) => {
+if (!singlesGrid.contains(e.relatedTarget)) {
+activeSingle = null;
+singleTick.classList.remove("is-visible");
+}
+});
+
+rail.addEventListener("scroll", () => {
+if (desktopMQ.matches || rafId) return;
+rafId = requestAnimationFrame(() => {
+rafId = 0;
+syncMobileRailTick(true);
+});
+}, { passive: true });
+
+const syncAll = () => {
+if (desktopMQ.matches) {
+alignRuleTickTo(activeEl || albums[0]);
+if (activeSingle) {
+alignSingleTickTo(activeSingle);
+} else {
+singleTick.classList.remove("is-visible");
+}
+} else {
+singleTick.classList.remove("is-visible");
+syncMobileRailTick(false);
+}
+};
+
+window.addEventListener("resize", syncAll, { passive: true });
+desktopMQ.addEventListener("change", syncAll);
+syncAll();
+})();
+</script>
+</body>
+</html>
