@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SanderSax</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:'Nyght Serif';src:url('w3/fonts/NyghtSerif-Regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Nyght Serif';src:url('w3/fonts/NyghtSerif-Medium.otf') format('opentype');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Fixel';src:url('w3/fonts/FixelText-Regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Fixel';src:url('w3/fonts/FixelText-Medium.otf') format('opentype');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Fixel';src:url('w3/fonts/FixelText-SemiBold.otf') format('opentype');font-weight:600;font-style:normal;font-display:swap}
+:root {
+  --paper: #efe9dc;
+  --paper-deep: #e5ddc9;
+  --stub: #f6f1e6;
+  --ink: #171513;
+  --ink-muted: #4b453d;
+  --vermilion: #c63222;
+  --cyanotype: #1d4b82;
+  --cyanotype-deep: #153864;
+  --amber: #df9d36;
+  --cyan-ray: #3e8eb3;
+  --rule: rgba(23, 21, 19, 0.22);
+  --font-display: 'Nyght Serif', serif;
+  --font-body: 'Fixel', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(255, 252, 244, 0.55) 0%, transparent 48%),
+    repeating-linear-gradient(0deg, rgba(23, 21, 19, 0.018) 0px, rgba(23, 21, 19, 0.018) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(90deg, rgba(23, 21, 19, 0.012) 0px, rgba(23, 21, 19, 0.012) 1px, transparent 1px, transparent 5px);
+  color: var(--ink);
+  overflow-x: clip;
+  position: relative;
+}
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.26;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.38'/%3E%3C/svg%3E");
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.broadsheet {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 20px 16px 56px;
+  overflow-x: clip;
+}
+.thread-layer {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 1; overflow: visible;
+}
+.thread-spine {
+  fill: none; stroke: var(--vermilion); stroke-width: 1.5; stroke-opacity: 0.62;
+  transition: stroke-opacity 240ms linear, stroke-width 240ms linear;
+}
+.thread-branch {
+  fill: none; stroke: var(--vermilion); stroke-width: 1.1; stroke-dasharray: 4 5; stroke-opacity: 0.45;
+  transition: stroke-opacity 240ms linear, stroke-width 240ms linear;
+}
+.thread-branch.is-lit, .thread-spine.is-lit { stroke-opacity: 1; stroke-width: 2.1; }
+.thread-pin { fill: var(--vermilion); opacity: 0.85; }
+.cyanotype-field {
+  position: relative;
+  z-index: 2;
+  background-color: var(--cyanotype);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 6px),
+    repeating-linear-gradient(0deg, rgba(12, 28, 52, 0.14) 0px, rgba(12, 28, 52, 0.14) 1px, transparent 1px, transparent 18px);
+  margin: 28px -16px;
+  padding: 28px 16px;
+  border-top: 1px solid var(--cyanotype-deep);
+  border-bottom: 1px solid var(--cyanotype-deep);
+}
+.seal-wrap {
+  position: relative; z-index: 4; margin: 0;
+  display: flex; justify-content: flex-end; padding-bottom: 14px;
+}
+.seal {
+  display: block; width: 136px; height: 136px;
+  color: var(--vermilion); transform: rotate(-7deg); user-select: none;
+}
+.seal svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.seal-text {
+  font-family: var(--font-display); font-size: 20.5px; font-weight: 500;
+  fill: currentColor; letter-spacing: 0.04em;
+}
+.seal-year {
+  font-family: var(--font-body); font-size: 11px; font-weight: 500;
+  fill: currentColor; letter-spacing: 0.06em;
+}
+.work {
+  position: relative; z-index: 3; display: block;
+  text-decoration: none; color: inherit;
+  min-height: 44px; min-width: 44px; outline: none;
+}
+.work:focus-visible, .follow-link:focus-visible {
+  outline: 3px solid var(--vermilion); outline-offset: 5px;
+}
+.cover-frame {
+  position: relative; display: block; width: 100%;
+  aspect-ratio: 1 / 1; background: var(--paper-deep); overflow: hidden;
+}
+.cover-frame img {
+  display: block; width: 100%; height: 100%; object-fit: contain; border: 0;
+}
+.plate { position: relative; width: 80%; margin: 0 0 34px 0; }
+.plate--right { margin-left: auto; margin-right: 0; }
+.plate-prism {
+  position: absolute;
+  inset: 10px -8px -10px 10px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(132deg,
+    transparent 0%, transparent 36%,
+    rgba(223, 157, 54, 0.34) 36%, rgba(223, 157, 54, 0.34) 55%,
+    rgba(198, 50, 34, 0.24) 55%, rgba(198, 50, 34, 0.24) 72%,
+    rgba(62, 142, 179, 0.26) 72%, rgba(62, 142, 179, 0.26) 86%,
+    transparent 86%);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms linear;
+}
+.cyanotype-field .plate-prism {
+  background: linear-gradient(132deg,
+    transparent 0%, transparent 38%,
+    rgba(239, 233, 220, 0.28) 38%, rgba(239, 233, 220, 0.28) 58%,
+    rgba(223, 157, 54, 0.35) 58%, rgba(223, 157, 54, 0.35) 76%,
+    rgba(198, 50, 34, 0.34) 76%, rgba(198, 50, 34, 0.34) 90%,
+    transparent 90%);
+}
+.plate-mat {
+  position: relative;
+  background: var(--stub);
+  padding: 8px;
+  border: 1px solid var(--ink);
+  box-shadow: 6px 7px 0 rgba(23, 21, 19, 0.14);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms linear;
+}
+.plate-mat::before {
+  content: ""; position: absolute; top: -5px; left: 18px;
+  width: 9px; height: 9px; background: var(--vermilion);
+  border: 1px solid var(--ink); z-index: 4;
+}
+.plate-caption {
+  margin-top: 10px; display: flex; flex-direction: column;
+  align-items: flex-start; gap: 4px;
+}
+.plate-title {
+  display: inline-block; background: var(--ink); color: #f8f4eb;
+  font-family: var(--font-display); font-size: 21px; font-weight: 400;
+  line-height: 1.2; padding: 5px 10px 6px; margin: 0;
+  overflow-wrap: break-word; max-width: 100%;
+}
+.plate-date {
+  display: inline-block; background: var(--paper-deep); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.3;
+  padding: 3px 9px; border: 1px solid var(--rule);
+}
+.cyanotype-field .plate-date { background: var(--stub); border-color: var(--ink); }
+.plate:hover .plate-mat, .plate:focus-visible .plate-mat {
+  transform: translate(-2px, -3px); box-shadow: 9px 11px 0 rgba(23, 21, 19, 0.19);
+}
+.plate:hover .plate-prism, .plate:focus-visible .plate-prism { transform: translate(6px, 6px); }
+.stub { position: relative; width: 86%; margin: 0 0 22px 0; }
+.stub--indent { width: 84%; margin-left: auto; }
+.stub-card {
+  position: relative; display: flex; align-items: center; gap: 14px;
+  background: var(--stub); padding: 10px 14px 10px 10px;
+  border: 1px solid var(--ink);
+  clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
+  transition: transform 220ms cubic-bezier(0.3, 0.7, 0.2, 1), background-color 220ms linear;
+}
+.stub-card::before {
+  content: ""; position: absolute; top: 0; right: 18px;
+  width: 18px; height: 4px; background: var(--vermilion);
+}
+.stub-thumb { flex: 0 0 80px; width: 80px; height: 80px; border: 1px solid var(--rule); }
+.stub-meta { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 3px; }
+.stub-title {
+  font-family: var(--font-body); font-size: 18px; font-weight: 600;
+  line-height: 1.25; color: var(--ink); overflow-wrap: break-word;
+}
+.stub-date {
+  font-family: var(--font-body); font-size: 17px; font-weight: 400;
+  line-height: 1.3; color: var(--ink-muted);
+}
+.stub:hover .stub-card, .stub:focus-visible .stub-card {
+  transform: translate(3px, -2px); background: #fbf8f0;
+}
+.colophon {
+  position: relative; z-index: 3; margin-top: 40px; padding-top: 22px;
+  border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 14px;
+}
+.follow-group { display: flex; flex-wrap: wrap; gap: 12px; }
+.follow-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; min-width: 48px; padding: 10px 18px;
+  background: var(--stub); color: var(--ink); border: 1px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--vermilion);
+  font-family: var(--font-body); font-size: 17px; font-weight: 500;
+  text-decoration: none;
+  transition: transform 180ms cubic-bezier(0.3, 0.7, 0.2, 1), background-color 180ms linear, color 180ms linear;
+}
+.follow-link:hover, .follow-link:focus-visible {
+  background: var(--ink); color: #f8f4eb; transform: translate(-1px, -2px);
+}
+.colophon-glyph { width: 34px; height: 34px; color: var(--vermilion); flex-shrink: 0; }
+@media (min-width: 380px) {
+  .broadsheet { padding: 24px 20px 64px; }
+  .cyanotype-field { margin: 34px -20px; padding: 32px 20px; }
+  .seal { width: 152px; height: 152px; }
+  .stub-thumb { flex: 0 0 92px; width: 92px; height: 92px; }
+  .plate-title { font-size: 23px; }
+}
+@media (min-width: 680px) {
+  .broadsheet { padding: 36px 36px 80px; }
+  .cyanotype-field { margin: 44px -18px; padding: 40px 28px; }
+  .seal-wrap { padding-bottom: 0; margin-bottom: -48px; }
+  .seal { width: 184px; height: 184px; }
+  .plate { width: 64%; margin-bottom: 44px; }
+  .stub { width: 58%; margin-bottom: 30px; }
+  .stub--indent { width: 58%; }
+  .stub-thumb { flex: 0 0 104px; width: 104px; height: 104px; }
+}
+@media (min-width: 1024px) {
+  .broadsheet {
+    padding: 44px 48px 92px;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 28px;
+    align-items: start;
+  }
+  .cyanotype-field { display: contents; }
+  .cyanotype-plane {
+    grid-column: 1 / 9;
+    grid-row: 3 / 6;
+    align-self: stretch;
+    background-color: var(--cyanotype);
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.032) 0px, rgba(255, 255, 255, 0.032) 1px, transparent 1px, transparent 7px),
+      repeating-linear-gradient(0deg, rgba(12, 28, 52, 0.16) 0px, rgba(12, 28, 52, 0.16) 1px, transparent 1px, transparent 20px);
+    border: 1px solid var(--cyanotype-deep);
+    margin: 18px 0 12px -24px;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .plate, .plate--right, .stub, .stub--indent { width: 100%; margin: 0; }
+  .plate-mat { padding: 11px; }
+  .plate-title { font-size: 26px; padding: 6px 13px 7px; }
+  .plate-date { font-size: 16px; }
+  .stub-thumb { flex: 0 0 108px; width: 108px; height: 108px; }
+  .stub-title { font-size: 19px; }
+  .stub-date { font-size: 16px; }
+  .seal-wrap { grid-column: 9 / 13; grid-row: 1; justify-content: flex-end; align-self: start; margin: 8px 10px 0 0; padding: 0; }
+  .seal { width: 224px; height: 224px; }
+  .item-holdat { grid-column: 1 / 6; grid-row: 1 / 3; margin-top: 12px; }
+  .item-through { grid-column: 7 / 12; grid-row: 2; align-self: center; margin-top: -12px; }
+  .item-breadcrumbs { grid-column: 1 / 5; grid-row: 3; align-self: start; margin-top: 52px; }
+  .item-redsun { grid-column: 6 / 11; grid-row: 3 / 5; margin-top: 32px; }
+  .item-onsound { grid-column: 2 / 6; grid-row: 4 / 6; align-self: center; margin-top: 16px; }
+  .item-magic { grid-column: 1 / 6; grid-row: 6 / 8; margin-top: 38px; }
+  .item-fantasy { grid-column: 7 / 11; grid-row: 6; align-self: center; margin-top: 44px; }
+  .item-mydose { grid-column: 8 / 13; grid-row: 7; align-self: start; margin-top: 10px; }
+  .item-panned { grid-column: 1 / 5; grid-row: 8; align-self: center; margin-top: 56px; }
+  .item-fullext { grid-column: 6 / 11; grid-row: 8 / 10; margin-top: 36px; }
+  .item-face { grid-column: 2 / 8; grid-row: 10 / 12; margin-top: 42px; }
+  .colophon { grid-column: 9 / 13; grid-row: 11; align-self: end; justify-content: flex-end; margin-top: 0; padding-top: 18px; }
+}
+@media (max-width: 1023px) {
+  .cyanotype-plane { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="paper-grain" aria-hidden="true"></div>
+<main class="broadsheet" id="broadsheet">
+  <svg class="thread-layer" id="threadLayer" aria-hidden="true"></svg>
+  <div class="cyanotype-plane" aria-hidden="true"></div>
+  <header class="seal-wrap">
+    <h1 class="sr-only">SanderSax</h1>
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 220 220">
+        <defs>
+          <path id="sealRing" d="M 110,110 m -78,0 a 78,78 0 1,1 156,0 a 78,78 0 1,1 -156,0" />
+        </defs>
+        <circle cx="110" cy="110" r="102" fill="none" stroke="currentColor" stroke-width="2" />
+        <circle cx="110" cy="110" r="95" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 4" />
+        <circle cx="110" cy="110" r="56" fill="none" stroke="currentColor" stroke-width="1.3" />
+        <text class="seal-text"><textPath href="#sealRing" startOffset="0%">SanderSax &#160;&#160; SanderSax &#160;&#160; SanderSax</textPath></text>
+        <circle cx="110" cy="102" r="22" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <path d="M 110 83 Q 116 102 110 121 Q 104 102 110 83 Z" fill="currentColor" />
+        <text x="110" y="144" text-anchor="middle" class="seal-year">2026</text>
+      </svg>
+    </div>
+  </header>
+
+  <a class="work plate item-holdat" href="holdat/r28.html" data-node="plate" data-id="holdat">
+    <div class="plate-prism" aria-hidden="true"></div>
+    <div class="plate-mat"><span class="cover-frame"><img src="holdat/cover-720.webp" srcset="holdat/cover-720.webp 720w, holdat/cover-1080.webp 1080w" sizes="(min-width: 1024px) 42vw, 92vw" alt="HOLDAT!" width="720" height="720" fetchpriority="high"></span></div>
+    <div class="plate-caption"><span class="plate-title">HOLDAT!</span><span class="plate-date">2 October 2026</span></div>
+  </a>
+
+  <a class="work stub stub--indent item-through" href="through-the-time/r28.html" data-node="stub" data-anchor="holdat">
+    <div class="stub-card">
+      <span class="cover-frame stub-thumb"><img src="through-the-time/cover-720.webp" srcset="through-the-time/cover-720.webp 720w, through-the-time/cover-1080.webp 1080w" sizes="120px" alt="Through the Time" width="720" height="720"></span>
+      <span class="stub-meta"><span class="stub-title">Through the Time</span><span class="stub-date">10 November 2026</span></span>
+    </div>
+  </a>
+
+  <div class="cyanotype-field">
+    <a class="work stub item-breadcrumbs" href="breadcrumbs/r28.html" data-node="stub" data-anchor="redsun">
+      <div class="stub-card">
+        <span class="cover-frame stub-thumb"><img src="breadcrumbs/cover-720.webp" srcset="breadcrumbs/cover-720.webp 720w, breadcrumbs/cover-1080.webp 1080w" sizes="120px" alt="Breadcrumbs" width="720" height="720"></span>
+        <span class="stub-meta"><span class="stub-title">Breadcrumbs</span><span class="stub-date">30 October 2026</span></span>
+      </div>
+    </a>
+
+    <a class="work plate plate--right item-redsun" href="red-sun-bushehir/" data-node="plate" data-id="redsun">
+      <div class="plate-prism" aria-hidden="true"></div>
+      <div class="plate-mat"><span class="cover-frame"><img src="red-sun-bushehir/cover-720.webp" srcset="red-sun-bushehir/cover-720.webp 720w, red-sun-bushehir/cover-1080.webp 1080w" sizes="(min-width: 1024px) 42vw, 92vw" alt="Red Sun: Bushehir" width="720" height="720"></span></div>
+      <div class="plate-caption"><span class="plate-title">Red Sun: Bushehir</span><span class="plate-date">20 August 2026</span></div>
+    </a>
+
+    <a class="work stub stub--indent item-onsound" href="on-sound/r28.html" data-node="stub" data-anchor="redsun">
+      <div class="stub-card">
+        <span class="cover-frame stub-thumb"><img src="on-sound/cover-720.webp" srcset="on-sound/cover-720.webp 720w, on-sound/cover-1080.webp 1080w" sizes="120px" alt="On Sound" width="720" height="720"></span>
+        <span class="stub-meta"><span class="stub-title">On Sound</span><span class="stub-date">29 October 2026</span></span>
+      </div>
+    </a>
+  </div>
+
+  <a class="work plate item-magic" href="magic-worn-off/" data-node="plate" data-id="magic">
+    <div class="plate-prism" aria-hidden="true"></div>
+    <div class="plate-mat"><span class="cover-frame"><img src="magic-worn-off/cover-720.webp" srcset="magic-worn-off/cover-720.webp 720w, magic-worn-off/cover-1080.webp 1080w" sizes="(min-width: 1024px) 42vw, 92vw" alt="Magic Worn Off" width="720" height="720"></span></div>
+    <div class="plate-caption"><span class="plate-title">Magic Worn Off</span><span class="plate-date">19 August 2026</span></div>
+  </a>
+
+  <a class="work stub stub--indent item-fantasy" href="fantasy/r28.html" data-node="stub" data-anchor="magic">
+    <div class="stub-card">
+      <span class="cover-frame stub-thumb"><img src="fantasy/cover-720.webp" srcset="fantasy/cover-720.webp 720w, fantasy/cover-1080.webp 1080w" sizes="120px" alt="Fantasy" width="720" height="720"></span>
+      <span class="stub-meta"><span class="stub-title">Fantasy</span><span class="stub-date">14 October 2026</span></span>
+    </div>
+  </a>
+
+  <a class="work stub item-mydose" href="my-dose/r28.html" data-node="stub" data-anchor="magic">
+    <div class="stub-card">
+      <span class="cover-frame stub-thumb"><img src="my-dose/cover-720.webp" srcset="my-dose/cover-720.webp 720w, my-dose/cover-1080.webp 1080w" sizes="120px" alt="My Dose" width="720" height="720"></span>
+      <span class="stub-meta"><span class="stub-title">My Dose</span><span class="stub-date">9 October 2026</span></span>
+    </div>
+  </a>
+
+  <a class="work stub stub--indent item-panned" href="panned-out/r28.html" data-node="stub" data-anchor="fullext">
+    <div class="stub-card">
+      <span class="cover-frame stub-thumb"><img src="panned-out/cover-720.webp" srcset="panned-out/cover-720.webp 720w, panned-out/cover-1080.webp 1080w" sizes="120px" alt="Panned Out" width="720" height="720"></span>
+      <span class="stub-meta"><span class="stub-title">Panned Out</span><span class="stub-date">5 October 2026</span></span>
+    </div>
+  </a>
+
+  <a class="work plate plate--right item-fullext" href="full-extension/" data-node="plate" data-id="fullext">
+    <div class="plate-prism" aria-hidden="true"></div>
+    <div class="plate-mat"><span class="cover-frame"><img src="full-extension/cover-720.webp" srcset="full-extension/cover-720.webp 720w, full-extension/cover-1080.webp 1080w" sizes="(min-width: 1024px) 42vw, 92vw" alt="FULL EXTENSION" width="720" height="720"></span></div>
+    <div class="plate-caption"><span class="plate-title">FULL EXTENSION</span><span class="plate-date">23 February 2026</span></div>
+  </a>
+
+  <a class="work plate item-face" href="face/" data-node="plate" data-id="face">
+    <div class="plate-prism" aria-hidden="true"></div>
+    <div class="plate-mat"><span class="cover-frame"><img src="face/cover-720.webp" srcset="face/cover-720.webp 720w, face/cover-1080.webp 1080w" sizes="(min-width: 1024px) 48vw, 92vw" alt="i look. at YOUR! FACE! and i FUCKING! feel nothing." width="720" height="720"></span></div>
+    <div class="plate-caption"><span class="plate-title">i look. at YOUR! FACE! and i FUCKING! feel nothing.</span><span class="plate-date">6 January 2026</span></div>
+  </a>
+
+  <footer class="colophon">
+    <nav class="follow-group" aria-label="Social">
+      <a class="follow-link" href="https://www.instagram.com/sandersax_character/" rel="noopener noreferrer">Instagram</a>
+      <a class="follow-link" href="https://www.tiktok.com/@sandersax_create" rel="noopener noreferrer">TikTok</a>
+    </nav>
+    <svg class="colophon-glyph" viewBox="0 0 36 36" aria-hidden="true">
+      <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <path d="M 18 5 Q 23 18 18 31 Q 13 18 18 5 Z" fill="currentColor" />
+    </svg>
+  </footer>
+</main>
+<script>
+(function () {
+  const sheet = document.getElementById('broadsheet');
+  const svg = document.getElementById('threadLayer');
+  if (!sheet || !svg) return;
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const plateEls = Array.from(sheet.querySelectorAll('[data-node="plate"]'));
+  const stubEls = Array.from(sheet.querySelectorAll('[data-node="stub"]'));
+  const linesByAnchor = new Map();
+  function pinPoint(el, isPlate) {
+    const sheetRect = sheet.getBoundingClientRect();
+    const target = isPlate ? el.querySelector('.plate-mat') : el.querySelector('.stub-card');
+    const rect = (target || el).getBoundingClientRect();
+    return {
+      x: rect.left - sheetRect.left + (isPlate ? 22 : rect.width - 27),
+      y: rect.top - sheetRect.top + (isPlate ? 0 : 2)
+    };
+  }
+  function drawThreads() {
+    const w = sheet.offsetWidth;
+    const h = sheet.offsetHeight;
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.innerHTML = '';
+    linesByAnchor.clear();
+    const plateMap = new Map();
+    const spinePoints = [];
+    plateEls.forEach((el) => {
+      const pt = pinPoint(el, true);
+      plateMap.set(el.dataset.id, pt);
+      spinePoints.push({ id: el.dataset.id, pt });
+    });
+    for (let i = 0; i < spinePoints.length - 1; i++) {
+      const a = spinePoints[i];
+      const b = spinePoints[i + 1];
+      const line = document.createElementNS(svgNS, 'line');
+      line.setAttribute('x1', a.pt.x.toFixed(1));
+      line.setAttribute('y1', a.pt.y.toFixed(1));
+      line.setAttribute('x2', b.pt.x.toFixed(1));
+      line.setAttribute('y2', b.pt.y.toFixed(1));
+      line.setAttribute('class', 'thread-spine');
+      svg.appendChild(line);
+      [a.id, b.id].forEach((id) => {
+        if (!linesByAnchor.has(id)) linesByAnchor.set(id, []);
+        linesByAnchor.get(id).push(line);
+      });
+    }
+    stubEls.forEach((el) => {
+      const anchorId = el.dataset.anchor;
+      const anchorPt = plateMap.get(anchorId);
+      if (!anchorPt) return;
+      const pt = pinPoint(el, false);
+      const line = document.createElementNS(svgNS, 'line');
+      line.setAttribute('x1', anchorPt.x.toFixed(1));
+      line.setAttribute('y1', anchorPt.y.toFixed(1));
+      line.setAttribute('x2', pt.x.toFixed(1));
+      line.setAttribute('y2', pt.y.toFixed(1));
+      line.setAttribute('class', 'thread-branch');
+      svg.appendChild(line);
+      const pin = document.createElementNS(svgNS, 'circle');
+      pin.setAttribute('cx', pt.x.toFixed(1));
+      pin.setAttribute('cy', pt.y.toFixed(1));
+      pin.setAttribute('r', '2.6');
+      pin.setAttribute('class', 'thread-pin');
+      svg.appendChild(pin);
+      if (!linesByAnchor.has(anchorId)) linesByAnchor.set(anchorId, []);
+      linesByAnchor.get(anchorId).push(line);
+      el._threadLine = line;
+    });
+  }
+  function setHighlight(el, active) {
+    const id = el.dataset.id;
+    if (id && linesByAnchor.has(id)) {
+      linesByAnchor.get(id).forEach((l) => l.classList.toggle('is-lit', active));
+    }
+    if (el._threadLine) el._threadLine.classList.toggle('is-lit', active);
+  }
+  [...plateEls, ...stubEls].forEach((el) => {
+    el.addEventListener('mouseenter', () => setHighlight(el, true));
+    el.addEventListener('mouseleave', () => setHighlight(el, false));
+    el.addEventListener('focus', () => setHighlight(el, true));
+    el.addEventListener('blur', () => setHighlight(el, false));
+  });
+  let rafId = null;
+  function scheduleDraw() {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(drawThreads);
+  }
+  window.addEventListener('load', scheduleDraw);
+  window.addEventListener('resize', scheduleDraw);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleDraw);
+  scheduleDraw();
+})();
+</script>
+</body>
+</html>
