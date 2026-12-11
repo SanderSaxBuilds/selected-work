@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SanderSax</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face {
+  font-family: "Archivo";
+  src: url("d3/fonts/Archivo.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("d3/fonts/Archivo.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans Condensed";
+  src: url("d3/fonts/IBMPlexSansCondensed-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans Condensed";
+  src: url("d3/fonts/IBMPlexSansCondensed-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #F2F2EE;
+  --ink: #111111;
+  --frame: #F04E18;
+  --label: #6329EB;
+  --catalogue-font: "IBM Plex Sans Condensed", sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 16px "Archivo", sans-serif;
+}
+
+a, button {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--label);
+  outline-offset: -3px;
+}
+
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 24px 48px;
+  align-items: center;
+  border-bottom: 1px solid var(--ink);
+}
+
+.frame-band {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding-inline: 14px;
+  background: var(--frame);
+  font: 700 11px/1 var(--catalogue-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.frame-top {
+  grid-area: 1 / 1 / 2 / -1;
+  justify-content: center;
+  border-bottom: 1px solid var(--ink);
+}
+
+.artist-name {
+  grid-area: 2 / 1;
+  margin: 0;
+  padding-left: 14px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.follow-nav {
+  grid-area: 2 / 2;
+  display: flex;
+  align-items: center;
+  padding-right: 4px;
+}
+
+.follow-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 10px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.follow-link:hover {
+  text-decoration: underline;
+}
+
+.frame-bottom {
+  justify-content: space-between;
+  border-top: 1px solid var(--ink);
+}
+
+.frame-range {
+  display: none;
+}
+
+.catalogue-main {
+  flex: 1 0 auto;
+  display: flex;
+  padding: 12px;
+}
+
+.rack {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+}
+
+.spine {
+  min-width: 0;
+  background: var(--paper);
+}
+
+.spine + .spine {
+  margin-top: 1px;
+}
+
+.spine[data-series-start="true"] {
+  margin-top: 6px;
+}
+
+.spine[data-series="albums"] {
+  background: #F6F1E5;
+}
+
+.spine[data-series="singles"] {
+  background: #E3E5E4;
+}
+
+.frame-rhythm {
+  display: none;
+}
+
+.spine-rail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 50px;
+  padding: 8px 12px 8px 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.spine-rail::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--swatch);
+}
+
+.spine-rail[aria-expanded="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.spine-rail[aria-expanded="true"]:focus-visible,
+.plate-cta:focus-visible {
+  outline-color: var(--paper);
+}
+
+.rail-cat {
+  flex-shrink: 0;
+  font: 700 12px/1 var(--catalogue-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rail-title {
+  min-width: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+.spine-panel {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+}
+
+.spine-panel[hidden] {
+  display: none;
+}
+
+.sleeve {
+  width: min(100%, 620px);
+}
+
+.plate-link, .plate-img {
+  display: block;
+  width: 100%;
+}
+
+.plate-link:focus-visible {
+  outline-color: var(--paper);
+  outline-offset: -4px;
+}
+
+.plate-img {
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.plate-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 12px;
+  padding: 12px 14px 4px;
+  background: var(--label);
+  color: var(--paper);
+}
+
+.plate-title {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  overflow-wrap: break-word;
+}
+
+.plate-specs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  font: 500 12px/1.25 var(--catalogue-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.plate-cat {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.plate-cta {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 14px;
+  text-underline-offset: 3px;
+}
+
+.plate-cta:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (min-width: 640px) and (max-width: 1279px) {
+  .spine-panel {
+    padding: 16px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .artist-name {
+    grid-area: 2 / 1;
+    font-size: 34px;
+    letter-spacing: -.01em;
+  }
+
+  .follow-nav {
+    padding-right: 6px;
+  }
+
+  .frame-current {
+    display: none;
+  }
+
+  .frame-range {
+    display: none;
+  }
+
+  .frame-rhythm {
+    display: flex;
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .frame-rhythm span {
+    flex: 0 0 180px;
+  }
+
+  .catalogue-main {
+    padding: 16px;
+  }
+
+  .rack {
+    flex-direction: row;
+  }
+
+  .spine {
+    display: flex;
+    flex: 0 0 64px;
+    align-items: stretch;
+  }
+
+  .spine + .spine {
+    margin-top: 0;
+  }
+
+  .spine[data-series-start="true"] {
+    margin-left: 5px;
+  }
+
+  .spine[data-open="true"] {
+    flex-grow: 1;
+  }
+
+  .spine-rail {
+    flex: 0 0 64px;
+    flex-direction: column;
+    gap: 14px;
+    padding: 15px 4px 15px 8px;
+    border-right: 1px solid var(--ink);
+  }
+
+  .spine:last-child:not([data-open="true"]) .spine-rail {
+    border-right: 0;
+  }
+
+  .rail-title {
+    writing-mode: vertical-rl;
+    font-family: var(--catalogue-font);
+  }
+
+  .spine-panel {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-block: 20px;
+    border-right: 1px solid var(--ink);
+  }
+
+  .spine:last-child .spine-panel {
+    border-right: 0;
+  }
+
+  .sleeve {
+    width: clamp(520px, 40vw, 620px);
+  }
+
+  .plate-meta {
+    padding-inline: 18px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="frame-band frame-top"><span class="frame-current" id="frameCurrent"></span><span class="frame-rhythm" aria-hidden="true"><span>SSX 005-001</span><span>SSX 106-101</span><span>SSX 005-001</span><span>SSX 106-101</span><span>SSX 005-001</span><span>SSX 106-101</span><span>SSX 005-001</span><span>SSX 106-101</span><span>SSX 005-001</span><span>SSX 106-101</span></span></div>
+  <h1 class="artist-name">SanderSax</h1>
+  <nav class="follow-nav" aria-label="Follow SanderSax">
+    <a class="follow-link" href="https://www.instagram.com/sandersax_character/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a class="follow-link" href="https://www.tiktok.com/@sandersax_create" target="_blank" rel="noopener noreferrer">TikTok</a>
+  </nav>
+</header>
+
+<main class="catalogue-main">
+  <section class="rack" id="rack" aria-label="SanderSax releases"></section>
+</main>
+
+<footer class="frame-band frame-bottom">
+  <span class="frame-range">SSX 005-001</span>
+  <span class="frame-range">SSX 106-101</span>
+  <span class="frame-rhythm" aria-hidden="true"><span>SSX 005-001</span><span>SSX 106-101</span><span>SSX 005-001</span><span>SSX 106-101</span><span>SSX 005-001</span><span>SSX 106-101</span><span>SSX 005-001</span><span>SSX 106-101</span><span>SSX 005-001</span><span>SSX 106-101</span></span>
+</footer>
+
+<script>
+(function () {
+  var RELEASES = [
+    {
+      cat: "SSX 005",
+      id: "ssx-005",
+      title: "HOLDAT!",
+      date: "2 October 2026",
+      iso: "2026-10-02",
+      href: "holdat/r28.html",
+      cover: "holdat/cover-720.webp",
+      hex: "#8A7280",
+      seriesStart: false
+    },
+    {
+      cat: "SSX 004",
+      id: "ssx-004",
+      title: "Red Sun: Bushehir",
+      date: "20 August 2026",
+      iso: "2026-08-20",
+      href: "red-sun-bushehir/",
+      cover: "red-sun-bushehir/cover-720.webp",
+      hex: "#E04319",
+      seriesStart: false
+    },
+    {
+      cat: "SSX 003",
+      id: "ssx-003",
+      title: "Magic Worn Off",
+      date: "19 August 2026",
+      iso: "2026-08-19",
+      href: "magic-worn-off/",
+      cover: "magic-worn-off/cover-720.webp",
+      hex: "#8E7D6A",
+      seriesStart: false
+    },
+    {
+      cat: "SSX 002",
+      id: "ssx-002",
+      title: "FULL EXTENSION",
+      date: "23 February 2026",
+      iso: "2026-02-23",
+      href: "full-extension/",
+      cover: "full-extension/cover-720.webp",
+      hex: "#9EA63E",
+      seriesStart: false
+    },
+    {
+      cat: "SSX 001",
+      id: "ssx-001",
+      title: "i look. at YOUR! FACE! and i FUCKING! feel nothing.",
+      date: "6 January 2026",
+      iso: "2026-01-06",
+      href: "face/",
+      cover: "face/cover-720.webp",
+      hex: "#08A352",
+      seriesStart: false
+    },
+    {
+      cat: "SSX 106",
+      id: "ssx-106",
+      title: "Through the Time",
+      date: "10 November 2026",
+      iso: "2026-11-10",
+      href: "through-the-time/r28.html",
+      cover: "through-the-time/cover-720.webp",
+      hex: "#F01D24",
+      seriesStart: true
+    },
+    {
+      cat: "SSX 105",
+      id: "ssx-105",
+      title: "Breadcrumbs",
+      date: "30 October 2026",
+      iso: "2026-10-30",
+      href: "breadcrumbs/r28.html",
+      cover: "breadcrumbs/cover-720.webp",
+      hex: "#C4A870",
+      seriesStart: false
+    },
+    {
+      cat: "SSX 104",
+      id: "ssx-104",
+      title: "On Sound",
+      date: "29 October 2026",
+      iso: "2026-10-29",
+      href: "on-sound/r28.html",
+      cover: "on-sound/cover-720.webp",
+      hex: "#C24B6E",
+      seriesStart: false
+    },
+    {
+      cat: "SSX 103",
+      id: "ssx-103",
+      title: "Fantasy",
+      date: "14 October 2026",
+      iso: "2026-10-14",
+      href: "fantasy/r28.html",
+      cover: "fantasy/cover-720.webp",
+      hex: "#1D42E0",
+      seriesStart: false
+    },
+    {
+      cat: "SSX 102",
+      id: "ssx-102",
+      title: "My Dose",
+      date: "9 October 2026",
+      iso: "2026-10-09",
+      href: "my-dose/r28.html",
+      cover: "my-dose/cover-720.webp",
+      hex: "#68737D",
+      seriesStart: false
+    },
+    {
+      cat: "SSX 101",
+      id: "ssx-101",
+      title: "Panned Out",
+      date: "5 October 2026",
+      iso: "2026-10-05",
+      href: "panned-out/r28.html",
+      cover: "panned-out/cover-720.webp",
+      hex: "#E6A817",
+      seriesStart: false
+    }
+  ];
+
+  function esc(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  var rack = document.getElementById("rack");
+  var frameCurrent = document.getElementById("frameCurrent");
+  var desktop = window.matchMedia("(min-width: 1280px)");
+  var desktopFinePointer = window.matchMedia("(min-width: 1280px) and (hover: hover) and (pointer: fine)");
+  var activeSpine;
+  var hoverRail;
+  var hoverTimer;
+
+  function renderRelease(release) {
+    var title = esc(release.title);
+    var panelId = "panel-" + release.id;
+    return (
+      '<article class="spine" data-open="false" data-series="' + (release.cat.indexOf('SSX 1') === 0 ? 'singles' : 'albums') + '"' + (release.seriesStart ? ' data-series-start="true"' : "") + '>' +
+        '<button type="button" class="spine-rail" aria-expanded="false" aria-controls="' + panelId + '" style="--swatch:' + release.hex + '">' +
+          '<span class="rail-cat">' + release.cat + '</span>' +
+          '<span class="rail-title">' + title + '</span>' +
+        '</button>' +
+        '<div class="spine-panel" id="' + panelId + '" hidden>' +
+          '<div class="sleeve">' +
+            '<a class="plate-link" href="' + release.href + '">' +
+              '<img class="plate-img" src="' + release.cover + '" alt="' + title + ' cover" width="720" height="720" decoding="async">' +
+            '</a>' +
+            '<div class="plate-meta">' +
+              '<h2 class="plate-title">' + title + '</h2>' +
+              '<div class="plate-specs">' +
+                '<span class="plate-cat">' + release.cat + '</span>' +
+                '<time datetime="' + release.iso + '">' + release.date + '</time>' +
+              '</div>' +
+              '<a class="plate-cta" href="' + release.href + '">Open release</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</article>'
+    );
+  }
+
+  function updateSpine(spine, open) {
+    spine.dataset.open = String(open);
+    spine.querySelector(".spine-rail").setAttribute("aria-expanded", String(open));
+    spine.querySelector(".spine-panel").hidden = !open;
+  }
+
+  function setOpen(spine) {
+    if (spine === activeSpine) return;
+    if (activeSpine) updateSpine(activeSpine, false);
+    activeSpine = spine;
+    updateSpine(activeSpine, true);
+    frameCurrent.textContent = activeSpine.querySelector(".rail-cat").textContent;
+  }
+
+  function cancelHover() {
+    clearTimeout(hoverTimer);
+    hoverRail = null;
+  }
+
+  rack.innerHTML = RELEASES.map(renderRelease).join("");
+  setOpen(rack.firstElementChild);
+
+  rack.addEventListener("click", function (event) {
+    var rail = event.target.closest(".spine-rail");
+    if (!rail) return;
+    cancelHover();
+    var spine = rail.closest(".spine");
+    if (spine === activeSpine) return;
+    setOpen(spine);
+    if (!desktop.matches) rail.scrollIntoView({ block: "start" });
+  });
+
+  rack.addEventListener("pointermove", function (event) {
+    if (!desktopFinePointer.matches || event.pointerType !== "mouse") return;
+    var rail = event.target.closest(".spine-rail");
+    if (rail === hoverRail) return;
+    cancelHover();
+    if (!rail || rail.getAttribute("aria-expanded") === "true") return;
+    if (activeSpine.querySelector(".spine-panel").contains(document.activeElement)) return;
+    hoverRail = rail;
+    hoverTimer = setTimeout(function () {
+      setOpen(rail.closest(".spine"));
+    }, 100);
+  });
+
+  rack.addEventListener("pointerleave", cancelHover);
+})();
+</script>
+</body>
+</html>

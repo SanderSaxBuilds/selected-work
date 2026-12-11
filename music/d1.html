@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SanderSax</title>
+<style>
+@font-face{font-family:"Caslon Text";src:url("d1/fonts/LibreCaslonText.ttf") format("truetype");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Caslon Text";src:url("d1/fonts/LibreCaslonText-Italic.ttf") format("truetype");font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Caslon Display";src:url("d1/fonts/LibreCaslonDisplay.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+
+:root{
+  --paper:#C3CCD0;   /* grey-blue lyric-sheet paper */
+  --ink:#141A1F;     /* blue-black ink */
+  --rubric:#951D16;  /* rubric red for numbers */
+  --rule:#7C8990;    /* column rule */
+  --shade:#B3BDC2;   /* running head band */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--paper);color:var(--ink);font-family:"Caslon Text",Georgia,serif;font-size:18px;line-height:1.55;font-kerning:normal;font-variant-numeric:oldstyle-nums}
+a{color:inherit;text-decoration:none}
+.meta,.follow a,.now,.colophon,.toc{font-feature-settings:"liga" 0,"dlig" 0,"hlig" 0,"calt" 0}
+a:focus-visible{outline:2px solid var(--rubric);outline-offset:3px}
+img{display:block;max-width:100%}
+
+/* running head, like the top line of a printed bible page */
+.head{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--ink)}
+.head .in{max-width:1320px;margin:0 auto;padding:0 48px;height:56px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+.mark{font-family:"Caslon Display",serif;font-size:26px;line-height:1;letter-spacing:-.01em;justify-self:start;display:flex;align-items:center;min-height:44px}
+.now{font-style:italic;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw;text-align:center}
+.follow{justify-self:end;display:flex;gap:6px}
+.follow a{font-style:italic;font-size:17px;min-height:44px;min-width:44px;padding:0 10px;display:flex;align-items:center}
+.follow a:hover{color:var(--rubric)}
+
+.page{max-width:1320px;margin:0 auto;padding:0 48px 120px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 72px}
+
+/* contents */
+.toc{position:sticky;top:56px;align-self:start;padding-top:44px}
+.toc ol{list-style:none;position:relative}
+.tocd summary{display:none}
+.toc li a{display:grid;grid-template-columns:34px 1fr;align-items:baseline;min-height:44px;padding:9px 0 8px;border-bottom:1px solid var(--rule);font-size:17px;line-height:1.25}
+.toc li:first-child a{border-top:1px solid var(--ink)}
+.toc li.gap a{border-top:1px solid var(--ink);margin-top:22px}
+.toc .fl{grid-column:2;font-style:italic;font-size:14px;line-height:1.3;color:#3B464E;margin-top:3px}
+.toc .n{font-family:"Caslon Display",serif;font-size:20px;color:var(--rubric);font-variant-numeric:lining-nums}
+.toc a:hover .t,.toc a[aria-current] .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.toc .marker{position:absolute;left:-18px;width:8px;height:44px;background:var(--rubric);top:0;transition:transform .32s cubic-bezier(.3,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.toc .marker{transition:none}}
+
+/* books */
+.books{padding-top:44px}
+.book{scroll-margin-top:72px;padding:0 0 64px}
+.book + .book{border-top:1px solid var(--ink);padding-top:28px}
+.singles{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;border-top:3px double var(--ink);margin-top:24px;padding-top:36px}
+.singles .book{border-top:1px solid var(--ink);padding-top:28px}
+.singles .book:nth-child(-n+2){border-top:0;padding-top:0}
+.singles .book:nth-child(even){position:relative}
+.singles .book:nth-child(even)::before{content:"";position:absolute;left:-28px;top:0;bottom:64px;border-left:1px solid var(--rule)}
+.singles .num{font-size:58px}
+.singles .bh h2{font-size:38px}
+.bh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 26px;align-items:start;margin-bottom:22px}
+.num{font-family:"Caslon Display",serif;color:var(--rubric);font-size:76px;line-height:.8;font-variant-numeric:lining-nums;letter-spacing:-.03em;padding-top:4px}
+.bh h2{font-family:"Caslon Display",serif;font-weight:400;font-size:46px;line-height:1.04;letter-spacing:-.012em}
+.bh h2 a{display:inline;text-decoration:none;padding:5px 0 7px}
+.bh h2 a:hover{color:var(--rubric)}
+.bh > div{border-bottom:1px solid var(--ink);padding-bottom:12px}
+.meta{margin-top:14px;font-style:italic;font-size:18px}
+.meta .song{display:block}
+
+.text{column-count:2;column-gap:44px;column-rule:1px solid var(--rule);text-align:left;hyphens:manual;-webkit-hyphens:manual;text-wrap:pretty;font-size:18px;line-height:1.55}
+.single .text{column-count:1;font-size:18px;line-height:1.56}
+.st{display:table;break-after:avoid;font-family:"Caslon Display",serif;font-weight:400;font-size:23px;line-height:1.1;border:1.2px solid var(--ink);padding:3px 10px 6px;margin:0 0 .55em}
+.text p + .st{margin-top:1.1em}
+.text p{orphans:2;widows:2}
+.text .st + p::first-letter,.single .text > p:first-child::first-letter{font-family:"Caslon Display",serif;float:left;font-size:3.3em;line-height:.8;padding:.06em .08em 0 0;color:var(--ink)}
+.v{font-size:.62em;color:var(--rubric);vertical-align:.52em;line-height:0;padding:0 .18em 0 .1em;font-variant-numeric:lining-nums;font-weight:600}
+.plate{display:block;break-inside:avoid;margin:.55em 0 .7em;border:1px solid var(--ink)}
+.plate img{width:100%;height:auto;aspect-ratio:1/1}
+
+.colophon{grid-column:2;border-top:3px double var(--ink);padding-top:22px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-style:italic}
+.colophon a{min-height:44px;display:flex;align-items:center;padding:0 4px}
+.colophon a:hover{color:var(--rubric)}
+
+@media (max-width:1100px){
+  .page{grid-template-columns:200px minmax(0,1fr);gap:0 48px}
+  .text{column-count:2;column-gap:32px}
+  .single .text{column-count:1}
+  .singles{gap:0 40px}
+  .singles .num{font-size:52px}
+  .singles .bh h2{font-size:32px}
+  .num{font-size:66px}
+  .bh h2{font-size:40px}
+}
+@media (max-width:820px){
+  .head .in{grid-template-columns:auto 1fr;padding:0 16px;height:52px}
+  .now{display:none}
+  .mark{font-size:24px}
+  .follow a{padding:0 6px}
+  .page{display:flex;flex-direction:column;padding:0 16px 80px}
+  .books{order:1}
+  .toc{order:0;position:static;align-self:stretch;padding-top:14px;margin-bottom:0}
+  .tocd summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-family:"Caslon Display",serif;font-size:22px;cursor:pointer;list-style:none}
+  .tocd summary::-webkit-details-marker{display:none}
+  .tocd summary::after{content:"+";color:var(--rubric);font-size:26px}
+  .tocd[open] summary::after{content:"2"}
+  .tocd[open] ol{margin-bottom:8px}
+  .colophon{order:3}
+  .toc .marker{display:none}
+  .toc ol{columns:1}
+  .books{padding-top:36px}
+  .book{scroll-margin-top:60px;padding-bottom:48px}
+  .bh{gap:0 16px}
+  .num{font-size:48px}
+  .bh h2{font-size:31px}
+  .meta{font-size:17px;margin-top:10px}
+  .text,.single .text{column-count:1;font-size:18px;line-height:1.6;text-align:left;hyphens:manual;-webkit-hyphens:manual}
+  .singles{display:block;padding-top:28px}
+  .singles .book:nth-child(2){border-top:1px solid var(--ink);padding-top:28px}
+  .singles .book::before{display:none}
+  .singles .num{font-size:48px}
+  .singles .bh h2{font-size:31px}
+  .st{font-size:22px}
+  .plate{margin:.6em 0 1em}
+  .colophon{margin-top:8px}
+}
+@media (max-width:360px){
+  .num{font-size:60px}
+  .bh h2{font-size:27px}
+  .follow a{padding:0 4px;font-size:17px}
+  .mark{font-size:22px}
+}
+</style>
+</head>
+<body>
+<header class="head"><div class="in">
+  <a class="mark" href="#b1">SanderSax</a>
+  <p class="now" aria-live="polite"></p>
+  <nav class="follow"><a href="https://www.instagram.com/sandersax_character/">Instagram</a><a href="https://www.tiktok.com/@sandersax_create">TikTok</a></nav>
+</div></header>
+
+<div class="page">
+<nav class="toc" aria-label="Releases">
+  <details class="tocd" open><summary>Contents</summary>
+  <ol>
+    <li><a href="#b1"><span class="n">1</span><span class="t">HOLDAT!</span><span class="fl">Who do you crawl to when it is past midnight</span></a></li>
+    <li><a href="#b2"><span class="n">2</span><span class="t">Red Sun: Bushehir</span><span class="fl">At times when I press the gas pedal</span></a></li>
+    <li><a href="#b3"><span class="n">3</span><span class="t">Magic Worn Off</span><span class="fl">At a what cost</span></a></li>
+    <li><a href="#b4"><span class="n">4</span><span class="t">FULL EXTENSION</span><span class="fl">Feel like I can’t go, I will a way</span></a></li>
+    <li><a href="#b5"><span class="n">5</span><span class="t">i look. at YOUR! FACE! and i FUCKING! feel nothing.</span><span class="fl">Beauty is in you, never in this nonsense</span></a></li>
+    <li class="gap"><a href="#b6"><span class="n">6</span><span class="t">Through the Time</span><span class="fl">When I fell through the time</span></a></li>
+    <li><a href="#b7"><span class="n">7</span><span class="t">Breadcrumbs</span><span class="fl">Never leave, I would never leave breadcrumbs</span></a></li>
+    <li><a href="#b8"><span class="n">8</span><span class="t">On Sound</span><span class="fl">Fucking jurisdiction</span></a></li>
+    <li><a href="#b9"><span class="n">9</span><span class="t">Fantasy</span><span class="fl">So I will live in fantasy</span></a></li>
+    <li><a href="#b10"><span class="n">10</span><span class="t">My Dose</span><span class="fl">I suppose</span></a></li>
+    <li><a href="#b11"><span class="n">11</span><span class="t">Panned Out</span><span class="fl">Didn’t like how it panned out</span></a></li>
+  </ol>
+  </details>
+  <span class="marker" aria-hidden="true"></span>
+</nav>
+
+<main class="books">
+
+<article class="book album" id="b1" data-title="HOLDAT!">
+  <header class="bh"><span class="num">1</span><div><h2><a href="holdat/r28.html">HOLDAT!</a></h2><p class="meta">2 October 2026</p></div></header>
+  <div class="text">
+    <h3 class="st">Past Midnight</h3>
+    <p>Who do you crawl to when it is past midnight <span class="v">2</span>Purge taking everyone that was on sight <span class="v">3</span>Years ago they engraved it into them they were right <span class="v">4</span>Alienating, withdrawing and aching all the night</p><a class="plate" href="holdat/r28.html" aria-label="HOLDAT! cover"><img src="holdat/cover-720.webp" alt="HOLDAT! cover" width="720" height="720"></a><p class="cont"><span class="v">5</span>Haven’t seen what’s this <span class="v">6</span>Fucking hell what else <span class="v">7</span>Burying these people alive, for them life was worse <span class="v">8</span>No we are not equal, only sentimental, scratching the surface of what’s real, but even this coffin’s rental <span class="v">9</span>For you I will not pray <span class="v">10</span>Sorry that’s just my way</p>
+    <h3 class="st">unpreserved</h3>
+    <p>Do or die <span class="v">2</span>I gave up feeling that life <span class="v">3</span>Butterflies pull in the rest <span class="v">4</span>For the feelings towards you I have soft spot <span class="v">5</span>Have commitments issues so I cannot <span class="v">6</span>See this spirit but it’s ghostly, full of fear I am maybe <span class="v">7</span>I know it hurts but I’ve been through much, I just want to be still, like water <span class="v">8</span>Lonely in basement getting rebuilt</p>
+  </div>
+</article>
+
+<article class="book album" id="b2" data-title="Red Sun: Bushehir">
+  <header class="bh"><span class="num">2</span><div><h2><a href="red-sun-bushehir/">Red Sun: Bushehir</a></h2><p class="meta">20 August 2026</p></div></header>
+  <div class="text">
+    <h3 class="st">Bushehir</h3>
+    <p>At times when I press the gas pedal feels like I ain’t did, hey <span class="v">2</span>Paralyze all things, hey <span class="v">3</span>That being fear to my dear <span class="v">4</span>Emphasize what it is important just to live <span class="v">5</span>Living life like it never ending</p><a class="plate" href="red-sun-bushehir/" aria-label="Red Sun: Bushehir cover"><img src="red-sun-bushehir/cover-720.webp" alt="Red Sun: Bushehir cover" width="720" height="720"></a><p class="cont"><span class="v">6</span>What’s sourcing you <span class="v">7</span>Who spoke the truth first, hey <span class="v">8</span>Different movie you never viewed first <span class="v">9</span>I tried to breathe but I could not <span class="v">10</span>Nothing comes free even president’s loss</p>
+    <h3 class="st">Another Empty Seat</h3>
+    <p>And he is gone <span class="v">2</span>Now it’s an empty seat, cannot feel none <span class="v">3</span>Cannot be like you <span class="v">4</span>We are long done <span class="v">5</span>Not friends, no one <span class="v">6</span>Hype is over, go get sober <span class="v">7</span>We are packing up</p>
+  </div>
+</article>
+
+<article class="book album" id="b3" data-title="Magic Worn Off">
+  <header class="bh"><span class="num">3</span><div><h2><a href="magic-worn-off/">Magic Worn Off</a></h2><p class="meta">19 August 2026</p></div></header>
+  <div class="text">
+    <h3 class="st">At What Cost</h3>
+    <p>At a what cost <span class="v">2</span>For me to get inside <span class="v">3</span>Do not applaud</p><a class="plate" href="magic-worn-off/" aria-label="Magic Worn Off cover"><img src="magic-worn-off/cover-720.webp" alt="Magic Worn Off cover" width="720" height="720"></a><p class="cont"><span class="v">4</span>We committed some crimes <span class="v">5</span>I don’t wanna face fears <span class="v">6</span>So I’d rather stay inside here <span class="v">7</span>Fame, money, photographs feeling so high, oh <span class="v">8</span>It might be not alright <span class="v">9</span>It might take too much time to fight <span class="v">10</span>While the vision is bright <span class="v">11</span>Fake or not I’ll still see that light</p>
+    <h3 class="st">Twice</h3>
+    <p>And I wish that you understood well <span class="v">2</span>And I wish there’s moment I’ll be back <span class="v">3</span>To the past in the memories inside of my own head <span class="v">4</span>Loneliness through the roof, I was messed up <span class="v">5</span>It changed me for the better, forever <span class="v">6</span>Words hurt and I told I will not care <span class="v">7</span>I guess lied, I cared more than ever</p>
+  </div>
+</article>
+
+<article class="book album" id="b4" data-title="FULL EXTENSION">
+  <header class="bh"><span class="num">4</span><div><h2><a href="full-extension/">FULL EXTENSION</a></h2><p class="meta">23 February 2026</p></div></header>
+  <div class="text">
+    <h3 class="st">Django</h3>
+    <p>Feel like I can’t go, I will a way <span class="v">2</span>Just like Django <span class="v">3</span>Make you want to go <span class="v">4</span>Really feeling cause I said so <span class="v">5</span>Then it might be true, will you stop me? No <span class="v">6</span>Absolutely free</p><a class="plate" href="full-extension/" aria-label="FULL EXTENSION cover"><img src="full-extension/cover-720.webp" alt="FULL EXTENSION cover" width="720" height="720"></a><p class="cont"><span class="v">7</span>Where’s my stepping stone <span class="v">8</span>Where’s my crutch, my bone? <span class="v">9</span>Seen love at a young age without requests</p>
+    <h3 class="st">Key to a Heart</h3>
+    <p>I lost my key to a heart <span class="v">2</span>Cannot bring no feelings to the table <span class="v">3</span>Action is too far <span class="v">4</span>Turned off switch, disabled <span class="v">5</span>Carried too much weight, the bar <span class="v">6</span>Is way too high, condolences are issued <span class="v">7</span>Ignoring the scar <span class="v">8</span>If I lose you, then it’s fine</p>
+  </div>
+</article>
+
+<article class="book album" id="b5" data-title="i look. at YOUR! FACE! and i FUCKING! feel nothing.">
+  <header class="bh"><span class="num">5</span><div><h2><a href="face/">i look. at YOUR! FACE! and i FUCKING! feel nothing.</a></h2><p class="meta">6 January 2026</p></div></header>
+  <div class="text">
+    <h3 class="st">beauty. in YOU!</h3>
+    <p>Beauty is in you, never in this nonsense <span class="v">2</span>Trying to prove otherwise only makes you hopeless <span class="v">3</span>Going outside less and more within me <span class="v">4</span>Soul food, so full no boundaries that limit me</p><a class="plate" href="face/" aria-label="i look. at YOUR! FACE! and i FUCKING! feel nothing. cover"><img src="face/cover-720.webp" alt="i look. at YOUR! FACE! and i FUCKING! feel nothing. cover" width="720" height="720"></a><p class="cont"><span class="v">5</span>I only see what I see, I see the beauty in you <span class="v">6</span>And only way to understand is to go through</p>
+    <h3 class="st">floating.</h3>
+    <p>I took the blame off me for everything they accused me of <span class="v">2</span>This year proved to me to be more cautious with who says it’s love <span class="v">3</span>Never near me no more <span class="v">4</span>Final warning to be sure <span class="v">5</span>Let me breathe this air from shore <span class="v">6</span>Darkness was my universe</p>
+  </div>
+</article>
+
+<div class="singles">
+<article class="book single first-single" id="b6" data-title="Through the Time">
+  <header class="bh"><span class="num">6</span><div><h2><a href="through-the-time/r28.html">Through the Time</a></h2><p class="meta">10 November 2026</p></div></header>
+  <div class="text">
+    <p>When I fell through the time <span class="v">2</span>When no one was online to hear <span class="v">3</span>It’s clear to me <span class="v">4</span>That they don’t give a fuck <span class="v">5</span>Stuck in survival mode</p><a class="plate" href="through-the-time/r28.html" aria-label="Through the Time cover"><img src="through-the-time/cover-720.webp" alt="Through the Time cover" width="720" height="720"></a><p class="cont"><span class="v">6</span>Don’t fear, I’m here because <span class="v">7</span>When I fell through the time <span class="v">8</span>When no one was online, to hear <span class="v">9</span>I felt like myself <span class="v">10</span>Giving up the last chance <span class="v">11</span>All my pieces combined <span class="v">12</span>Took years, took years to breathe</p>
+  </div>
+</article>
+
+<article class="book single" id="b7" data-title="Breadcrumbs">
+  <header class="bh"><span class="num">7</span><div><h2><a href="breadcrumbs/r28.html">Breadcrumbs</a></h2><p class="meta">30 October 2026</p></div></header>
+  <div class="text">
+    <p>Never leave, I would never leave breadcrumbs <span class="v">2</span>I would never leave <span class="v">3</span>I would never see no one else besides you <span class="v">4</span>On my radar, playing hide and seek with them</p><a class="plate" href="breadcrumbs/r28.html" aria-label="Breadcrumbs cover"><img src="breadcrumbs/cover-720.webp" alt="Breadcrumbs cover" width="720" height="720"></a><p class="cont"><span class="v">5</span>Giving you what you need <span class="v">6</span>Coping hard <span class="v">7</span>Visually, I’m hallucinating all this part <span class="v">8</span>It is better to show, of course it’s breadcrumbs and dough <span class="v">9</span>We’ll feed you right on the floor, this psychological gore <span class="v">10</span>I lost common sense, was never using my chance <span class="v">11</span>My life worn off with circumstances</p>
+  </div>
+</article>
+
+<article class="book single" id="b8" data-title="On Sound">
+  <header class="bh"><span class="num">8</span><div><h2><a href="on-sound/r28.html">On Sound</a></h2><p class="meta">29 October 2026</p></div></header>
+  <div class="text">
+    <p>Fucking jurisdiction <span class="v">2</span>Feeling my ambition <span class="v">3</span>Got my thought patterns on sound, hey <span class="v">4</span>Burn that spirit, start breathing this good underground, hey <span class="v">5</span>I feel what you’re wishing for now</p><a class="plate" href="on-sound/r28.html" aria-label="On Sound cover"><img src="on-sound/cover-720.webp" alt="On Sound cover" width="720" height="720"></a><p class="cont"><span class="v">6</span>Feeling this distance <span class="v">7</span>Crying through issues <span class="v">8</span>Living this false life, yeah <span class="v">9</span>Wishing that you were here <span class="v">10</span>Bulletproof heart to survive this youth</p>
+  </div>
+</article>
+
+<article class="book single" id="b9" data-title="Fantasy">
+  <header class="bh"><span class="num">9</span><div><h2><a href="fantasy/r28.html">Fantasy</a></h2><p class="meta">14 October 2026</p></div></header>
+  <div class="text">
+    <p>So I will live in fantasy, depended and hooked <span class="v">2</span>Wearing it off not early, all the depths for the visit <span class="v">3</span>Only if you gotta feed me with absurdity</p><a class="plate" href="fantasy/r28.html" aria-label="Fantasy cover"><img src="fantasy/cover-720.webp" alt="Fantasy cover" width="720" height="720"></a><p class="cont"><span class="v">4</span>Otherwise hard to believe how both of us could be <span class="v">5</span>So far from whom we been as a family <span class="v">6</span>Ain’t nobody left to see how we’re barely alive <span class="v">7</span>Safety’s gone for better, testing their purity</p>
+  </div>
+</article>
+
+<article class="book single" id="b10" data-title="My Dose">
+  <header class="bh"><span class="num">10</span><div><h2><a href="my-dose/r28.html">My Dose</a></h2><p class="meta">9 October 2026</p></div></header>
+  <div class="text">
+    <p>I suppose <span class="v">2</span>I think I found my dose <span class="v">3</span>Heaven’s a pure choice <span class="v">4</span>Eyes are closed <span class="v">5</span>It ain’t even part that shows <span class="v">6</span>Drilling in me this feeling</p><a class="plate" href="my-dose/r28.html" aria-label="My Dose cover"><img src="my-dose/cover-720.webp" alt="My Dose cover" width="720" height="720"></a><p class="cont"><span class="v">7</span>Humbling bows <span class="v">8</span>You do not need no psychos <span class="v">9</span>Way that this ego’s shrinking <span class="v">10</span>Killing games <span class="v">11</span>Burning with no flame <span class="v">12</span>Everything’s the same</p>
+  </div>
+</article>
+
+<article class="book single" id="b11" data-title="Panned Out">
+  <header class="bh"><span class="num">11</span><div><h2><a href="panned-out/r28.html">Panned Out</a></h2><p class="meta">5 October 2026</p></div></header>
+  <div class="text">
+    <p>Didn’t like how it panned out <span class="v">2</span>Told a good girl to bend down <span class="v">3</span>All of this work for a standout <span class="v">4</span>Like happiness on rent out</p><a class="plate" href="panned-out/r28.html" aria-label="Panned Out cover"><img src="panned-out/cover-720.webp" alt="Panned Out cover" width="720" height="720"></a><p class="cont"><span class="v">5</span>Feeling in here disrespected <span class="v">6</span>What they say, ignorance leading to bliss <span class="v">7</span>I could be that old kid still saying whatever</p>
+  </div>
+</article>
+</div>
+
+</main>
+<footer class="colophon"><span>SanderSax</span><a href="https://www.instagram.com/sandersax_character/">Instagram</a><a href="https://www.tiktok.com/@sandersax_create">TikTok</a></footer>
+</div>
+
+<script>
+(function(){
+  var books=[].slice.call(document.querySelectorAll('.book'));
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  var marker=document.querySelector('.toc .marker');
+  var now=document.querySelector('.head .now');
+
+  function mark(id){
+    links.forEach(function(a){
+      if(a.getAttribute('href')==='#'+id){
+        a.setAttribute('aria-current','true');
+        var toc=marker.parentNode;
+        marker.style.transform='translateY('+Math.round(a.getBoundingClientRect().top-toc.getBoundingClientRect().top)+'px)';
+        marker.style.height=a.offsetHeight+'px';
+      } else a.removeAttribute('aria-current');
+    });
+    var b=document.getElementById(id); if(b) now.textContent=b.getAttribute('data-title');
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting) mark(e.target.id); });
+    },{rootMargin:'-30% 0px -60% 0px'});
+    books.forEach(function(b){io.observe(b)});
+  }
+  var d=document.querySelector('.tocd'); if(d && window.matchMedia('(max-width:820px)').matches) d.open=false;
+  mark('b1');
+})();
+</script>
+</body>
+</html>

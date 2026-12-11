@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>SanderSax</title>
+  <link rel="icon" href="data:,">
+  <style>
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      src: url("d2/fonts/schibsted-grotesk.woff2") format("woff2");
+      font-weight: 400 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+      --ground: #dce0e6;
+      --red: #bb231d;
+      --ink: #15161a;
+      --rule: #bd7672;
+      --inset: clamp(12px, 2.8vw, 48px);
+      --gutter: 32px;
+      --marker: 58px;
+      --cover: 80px;
+      --entry-gap: 12px;
+      --title-size: 52px;
+      --face-size: 34px;
+      --title-weight: 550;
+      background: var(--ground);
+      color: var(--ink);
+      font: 400 17px/1.25 "Schibsted Grotesk", sans-serif;
+      font-synthesis: none;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body, h1, ol { margin: 0; }
+    ol { padding: 0; list-style: none; }
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: -2px;
+    }
+
+    .sheet {
+      width: min(100%, 1600px);
+      margin-inline: auto;
+      padding-inline: var(--inset);
+      padding-block: 22px 28px;
+    }
+
+    .top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      column-gap: 12px;
+      padding-block-end: 16px;
+    }
+
+    .mark {
+      color: var(--red);
+      font-size: 84px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.055em;
+      white-space: nowrap;
+      width: max-content;
+    }
+
+    .top nav {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .top a {
+      display: block;
+      min-width: 44px;
+      min-height: 44px;
+      padding-block: 12px;
+      font-size: 17px;
+      font-weight: 550;
+      line-height: 20px;
+      text-align: center;
+      text-decoration-color: var(--red);
+      text-decoration-thickness: 1px;
+      text-underline-offset: .23em;
+    }
+
+    .index {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(6, auto);
+      column-gap: var(--gutter);
+    }
+
+    .series, .series ol {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: 1 / -1;
+      min-width: 0;
+    }
+
+    .numbers { grid-column: 1; }
+    .letters { grid-column: 2; }
+
+    .series li {
+      display: grid;
+      border-top: 1px solid var(--rule);
+    }
+
+    .series li:last-child {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: var(--marker) minmax(0, 1fr) var(--cover);
+      column-gap: var(--entry-gap);
+      align-items: baseline;
+      padding-block: 12px;
+      text-decoration: none;
+    }
+
+    .key, .name {
+      font-size: var(--title-size);
+      font-weight: var(--title-weight);
+      line-height: 1;
+      letter-spacing: -.035em;
+    }
+
+    .key, .numbers .name { color: var(--red); }
+    .key { font-variant-numeric: lining-nums tabular-nums; }
+    .type { min-width: 0; }
+
+    .name {
+      display: block;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+
+    .long-title {
+      font-size: var(--face-size);
+      line-height: 1.05;
+    }
+
+    .phrase { display: block; }
+
+    time {
+      display: block;
+      margin-block-start: 6px;
+      font-size: 16px;
+      line-height: 1.2;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .cover {
+      display: block;
+      align-self: center;
+      width: var(--cover);
+      height: var(--cover);
+      object-fit: contain;
+    }
+
+    .entry:focus-visible .name {
+      text-decoration: underline;
+      text-decoration-thickness: .035em;
+      text-underline-offset: .11em;
+    }
+
+    @media (hover: hover) {
+      .entry:hover .name {
+        text-decoration: underline;
+        text-decoration-thickness: .035em;
+        text-underline-offset: .11em;
+      }
+    }
+
+    @media (max-width: 960px) {
+      :root {
+        --marker: 34px;
+        --cover: 56px;
+        --entry-gap: 8px;
+        --title-size: 28px;
+        --face-size: 23px;
+      }
+
+      .sheet {
+        width: min(100%, 640px);
+        padding-block: 14px 20px;
+      }
+
+      .top {
+        grid-template-columns: 1fr;
+        row-gap: 4px;
+        padding-block-end: 10px;
+      }
+
+      .top nav { justify-content: flex-end; }
+
+      .mark { font-size: 44px; }
+      .top nav { gap: 8px; }
+
+      .index, .series, .series ol { display: block; }
+
+      .numbers li:last-child { border-bottom: 0; }
+      .letters li:first-child { border-top: 2px solid var(--red); }
+      time { font-size: 15px; }
+    }
+
+    @media (max-width: 375px) {
+      .top nav { gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="top">
+      <h1 class="mark">SanderSax</h1>
+      <nav aria-label="Follow">
+        <a href="https://www.instagram.com/sandersax_character/">Instagram</a>
+        <a href="https://www.tiktok.com/@sandersax_create">TikTok</a>
+      </nav>
+    </header>
+
+    <main class="index">
+      <section class="series numbers" id="numbers" aria-label="1 to 5">
+        <ol role="list">
+          <li>
+            <a class="entry" href="holdat/r28.html" aria-labelledby="key-1 title-1" aria-describedby="date-1">
+              <span class="key" id="key-1">1</span>
+              <span class="type">
+                <span class="name" id="title-1">HOLDAT!</span>
+                <time id="date-1" datetime="2026-10-02">2 October 2026</time>
+              </span>
+              <img class="cover" src="holdat/cover-720.webp" width="720" height="720" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="entry" href="red-sun-bushehir/" aria-labelledby="key-2 title-2" aria-describedby="date-2">
+              <span class="key" id="key-2">2</span>
+              <span class="type">
+                <span class="name" id="title-2">Red Sun: Bushehir</span>
+                <time id="date-2" datetime="2026-08-20">20 August 2026</time>
+              </span>
+              <img class="cover" src="red-sun-bushehir/cover-720.webp" width="720" height="720" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="entry" href="magic-worn-off/" aria-labelledby="key-3 title-3" aria-describedby="date-3">
+              <span class="key" id="key-3">3</span>
+              <span class="type">
+                <span class="name" id="title-3">Magic Worn Off</span>
+                <time id="date-3" datetime="2026-08-19">19 August 2026</time>
+              </span>
+              <img class="cover" src="magic-worn-off/cover-720.webp" width="720" height="720" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="entry" href="full-extension/" aria-labelledby="key-4 title-4" aria-describedby="date-4">
+              <span class="key" id="key-4">4</span>
+              <span class="type">
+                <span class="name" id="title-4">FULL EXTENSION</span>
+                <time id="date-4" datetime="2026-02-23">23 February 2026</time>
+              </span>
+              <img class="cover" src="full-extension/cover-720.webp" width="720" height="720" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="entry" href="face/" aria-labelledby="key-5 title-5" aria-describedby="date-5">
+              <span class="key" id="key-5">5</span>
+              <span class="type">
+                <span class="name long-title" id="title-5"><span class="phrase">i look. at YOUR! FACE!</span> <span class="phrase">and i FUCKING! feel nothing.</span></span>
+                <time id="date-5" datetime="2026-01-06">6 January 2026</time>
+              </span>
+              <img class="cover" src="face/cover-720.webp" width="720" height="720" alt="">
+            </a>
+          </li>
+        </ol>
+      </section>
+
+      <section class="series letters" id="letters" aria-label="A to F">
+        <ol type="A" role="list">
+          <li>
+            <a class="entry" href="through-the-time/r28.html" aria-labelledby="key-a title-a" aria-describedby="date-a">
+              <span class="key" id="key-a">A</span>
+              <span class="type">
+                <span class="name" id="title-a">Through the Time</span>
+                <time id="date-a" datetime="2026-11-10">10 November 2026</time>
+              </span>
+              <img class="cover" src="through-the-time/cover-720.webp" width="720" height="720" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="entry" href="breadcrumbs/r28.html" aria-labelledby="key-b title-b" aria-describedby="date-b">
+              <span class="key" id="key-b">B</span>
+              <span class="type">
+                <span class="name" id="title-b">Breadcrumbs</span>
+                <time id="date-b" datetime="2026-10-30">30 October 2026</time>
+              </span>
+              <img class="cover" src="breadcrumbs/cover-720.webp" width="720" height="720" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="entry" href="on-sound/r28.html" aria-labelledby="key-c title-c" aria-describedby="date-c">
+              <span class="key" id="key-c">C</span>
+              <span class="type">
+                <span class="name" id="title-c">On Sound</span>
+                <time id="date-c" datetime="2026-10-29">29 October 2026</time>
+              </span>
+              <img class="cover" src="on-sound/cover-720.webp" width="720" height="720" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="entry" href="fantasy/r28.html" aria-labelledby="key-d title-d" aria-describedby="date-d">
+              <span class="key" id="key-d">D</span>
+              <span class="type">
+                <span class="name" id="title-d">Fantasy</span>
+                <time id="date-d" datetime="2026-10-14">14 October 2026</time>
+              </span>
+              <img class="cover" src="fantasy/cover-720.webp" width="720" height="720" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="entry" href="my-dose/r28.html" aria-labelledby="key-e title-e" aria-describedby="date-e">
+              <span class="key" id="key-e">E</span>
+              <span class="type">
+                <span class="name" id="title-e">My Dose</span>
+                <time id="date-e" datetime="2026-10-09">9 October 2026</time>
+              </span>
+              <img class="cover" src="my-dose/cover-720.webp" width="720" height="720" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="entry" href="panned-out/r28.html" aria-labelledby="key-f title-f" aria-describedby="date-f">
+              <span class="key" id="key-f">F</span>
+              <span class="type">
+                <span class="name" id="title-f">Panned Out</span>
+                <time id="date-f" datetime="2026-10-05">5 October 2026</time>
+              </span>
+              <img class="cover" src="panned-out/cover-720.webp" width="720" height="720" alt="">
+            </a>
+          </li>
+        </ol>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
