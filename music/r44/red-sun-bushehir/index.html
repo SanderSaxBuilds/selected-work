@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#310606">
+<title>Red Sun: Bushehir, SanderSax</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="../fonts/Syne-800-name.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Lineal-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Lineal-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Syne;src:url(../fonts/Syne-800-name.woff2) format('woff2');font-weight:800;font-display:block}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+html{font-family:Lineal;font-size:18px;-webkit-text-size-adjust:100%;font-synthesis:none;scroll-behavior:smooth}
+body,h1,ol{margin:0;padding:0}
+body{isolation:isolate;color:var(--paper);background:var(--base);-webkit-font-smoothing:antialiased}
+button,a{border:0;background:none;padding:0;text-decoration:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;display:block}
+.still canvas{position:absolute;height:100svh;background:url(still.webp) center top/100% 100% no-repeat}
+@media(max-width:760px){.still canvas{background-image:url(still-phone.webp)}}
+.brand{display:inline-flex;align-items:center;min-height:44px;line-height:1.08;white-space:nowrap;font:800 clamp(24px,2.32vw,46px)/1.08 Syne;letter-spacing:-.025em;
+background:linear-gradient(106deg,transparent 35%,var(--tint) 47%,#fff 51%,transparent 61%) 100% 50%/310% 100%,
+linear-gradient(177deg,#aaa8a5 4%,#fff9eb 35%,#dcd9d8 45%,#8b8077 51%,#efe7db 67%,#fff 76%,#a6a3a0 92%) center/100% 1.1em no-repeat;background-clip:text;-webkit-background-clip:text;color:transparent;animation:polish 8s ease-in-out infinite alternate}
+.brand:focus-visible{outline-color:var(--paper)}
+@keyframes polish{0%,9%{background-position:100% 50%,center}86%,100%{background-position:0 50%,center}}
+time{white-space:nowrap;font-size:clamp(16px,1.35vw,24px)}
+.lead,.more,nav a,.back,.buy a,.single{min-height:44px;display:inline-flex;align-items:center}
+.lead,.single{gap:.44em}
+.lead svg,.single svg{width:1em;height:1em;fill:currentColor;flex-shrink:0}
+.more,.buy a,.back{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.26em}
+ol{list-style:none}
+nav{display:flex;flex-wrap:wrap}
+.n,.d{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ft{font-size:.56em;letter-spacing:-.015em;display:block;line-height:1.25}
+@media(max-width:760px){html{font-size:17px}.brand{font-size:clamp(18px,5.8vw,30px)}time{font-size:15px}}
+@media(prefers-reduced-motion:reduce){canvas{position:absolute;height:100svh}html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--base:#280504;--paper:#fff1d8;--tint:#ff6c47;--gutter:5vw}
+header{display:flex;align-items:center;justify-content:space-between;position:absolute;left:var(--gutter);right:var(--gutter);top:4.3svh}
+.dusk{display:flex;flex-direction:column;justify-content:center;height:95svh;min-height:44vw;padding-left:var(--gutter)}
+h1{font-size:13.85vw;font-weight:400;line-height:.84;letter-spacing:-.053em;margin:2vh 0 0 -.053em}
+.listen{margin-top:6.6svh;display:flex;gap:2.7vw;align-items:center}
+.lead{font-size:clamp(26px,2.22vw,48px);letter-spacing:-.04em}
+.more{font-size:clamp(18px,1.43vw,32px)}
+.tracks{padding:0 var(--gutter) 24svh}
+li{display:flex;align-items:center;height:max(23svh,11vw);position:relative}
+.crossing{width:100%;display:flex;align-items:center;min-height:88px;gap:2.35vw;color:#fbe1d2;transition:color .24s}
+.n,.d{font-size:clamp(16px,1.4vw,32px)}
+.n{width:2.1em;align-self:center;padding-top:.16em}
+.t{font-size:clamp(36px,4.25vw,100px);line-height:.97;letter-spacing:-.056em;position:relative;flex:0 1 auto}
+.ft{font-size:.42em;margin-top:.28em}
+.d{order:3}
+.thread{flex:1;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;opacity:0;transition:transform .42s ease,opacity .42s}
+li[aria-current] .crossing{color:#fff}
+li[aria-current] .thread{transform:scaleX(1);opacity:.92}
+li[aria-current] .n{text-decoration:underline;text-underline-offset:.26em}
+#listen{padding:19svh var(--gutter) 8svh;min-height:75svh;display:flex;flex-direction:column;justify-content:flex-end}
+#listen nav{gap:0 2.1vw;align-items:center;font-size:clamp(30px,4.6vw,94px);line-height:1.22;letter-spacing:-.052em}
+#listen nav a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
+.buy{margin-top:6svh;font-size:clamp(18px,1.52vw,30px)}
+footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:3svh var(--gutter) 6svh}
+footer nav{gap:0 1.7em}
+@media(hover:hover){a:hover:not(.brand){color:#8cffe9}.crossing:hover .thread{transform:scaleX(1);opacity:1}}
+@media(max-width:760px){
+ :root{--gutter:5.4vw}
+ header{top:2.4svh}
+ .dusk{height:98svh;min-height:calc(120vw + 210px);justify-content:space-between;padding-top:max(13.2svh,84px);padding-bottom:6svh}
+ h1{font-size:min(27.1vw,15svh);letter-spacing:-.052em;margin-top:0}
+ .listen{margin:0;justify-content:space-between;padding-right:var(--gutter)}
+ .lead{font-size:26px}
+ .more{font-size:18px}
+ li{height:max(21svh,144px)}
+ .crossing{gap:3.4vw;min-height:68px}
+ .t{font-size:clamp(29px,8.5vw,48px);line-height:1.02;max-width:58vw;text-wrap:balance}
+ .ft{font-size:.54em}
+ .n,.d{font-size:16px}.n{padding-top:.12em;width:1.25em}
+ .thread{min-width:1px}
+ .tracks{padding-bottom:13svh}
+ #listen{min-height:73svh;padding-top:10svh;padding-bottom:3svh}
+ #listen nav{font-size:clamp(24px,7.4vw,44px);gap:0 4.8vw;line-height:1.5}
+ footer nav{width:100%;gap:0;justify-content:space-between;font-size:16px}
+ footer{padding-bottom:4svh}
+}
+@media(max-height:600px) and (max-width:760px){.dusk{min-height:570px;height:100svh;padding-top:68px}.brand{font-size:20px}h1{font-size:16svh}}
+</style>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<main>
+<header><a class="brand" href="../" aria-label="SanderSax, all releases">SanderSax</a><time datetime="2026-08-20">20 August 2026</time></header>
+<div class="dusk"><h1>Red Sun:<br>Bushehir</h1>
+<div class="listen"><a class="lead" href="https://open.spotify.com/album/6AElCcBGdRpClqKd7qV3l1" aria-label="Listen to Red Sun: Bushehir on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>Spotify</a><a href="#listen" class="more">All services</a></div></div>
+<ol class="tracks" aria-label="Tracks">
+<li><a class="crossing" href="https://open.spotify.com/track/7HUYDcyAe5Auaw423TyVS9" aria-label="How Long It&#x27;s Been? on Spotify, 2:18"><span class="n">01</span><span class="t">How Long It&#x27;s Been?</span><span class="d">2:18</span><span class="thread"></span></a></li>
+<li><a class="crossing" href="https://open.spotify.com/track/3EANYAQV7jPGAMQjbZY4TU" aria-label="Anita feat. Silas on Spotify, 2:55"><span class="n">02</span><span class="t">Anita <span class="ft">feat. Silas</span></span><span class="d">2:55</span><span class="thread"></span></a></li>
+<li><a class="crossing" href="https://open.spotify.com/track/4Pg4T1mP4tfQd5wHjrTu1R" aria-label="Turn to Ghost feat. Lil Zatee on Spotify, 2:39"><span class="n">03</span><span class="t">Turn to Ghost <span class="ft">feat. Lil Zatee</span></span><span class="d">2:39</span><span class="thread"></span></a></li>
+<li><a class="crossing" href="https://open.spotify.com/track/553MBtrt5dL5crDemgppqy" aria-label="Bushehir on Spotify, 2:22"><span class="n">04</span><span class="t">Bushehir</span><span class="d">2:22</span><span class="thread"></span></a></li>
+<li><a class="crossing" href="https://open.spotify.com/track/2QyoO05wfpZ2rohYwQPEYi" aria-label="Self Harm on Spotify, 2:21"><span class="n">05</span><span class="t">Self Harm</span><span class="d">2:21</span><span class="thread"></span></a></li>
+<li><a class="crossing" href="https://open.spotify.com/track/5Yqym5U6eWlquc0KTOg2gK" aria-label="Differentiate feat. Shadi Naji on Spotify, 2:45"><span class="n">06</span><span class="t">Differentiate <span class="ft">feat. Shadi Naji</span></span><span class="d">2:45</span><span class="thread"></span></a></li>
+<li><a class="crossing" href="https://open.spotify.com/track/4tp5WvEdWshv3nyos6QgBi" aria-label="Knew Me on Spotify, 2:02"><span class="n">07</span><span class="t">Knew Me</span><span class="d">2:02</span><span class="thread"></span></a></li>
+<li><a class="crossing" href="https://open.spotify.com/track/1BN55XIlcXSg1eoy0WiODX" aria-label="Another Empty Seat on Spotify, 3:14"><span class="n">08</span><span class="t">Another Empty Seat</span><span class="d">3:14</span><span class="thread"></span></a></li>
+<li><a class="crossing" href="https://open.spotify.com/track/0TuPA4V1Hh8rrUESd5JxBx" aria-label="Can&#x27;t Unsee feat. Lil Zatee on Spotify, 2:51"><span class="n">09</span><span class="t">Can&#x27;t Unsee <span class="ft">feat. Lil Zatee</span></span><span class="d">2:51</span><span class="thread"></span></a></li>
+<li><a class="crossing" href="https://open.spotify.com/track/5Pz8yyIvgEC62kRKmIqcvc" aria-label="Brotherhood feat. Lil Zatee on Spotify, 3:07"><span class="n">10</span><span class="t">Brotherhood <span class="ft">feat. Lil Zatee</span></span><span class="d">3:07</span><span class="thread"></span></a></li></ol>
+<section id="listen" aria-label="Listen and buy"><nav aria-label="Streaming services"><a class="" href="https://open.spotify.com/album/6AElCcBGdRpClqKd7qV3l1">Spotify</a>
+<a class="" href="https://music.apple.com/us/album/red-sun-bushehir/6804101977">Apple Music</a>
+<a class="" href="https://music.youtube.com/playlist?list=OLAK5uy_noEbTzclOvmAsWEl31Ou-KJb46BFr-0Lk">YouTube Music</a>
+<a class="" href="https://www.youtube.com/playlist?list=OLAK5uy_noEbTzclOvmAsWEl31Ou-KJb46BFr-0Lk">YouTube</a>
+<a class="" href="https://music.amazon.com/albums/B0HG3BSH9Y">Amazon Music</a>
+<a class="" href="https://tidal.com/album/554542350">TIDAL</a>
+<a class="" href="https://www.deezer.com/album/1060066952">Deezer</a>
+<a class="" href="https://soundcloud.com/user-785950860/sets/red-sun-bushehir">SoundCloud</a>
+<a class="" href="https://www.boomplay.com/albums/EQU55cqUGbiDMin3woa36ZuX">Boomplay</a>
+<a class="" href="https://www.iheart.com/artist/sandersax-33520732/albums/red-sun-bushehir-426673165/">iHeartRadio</a></nav><div class="buy">Buy on <a class="" href="https://music.apple.com/us/album/red-sun-bushehir/6804101977?app=itunes">iTunes</a> or <a class="" href="https://www.amazon.com/dp/B0HG3BSH9Y">Amazon</a></div></section>
+</main><footer><nav aria-label="Follow SanderSax"><a class="" href="https://www.tiktok.com/@sandersax_create" aria-label="SanderSax on TikTok">TikTok</a> <a class="" href="https://www.instagram.com/sandersax_character/" aria-label="SanderSax on Instagram">Instagram</a> <a class="" href="https://www.youtube.com/@sandersax4337" aria-label="SanderSax on YouTube">YouTube</a> <a class="" href="https://open.spotify.com/artist/3oVtU3dTk11pApcAzKdjXL" aria-label="SanderSax on Spotify">Spotify</a></nav><a href="../" class="back">All SanderSax releases</a></footer>
+<script type="x-shader/x-fragment" id="material">
+precision highp float;
+in vec2 uv;
+out vec4 color;
+uniform sampler2D tex0,tex1;
+uniform vec2 size;
+uniform float time,mobile,motion;
+float sat(float v){return clamp(v,0.,1.);}
+uniform float entry,depth,fade,beat;
+uniform vec3 orb;
+uniform vec4 memory[10];
+uniform int count;
+float hash(float p){return fract(sin(p)*4375.291);}
+vec4 exposure(vec2 d){
+ vec2 st=d*vec2(.46,.49)+.5;
+ vec4 sampleSun=texture(tex1,clamp(st,0.,1.));
+ sampleSun.a*=1.-smoothstep(1.015,1.085,length(d*vec2(1.,1.064)));
+ return sampleSun;
+}
+void main(){
+ vec2 point=uv;
+ float aspect=size.x/size.y;
+ float water=mix(.65,.716,mobile)+.07*entry-.073*depth;
+ float wet=uv.y-water;
+ float vapor=hash(floor(uv.y*size.y*.80));
+ float echo=abs(wet);
+ float drift=sin(62.*wet+time*.6)*.004+.0018*beat;
+ if(wet>0.){
+   point.y=water-wet*.99+(.005+wet*.064)*(vapor-.5)+drift*.3;
+   point.x+=(drift*1.5+(.007+echo*.15)*(vapor-.5))*size.y/size.x;
+ }
+ float a=(point.x-.5)*mix(.88,.49,mobile)+.5+.051*depth;
+ float b=point.y/water;
+ vec3 screen=texture(tex0,vec2(a,.012+.882*b)).rgb;
+ 
+ float emulsion=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;
+ float sky=smoothstep(.025,.725,b);
+ float warmth=.24+.77*sky;
+ vec3 haze=mix(vec3(.12,.011,.009),vec3(.84,.096,.013),sky);
+ haze*=mix(.6,1.23,screen.r);
+ vec3 pigment=(screen.rgb*vec3(.55,.35,.25)+vec3(.28,.0,.0))*warmth;
+ vec3 col=mix(pigment,haze,.43);
+ col+=vec3(.19,.078,.023)*smoothstep(.48,.77,b)*(1.-smoothstep(.77,.87,b));
+ col*=1.-.65*smoothstep(.69,.922,b);
+ col+=emulsion*(.024+sky*.07);
+ float ash=smoothstep(.18,.94,depth);
+ float silver=dot(col,vec3(.33,.46,.21))*.79;
+ col=mix(col,vec3(silver)*vec3(.92,.97,.95),ash);
+ float mask=mix(smoothstep(.15,.62,uv.x),.85*smoothstep(.16,.51,point.y),mobile);
+ col*=.58+.5*mask;
+ // A retinal negative of past exposures, including the photographed rim.
+ vec3 trace=vec3(0.);
+ for(int i=0;i<10;i++){
+    if(i>=count)break;
+    vec4 past=memory[i];
+    vec2 q=(point-past.xy)*vec2(aspect,1.)/past.z;
+    if(dot(q,q)>1.23)continue;
+    vec4 src=exposure(q);
+    float k=past.w*src.a;
+    trace=max(trace,(1.-src.rgb)*vec3(.52,.86,.74)*k);
+ }
+ col=col*(1.-trace.g*.7)+trace;
+ vec2 rel=(point-orb.xy)*vec2(aspect,1.)/orb.z;
+ float distance=length(rel);
+ vec4 disc=exposure(rel);
+ vec3 red=vec3(.225+disc.r*.91,disc.g*.88+.029,disc.b*.39+.006);
+ red+=vec3(.09,.14,.024)*sat(.55-rel.y)*(.85+beat*.15)+emulsion*.062;
+ red*=1.-.19*depth;
+ float submerged=1.-smoothstep(water-.04,water+.14,orb.y-orb.z*.4);
+ col+=exp(-max(0.,distance-1.)*6.)*vec3(.2,.01,0.)*(1.-ash)*submerged;
+ col=mix(col,red,disc.a*(1.-fade));
+ if(wet>0.){
+   float ripples=smoothstep(.23,.94,vapor);
+   col*=vec3(.47,.41,.45)*exp(-7.*wet)*(.41+ripples);
+   col+=vec3(.25,.055,.016)*(1.-ash)*ripples*exp(-abs(rel.x)*6.-wet*7.);
+   col+=.022*(emulsion+.5);
+ }
+ col*=1.-.28*dot(uv-.5,uv-.5);
+ col*=1.-.55*fade;
+ col*=1.-entry*(.28*mobile*(1.-smoothstep(.48,.77,uv.x))+.41*smoothstep(.82,.94,uv.x));
+ color=vec4(col,1.);
+}
+</script>
+<script>
+(()=>{
+'use strict';
+const canvas=document.querySelector('canvas');
+const gl=canvas.getContext('webgl2',{alpha:false,depth:false,antialias:false,powerPreference:'low-power'});
+const media=matchMedia('(prefers-reduced-motion: reduce)');
+
+if(!gl){
+ document.body.classList.add('still');
+ document.querySelector('#restart')?.addEventListener('click',()=>{scrollTo({top:0,behavior:'instant'});document.querySelector('.brand').focus()});
+ return
+}
+const textures=["horizon.webp", "exposure.webp"],levels=[[254,85,83,178,59,169,84,55,49,48,141,129,135,136,140,132,121,137,125,206,124,122,122,113,99,86,73,42,252,75,69,65,75,57,49,42,66,81,199,64,60,74,192,71,66,74,67,226,56,110,108,104,93,99,89,77,209,80,102,173,72,177,62,54,44,18,233,108,105,99,123,109,101,190,121,228,122,126,122,117],[225,130,179,146,131,99,206,144,125,91,208,84,188,143,119,106,72,115,175,131,111,86,90,64,47,222,136,136,109,84,59,98,52,42,44,104,61,200,134,114,93,82,74,211,144,121,107,70,115,100,132,68,61,44,39,23,255,125,133,108,89,92,200,123,171,145,126,102,141,155,122,89,196,89,180,145,145,91,61,158],[183,76,253,176,159,189,173,147,117,60,81,255,150,192,140,124,113,118,188,138,120,125,101,212,102,74,61,78,89,249,161,128,119,111,126,99,201,93,89,61,102,84,95,72,67,137,8,246,167,136,117,114,247,185,157,145,121,129,114,107,94,129,96,85,81,184,184,143,118,114,110,108,158,100,201,188,193,184,173,147],[216,215,160,128,156,108,105,76,43,105,37,114,202,28,112,62,66,43,64,38,122,117,78,28,29,21,16,73,74,164,174,70,68,63,36,31,255,96,86,85,115,89,112,59,51,110,78,195,103,67,93,65,60,67,75,78,207,74,80,51,72,28,64,54,57,236,84,51,12,104,71,193,213,164,129,148,122,106,129,42],[237,198,178,202,189,200,168,146,135,101,117,132,107,82,161,111,148,129,101,205,216,182,157,168,131,123,120,117,114,189,111,89,101,106,84,128,221,167,189,186,245,191,147,146,127,153,71,177,108,80,207,102,132,130,198,172,137,255,184,138,126,116,112,109,156,203,101,92,88,97,81,117,150,180,183,187,223,181,168,137],[207,197,166,255,224,190,144,92,49,235,88,180,171,143,134,170,90,74,73,103,89,85,194,126,90,144,155,135,77,43,90,24,19,103,55,235,181,235,224,193,192,153,80,201,148,136,136,117,165,162,141,145,121,82,156,104,199,102,61,65,129,125,51,50,69,199,129,118,119,214,164,201,176,142,161,153,90,157,163,116],[221,131,94,105,86,80,119,180,89,97,114,86,83,83,69,71,44,41,53,27,23,44,231,18,85,55,56,34,245,73,70,53,118,66,115,217,88,91,119,83,94,190,98,97,107,103,93,91,67,61,49,55,41,36,28,20,255,46,27,23,63,17,181,129,42,121,58,53,53,245,88,84,88,88,77,201,110,89,85,97],[162,116,182,140,114,87,60,191,143,167,93,80,65,60,49,197,133,112,98,74,57,34,19,40,13,38,247,147,116,91,110,83,68,179,122,157,128,40,15,12,12,174,88,73,106,98,81,66,199,91,80,70,51,11,254,141,104,82,70,135,133,175,160,129,103,82,59,202,142,105,83,70,62,51,174,151,125,103,85,77],[216,175,180,177,174,174,157,163,187,183,167,165,156,151,107,53,236,172,149,159,161,153,115,77,57,51,57,31,104,60,162,64,51,53,255,180,182,165,211,161,206,117,103,100,98,104,214,115,209,165,187,159,157,154,181,41,232,151,190,123,207,127,122,108,207,186,171,190,176,173,167,168,150,146,165,197,184,173,184,120],[100,113,116,216,195,194,202,138,164,137,114,158,135,153,182,170,229,178,90,64,106,90,137,84,55,120,122,133,102,163,138,82,67,213,255,162,169,134,103,121,112,90,92,208,177,235,207,160,112,153,111,92,98,82,119,121,98,141,103,100,105,144,162,207,202,201,140,127,137,123,203,190,139,133,239,202,186,151,110,92]];
+const rows=Array.from(document.querySelectorAll('.tracks li'));
+const limit=x=>Math.min(1,Math.max(0,x));
+const cubic=x=>limit(x)**2*(3-2*limit(x));
+let w=1,h=1,phone=false,stopped=media.matches,centers=[],y=scrollY;
+function signal(index,t){
+  const a=levels[index],s=t*10%80,i=s|0;
+  return stopped?0:((a[i]*(1-s+i)+a[(i+1)%80]*(s-i))/255);
+}
+let program;
+const vertex='#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0.,1.);}';
+const fragment='#version 300 es\n'+document.getElementById('material').textContent;
+function compile(kind,src){
+ const shader=gl.createShader(kind);
+ gl.shaderSource(shader,src);gl.compileShader(shader);
+ if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));
+ gl.attachShader(program,shader);
+}
+const locations=new Map;
+function loc(k){
+ if(!locations.has(k))locations.set(k,gl.getUniformLocation(program,k));
+ return locations.get(k)
+}
+const uni=(key,value)=>gl.uniform1f(loc(key),value);
+let frame=0,previous=0,ready=false,measure=true;
+const schedule=()=>{if(ready&&!frame&&!document.hidden)frame=requestAnimationFrame(render)};
+const layout=()=>{measure=true;schedule()};
+function dimensions(){
+ w=document.documentElement.clientWidth;h=innerHeight;phone=w<=760;
+ const ratio=Math.min(devicePixelRatio||1,1.85,Math.sqrt(2550000/(w*h)));
+ canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+ gl.viewport(0,0,canvas.width,canvas.height);
+ centers=rows.map(el=>{const b=el.getBoundingClientRect();return b.top+scrollY+b.height*.5});
+ gl.uniform2f(loc('size'),w,h);uni('mobile',+phone);
+ measure=false;measureScene();
+}
+// Retain actual screen positions. A reversal burns a new trail in the other direction.
+const history=new Float32Array(4*10),past=[];
+let active=-1,last=null,foot=0;
+function measureScene(){
+ past.length=0;last=null;
+ foot=document.querySelector('#listen').getBoundingClientRect().top+scrollY
+}
+function scene(t,dt){
+ const entry=cubic(y/(centers[0]-.4*h));
+ const distance=centers[9]-centers[0];
+ const reach=limit((y+.40*h-centers[0])/(distance-.23*h));
+ const exit=cubic((y+.63*h-centers[9])/(foot-centers[9]+h*.31));
+ const depth=.25*entry+reach*.64+.11*exit;
+ const x=phone?.509+.252*entry-.065*reach:.739+.031*entry-.088*reach;
+ const sy=phone?.601:.39;
+ const cy=sy+(.4-sy)*entry+.23*reach+.42*exit;
+ const rad=Math.min(phone?.354*w:.231*w,(phone?.178:.327)*h)*(1-(phone?.37:.24)*entry-.23*reach);
+ const point=[x,cy,rad/h,t];
+ if(!stopped&&last){
+   const delta=Math.hypot((x-last[0])*w,(cy-last[1])*h,rad-last[2]*h);
+   if(delta>Math.max(6,rad*.12)){
+     past.unshift(last);
+     if(past.length>10)past.length=10;
+     last=point;
+   }else if(delta<1)last[3]=t;
+ }else last=point;
+ if(stopped)past.length=0;
+ let count=0;
+ for(let i=0;i<past.length;i++){
+   const a=past[i],age=t-a[3];
+   if(age>4.8)break;
+   history.set([a[0],a[1],a[2],Math.exp(-age*.77)*.79],4*i);count++;
+ }
+ gl.uniform4fv(loc('memory[0]'),history);gl.uniform1i(loc('count'),count);
+ gl.uniform3f(loc('orb'),x,cy,rad/h);uni('fade',exit);
+ uni('depth',depth);uni('entry',entry);
+ const pos=cy*h+y;
+ let n=-1;
+ if(pos>centers[0]-(centers[1]-centers[0])*.5&&pos<centers[9]+(centers[9]-centers[8])*.5){
+   n=centers.reduce((nearest,center,i)=>Math.abs(center-pos)<Math.abs(centers[nearest]-pos)?i:nearest,0);
+ }
+ if(n!==active){
+   if(active>=0)rows[active].removeAttribute('aria-current');
+   if(n>=0)rows[n].setAttribute('aria-current','true');active=n
+ }
+ uni('beat',signal(Math.max(n,0),t));
+}
+function render(now){
+ frame=0;y=Math.max(0,scrollY);
+ if(measure)dimensions();
+ const dt=previous?Math.min(.06,(now-previous)*.001):.016;previous=now;
+ const t=stopped?0:now*.001;
+ if(stopped)y=0;
+ uni('time',t);uni('motion',+!stopped);
+ scene(t,dt);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+ if(!stopped)schedule()
+}
+async function start(){
+ const images=await Promise.all(textures.map(async src=>{const im=new Image();im.src=src;await im.decode();return im}));
+ program=gl.createProgram();locations.clear();
+ compile(gl.VERTEX_SHADER,vertex);compile(gl.FRAGMENT_SHADER,fragment);
+ gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);
+ gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
+ images.forEach((im,i)=>{
+  gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+  gl.generateMipmap(gl.TEXTURE_2D);gl.uniform1i(loc('tex'+i),i)
+ });
+ await document.fonts.ready;
+ ready=true;layout()
+}
+const fallback=e=>{console.error(e);document.body.classList.remove("etched");document.body.classList.add('still');canvas.width=1};
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;cancelAnimationFrame(frame);frame=0});
+canvas.addEventListener('webglcontextrestored',()=>start().catch(fallback));
+media.addEventListener('change',()=>{stopped=media.matches;layout()});
+addEventListener('resize',layout,{passive:true});
+addEventListener('scroll',()=>{if(!stopped)schedule()},{passive:true});
+document.addEventListener('visibilitychange',schedule);
+start().catch(fallback);
+})();
+</script>
+</body>
+</html>

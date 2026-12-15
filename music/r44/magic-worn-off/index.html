@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0806">
+<title>Magic Worn Off, SanderSax</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="../fonts/Syne-800-name.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Lineal-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Lineal-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Syne;src:url(../fonts/Syne-800-name.woff2) format('woff2');font-weight:800;font-display:block}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+html{font-family:Lineal;font-size:18px;-webkit-text-size-adjust:100%;font-synthesis:none;scroll-behavior:smooth}
+body,h1,ol{margin:0;padding:0}
+body{isolation:isolate;color:var(--paper);background:var(--base);-webkit-font-smoothing:antialiased}
+button,a{border:0;background:none;padding:0;text-decoration:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;display:block}
+.still canvas{position:absolute;height:100svh;background:url(still.webp) center top/100% 100% no-repeat}
+@media(max-width:760px){.still canvas{background-image:url(still-phone.webp)}}
+.brand{display:inline-flex;align-items:center;min-height:44px;line-height:1.08;white-space:nowrap;font:800 clamp(24px,2.32vw,46px)/1.08 Syne;letter-spacing:-.025em;
+background:linear-gradient(106deg,transparent 35%,var(--tint) 47%,#fff 51%,transparent 61%) 100% 50%/310% 100%,
+linear-gradient(177deg,#aaa8a5 4%,#fff9eb 35%,#dcd9d8 45%,#8b8077 51%,#efe7db 67%,#fff 76%,#a6a3a0 92%) center/100% 1.1em no-repeat;background-clip:text;-webkit-background-clip:text;color:transparent;animation:polish 8s ease-in-out infinite alternate}
+.brand:focus-visible{outline-color:var(--paper)}
+@keyframes polish{0%,9%{background-position:100% 50%,center}86%,100%{background-position:0 50%,center}}
+time{white-space:nowrap;font-size:clamp(16px,1.35vw,24px)}
+.lead,.more,nav a,.back,.buy a,.single{min-height:44px;display:inline-flex;align-items:center}
+.lead,.single{gap:.44em}
+.lead svg,.single svg{width:1em;height:1em;fill:currentColor;flex-shrink:0}
+.more,.buy a,.back{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.26em}
+ol{list-style:none}
+nav{display:flex;flex-wrap:wrap}
+.n,.d{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ft{font-size:.56em;letter-spacing:-.015em;display:block;line-height:1.25}
+@media(max-width:760px){html{font-size:17px}.brand{font-size:clamp(18px,5.8vw,30px)}time{font-size:15px}}
+@media(prefers-reduced-motion:reduce){canvas{position:absolute;height:100svh}html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--paper:#fff4e9;--base:#0c0805;--tint:#f7893b}
+header{height:100svh;min-height:49vw;display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto 1fr;align-items:center;padding:3.6svh 4.6vw 0}
+.brand{grid-column:2;grid-row:1}
+time{grid-column:1;grid-row:1}
+.listen{grid-column:3;grid-row:1;display:flex;justify-self:end;align-items:center;gap:2.15vw;font-size:clamp(16px,1.26vw,27px)}
+.lead{font-size:1.32em;letter-spacing:-.025em}
+h1{position:relative;grid-column:1/-1;align-self:start;margin:5.8svh auto 0;width:100%;max-width:174svh;font-weight:400}
+h1 svg{display:block;overflow:visible;width:100%}
+h1 text{font-size:181px;letter-spacing:-.042em;fill:currentColor}
+.small{display:none}
+.tracks{padding:1svh 0 18svh}
+li{min-height:max(27svh,15vw);display:flex;justify-content:center;align-items:center;padding-right:16vw}
+li:nth-child(even){padding-left:16vw;padding-right:0}
+.step,#restart{display:flex;align-items:baseline;line-height:1;gap:1.3vw}
+.t{font-size:clamp(32px,4.08vw,94px);letter-spacing:-.045em}
+.ft{font-size:.4em;margin-top:.38em}
+.n{align-self:flex-start;font-size:clamp(19px,1.75vw,42px);letter-spacing:-.025em}
+.d{font-size:clamp(17px,1.33vw,34px)}
+.step .d{align-self:flex-end;margin-left:.25em}
+li:last-child{flex-direction:column;gap:1.1em;min-height:48svh;padding:0}
+#restart{align-items:center;position:relative}
+#restart .t{font-size:9.1vw;line-height:.93;text-decoration:underline;text-decoration-thickness:.025em;text-underline-offset:.085em}
+#restart .ft{text-align:center;font-size:clamp(19px,1.94vw,40px);letter-spacing:0;margin-top:.75em}
+#restart svg{align-self:flex-start;width:5vw;height:5vw;margin-top:1.65vw}
+#restart .n{padding-top:.68em}
+#listen{min-height:59svh;display:grid;justify-items:center;align-content:center;padding:14svh 6vw 9svh}
+#listen nav{justify-content:center;max-width:75vw;gap:.16em .94em;font-size:clamp(28px,3.55vw,86px);letter-spacing:-.048em;line-height:1.17;text-align:center}
+#listen nav a{position:relative}
+#listen nav a:after{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:1px solid;transform:scaleX(0);transition:transform .22s}
+.buy{margin-top:7svh}
+footer,footer nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0 2.1vw}
+footer{flex-direction:column;padding-bottom:6svh;gap:1em}
+@media(hover:hover){
+ #listen nav a:hover:after{transform:scaleX(1)}
+ .step:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.13em}
+ .lead:hover,.more:hover{color:#fba66d}
+ #restart:hover svg{transform:rotate(-45deg);transition:transform .4s}
+}
+@media(max-width:760px){
+ header{padding-top:2.7svh;position:relative;display:flex;flex-direction:column;height:100svh;min-height:540px}
+ .brand{font-size:clamp(23px,7.2vw,38px)}
+ time{order:1;margin-top:.1em}
+ h1{order:2;margin-top:5svh}
+ h1 svg{display:none}
+ .small{display:block;font-size:min(22.35vw,11.8svh);letter-spacing:-.043em;text-align:center;line-height:.86}
+ .listen{order:3;gap:7vw;font-size:17px;margin-top:3svh}
+ .tracks{padding:0 5vw 13svh}
+ li{min-height:max(25svh,158px);padding-right:8vw;justify-content:flex-start}
+ li:nth-child(even){padding-left:8vw;justify-content:flex-end}
+ .step,#restart{gap:3vw}
+ .t{font-size:clamp(30px,8.65vw,52px);text-wrap:balance;line-height:1.03}
+ .ft{font-size:.52em}
+ .n,.d{font-size:16px}
+ li:last-child{justify-content:center;padding:0;min-height:45svh}
+ #restart .t{font-size:16.4vw}
+ #restart svg{margin-top:2.8vw;width:10vw;height:10vw}
+ #restart .n{padding-top:.25em}
+ #listen{padding:10svh 4.6vw 5svh;min-height:55svh}
+ #listen nav{max-width:none;gap:0 4vw;font-size:clamp(23px,6.55vw,34px)}
+ .buy{margin-top:4svh}
+ footer nav{gap:0 4vw;font-size:16px}
+}
+@media(max-height:650px){h1{margin-top:3svh}.listen{margin-top:1svh}}
+</style>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<main>
+<header><a class="brand" href="../" aria-label="SanderSax, all releases">SanderSax</a><time datetime="2026-08-19">19 August 2026</time><div class="listen"><a class="lead" href="https://open.spotify.com/album/4IwwIPMjJl3AbnciSO1MGJ" aria-label="Listen to Magic Worn Off on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>Spotify</a><a href="#listen" class="more">All services</a></div>
+<h1><svg viewBox="0 0 1300 260" role="img" aria-label="Magic Worn Off"><defs><path id="arc" d="M8 207 Q650 -9 1292 207"/></defs><text><textPath href="#arc" startOffset="50%" text-anchor="middle">Magic Worn Off</textPath></text></svg><span class="small">Magic<br>Worn Off</span></h1>
+</header>
+<ol class="tracks" aria-label="Tracks">
+<li><a class="step" href="https://open.spotify.com/track/33XbpW52Yna9BxEwTX4y1s" aria-label="Cannot Live Without It on Spotify, 3:14"><span class="n">01</span><span class="t">Cannot Live Without It</span><span class="d">3:14</span></a></li>
+<li><a class="step" href="https://open.spotify.com/track/6Abw1tqCbiD0uzOptkS0nY" aria-label="There&#x27;s Always Somebody feat. Iakovlev on Spotify, 2:45"><span class="n">02</span><span class="t">There&#x27;s Always Somebody <span class="ft">feat. Iakovlev</span></span><span class="d">2:45</span></a></li>
+<li><a class="step" href="https://open.spotify.com/track/3Zs8WuR7EXkVRhphLqegFK" aria-label="Same MFs feat. Iakovlev on Spotify, 2:36"><span class="n">03</span><span class="t">Same MFs <span class="ft">feat. Iakovlev</span></span><span class="d">2:36</span></a></li>
+<li><a class="step" href="https://open.spotify.com/track/4gxS5plCuWqeSaSt971rvH" aria-label="At What Cost? on Spotify, 3:32"><span class="n">04</span><span class="t">At What Cost?</span><span class="d">3:32</span></a></li>
+<li><a class="step" href="https://open.spotify.com/track/1uqp0gtPI0SUk5Tq5qxyQN" aria-label="A Dark Night on Spotify, 4:07"><span class="n">05</span><span class="t">A Dark Night</span><span class="d">4:07</span></a></li>
+<li><a class="step" href="https://open.spotify.com/track/1fLaRPxFxE4M2m3x1mA0pj" aria-label="Reaching Zen feat. Iakovlev on Spotify, 2:41"><span class="n">06</span><span class="t">Reaching Zen <span class="ft">feat. Iakovlev</span></span><span class="d">2:41</span></a></li>
+<li><a class="step" href="https://open.spotify.com/track/429aZ4OVHMRfZGQXpuV7o7" aria-label="All Over the Floor on Spotify, 2:39"><span class="n">07</span><span class="t">All Over the Floor</span><span class="d">2:39</span></a></li>
+<li><a class="step" href="https://open.spotify.com/track/5dF4RtZNBqxFHr6fn2fbM7" aria-label="Twice on Spotify, 3:40"><span class="n">08</span><span class="t">Twice</span><span class="d">3:40</span></a></li>
+<li><a class="step" href="https://open.spotify.com/track/0k3sy84dsh9UrqQ8zQ3aCo" aria-label="Ball Out feat. Iakovlev on Spotify, 2:12"><span class="n">09</span><span class="t">Ball Out <span class="ft">feat. Iakovlev</span></span><span class="d">2:12</span></a></li>
+<li><button id="restart" aria-label="Restart It, return to the top"><span class="n">10</span><span class="t">Restart It <span class="ft">feat. Iakovlev</span></span><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M8 16a16 16 0 1 1 -1 10M8 4v13h13"/></svg></button><a class="single" href="https://open.spotify.com/track/7HfEthiXQbcwBePpOEsEHA" aria-label="Restart It feat. Iakovlev on Spotify, 2:31"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span class="d">2:31</span></a></li></ol>
+<section id="listen" aria-label="Listen and buy"><nav aria-label="Streaming services"><a class="" href="https://open.spotify.com/album/4IwwIPMjJl3AbnciSO1MGJ">Spotify</a>
+<a class="" href="https://music.apple.com/us/album/magic-worn-off/6803359096">Apple Music</a>
+<a class="" href="https://music.youtube.com/playlist?list=OLAK5uy_kVZnxH8pjvafK2p9yYI2YmKHmbNjtYFRY">YouTube Music</a>
+<a class="" href="https://www.youtube.com/playlist?list=OLAK5uy_kVZnxH8pjvafK2p9yYI2YmKHmbNjtYFRY">YouTube</a>
+<a class="" href="https://music.amazon.com/albums/B0HFV9XV93">Amazon Music</a>
+<a class="" href="https://tidal.com/album/553936568">TIDAL</a>
+<a class="" href="https://www.deezer.com/album/1058474222">Deezer</a>
+<a class="" href="https://soundcloud.com/user-785950860/sets/magic-worn-off">SoundCloud</a>
+<a class="" href="https://www.boomplay.com/albums/EQW85ezINbIYIeGEV9_S4Pew">Boomplay</a>
+<a class="" href="https://www.iheart.com/artist/sandersax-33520732/albums/magic-worn-off-426128098/">iHeartRadio</a></nav><div class="buy">Buy on <a class="" href="https://music.apple.com/us/album/magic-worn-off/6803359096?app=itunes">iTunes</a> or <a class="" href="https://www.amazon.com/dp/B0HFV9XV93">Amazon</a></div></section>
+</main><footer><nav aria-label="Follow SanderSax"><a class="" href="https://www.tiktok.com/@sandersax_create" aria-label="SanderSax on TikTok">TikTok</a> <a class="" href="https://www.instagram.com/sandersax_character/" aria-label="SanderSax on Instagram">Instagram</a> <a class="" href="https://www.youtube.com/@sandersax4337" aria-label="SanderSax on YouTube">YouTube</a> <a class="" href="https://open.spotify.com/artist/3oVtU3dTk11pApcAzKdjXL" aria-label="SanderSax on Spotify">Spotify</a></nav><a href="../" class="back">All SanderSax releases</a></footer>
+<script type="x-shader/x-fragment" id="material">
+precision highp float;
+in vec2 uv;
+out vec4 color;
+uniform sampler2D tex0,tex1;
+uniform vec2 size;
+uniform float time,mobile,motion;
+float sat(float v){return clamp(v,0.,1.);}
+uniform float fall,progress,tint,past,sway,beat;
+const float pi=3.14159265;
+vec3 ink(float v){
+ vec3 dark=vec3(.026,.017,.014);
+ vec3 c=mix(dark,vec3(.75,.226,.047),smoothstep(.009,.48,v));
+ return mix(c,vec3(1.23,1.02,.75),smoothstep(.38,.96,v));
+}
+void main(){
+ float f=fall;
+ float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;
+ 
+ float shiver=(.45+.45*sin(time*1.5+uv.y*6.)+.15*beat)*tint;
+ float horizon=mix(.416,.574,mobile);
+ float tall=size.y/size.x;
+ float wheel=smoothstep(0.,.58,progress);
+ vec2 middle=vec2(.50+.032*sway,.5+.042*cos(progress*4.1));
+ vec2 q=uv-middle;
+ q.x/=tall;
+ float radius=length(q);
+ float angle=atan(q.y,q.x);
+ float edgeAngle=abs(atan(sin(angle+progress*1.1),cos(angle+progress*1.1)))/pi;
+ // The distant ridge first tips up, then folds around the edge of the descent.
+ float curve=pow(abs(uv.x-.5)*2.,2.)*(.145-.39*f);
+ vec2 view=vec2((uv.x-.5)*mix(1.,.63,mobile)+.5+.023*sway, .334+(uv.y-horizon-curve+.39*f)*1.34);
+ float polar=radius*(1.55-.36*progress)+progress*1.5;
+ vec2 shaft=vec2(edgeAngle*1.24+.04*progress,polar);
+ vec2 st=mix(view,shaft,wheel);
+ vec2 map=1.-abs(1.-mod(st,2.));
+ vec3 depth=texture(tex0,map).rgb;
+ float shift=(.0018+.003*shiver)*motion*tint;
+ vec2 pos=map+vec2((depth.g-.3)*sway*.026,depth.g*progress*.055);
+ vec3 sampleA=texture(tex0,pos).rgb;
+ float far=sampleA.r;
+ float burn=sampleA.g;
+ float streak=texture(tex0,pos+vec2(shift*3.,shift)).r;
+ float flare=texture(tex0,pos-vec2(shift*2.,shift*3.)).g;
+ float edge=smoothstep(.13,.24,view.y)*(1.-smoothstep(.63,.95,view.y));
+ float band=exp(-abs(view.y-.348)*8.);
+ float run=sin((view.x-.5)*5.1+time*.35)*.05;
+ float air=mix(edge,smoothstep(.11,.65,radius),wheel);
+ float fog=sampleA.b;
+ float rock=sat(far*1.06+.24*burn);
+ vec3 city=ink(rock)*(.93+shiver*.25);
+ city+=vec3(.48,.08,.016)*max(0.,streak-far)*(.49+shiver);
+ city+=vec3(.11,.25,.16)*max(0.,flare-burn)*shiver;
+ vec3 sky=vec3(.026,.017,.013)+vec3(.38,.17,.079)*(fog+grain*.052);
+ sky+=vec3(.67,.14,.013)*band*(.67+run+.16*shiver)*(.64+fog);
+ vec3 world=mix(sky,city+sky*.38,sat(air*1.46));
+ vec3 echo=texture(tex0,vec2(1.-map.x,1.-map.y)).rgb;
+ world+=wheel*(.3+.7*progress)*ink(echo.r+.2*echo.g);
+ world*=mix(1.,smoothstep(.095,.62,radius)*.58+.085,f);
+ world+=vec3(.45,.12,.014)*band*(1.-f)*(.3+fog*.7);
+ world+=grain*.029;
+ world*=1.-.36*past;
+ world*=1.-.46*smoothstep(.22,.55,f)*(1.-smoothstep(.13,.49,abs(uv.x-.5)));
+ // Near stone and shoes move as a single solid surface with a different vanishing point.
+ float height=mix(min(.652, .749*tall+.13),.462,mobile);
+ float top=mix(.44,.562,mobile)+f*.596;
+ float scale=mix(.975,1.37,f);
+ vec2 ledge=vec2((uv.x-.5)*.568/(tall*height*scale)+.515+.043*sway,(uv.y-top)/(height*scale));
+ ledge.y-=.27*pow(ledge.x-.49,2.);
+ vec2 uvNear=vec2(.5+.5*sin(clamp((ledge.x-.5)*2.,-1.5,1.5)),clamp(ledge.y,0.,1.));
+ vec4 m=texture(tex1,uvNear);
+ float silhouette=m.a*step(0.,ledge.y)*step(ledge.y,1.)*(1.-smoothstep(.1,.61,f)*.94);
+ float shade=sat((m.r-.034)*1.05+(m.g-.5)*.31);
+ vec3 surface=ink(shade*.94);
+ surface+=.097*grain;
+ float ghost=texture(tex1,uvNear+vec2(shift*1.55,-shift*.66)).r;
+ float tide=.5+.5*sin(m.r*18.+time*1.34+6.*uv.x+5.1*uv.y+1.12*sin(time*.89+uv.x*4.));
+ surface+=vec3(.50,.105,.024)*(ghost-shade)*tint;
+ surface+=vec3(.78,.25,.033)*m.b*(.48+tide*.26);
+ surface+=vec3(.18,.095,.015)*tide*shiver*shade;
+ surface*=1.-smoothstep(.42,1.42,abs(ledge.x-.49)*2.)*.9;
+ world=mix(world,surface,silhouette);
+ // Misregistered orange and mineral-green edges peel off first.
+ vec4 hot=texture(tex1,uvNear+vec2(3.*shift,shift));
+ vec4 cold=texture(tex1,uvNear-vec2(1.9*shift,1.6*shift));
+ world+=tint*(1.-f)*(vec3(.85,.19,.01)*max(0.,hot.a-m.a)+vec3(.16,.36,.22)*max(0.,cold.a-m.a));
+ world*=1.-.72*dot(uv-.5,uv-.5);
+ float silver=dot(world,vec3(.32,.52,.16));
+ color=vec4(mix(vec3(silver),world,tint),1.);
+}
+</script>
+<script>
+(()=>{
+'use strict';
+const canvas=document.querySelector('canvas');
+const gl=canvas.getContext('webgl2',{alpha:false,depth:false,antialias:false,powerPreference:'low-power'});
+const media=matchMedia('(prefers-reduced-motion: reduce)');
+
+if(!gl){
+ document.body.classList.add('still');
+ document.querySelector('#restart')?.addEventListener('click',()=>{scrollTo({top:0,behavior:'instant'});document.querySelector('.brand').focus()});
+ return
+}
+const textures=["heights.webp", "edge.webp"],levels=[[234,46,31,6,5,7,222,56,77,28,23,109,179,41,55,30,75,28,42,31,7,6,71,13,66,53,78,27,213,29,82,87,203,46,28,49,76,12,236,52,61,58,57,84,205,44,31,126,51,7,3,6,12,6,6,17,143,46,13,19,46,20,18,15,255,47,32,24,18,6,236,59,58,15,44,18,240,42,33,37],[106,138,122,151,40,30,173,153,105,117,104,176,39,75,125,44,7,71,45,254,148,94,166,131,81,78,74,45,4,8,154,88,77,115,222,167,139,100,60,60,63,196,115,98,119,190,57,104,55,73,16,126,84,115,167,111,89,124,41,46,122,45,12,11,111,55,64,40,182,154,115,202,145,126,84,232,122,85,130,130],[212,138,125,155,117,106,84,88,144,166,135,180,118,121,130,118,104,211,106,138,113,90,149,124,112,90,69,156,65,100,9,45,27,255,112,63,85,75,105,177,127,139,150,107,113,149,94,217,122,126,122,121,115,105,102,216,150,129,136,116,161,199,109,160,106,101,96,95,72,77,66,96,47,17,130,78,105,197,114,81],[215,95,57,114,75,36,28,106,87,78,191,141,81,65,233,92,97,90,83,64,40,254,99,73,137,73,81,53,57,53,50,103,201,92,55,79,50,58,119,97,53,48,129,92,67,109,223,84,62,135,99,79,103,109,97,75,201,81,69,42,114,74,28,114,79,84,74,226,105,62,197,125,92,40,122,60,91,186,179,93],[250,141,135,101,80,35,224,110,92,95,89,76,114,72,123,86,75,47,92,76,230,61,99,44,247,151,59,114,91,37,29,24,38,93,84,47,224,145,187,131,109,100,182,98,78,88,37,155,105,71,36,151,78,77,60,65,255,91,84,47,189,133,90,95,64,61,75,65,62,31,59,33,89,174,176,107,53,101,65,175],[168,207,146,80,73,247,155,74,88,98,70,79,63,80,64,73,66,75,206,93,94,70,213,158,78,149,189,75,92,76,72,95,64,61,58,201,94,90,81,77,68,64,62,116,57,82,53,50,51,57,160,166,84,97,73,253,152,75,78,74,69,74,85,71,77,58,255,147,151,105,77,75,212,155,74,142,137,78,72,70],[192,132,120,140,91,56,149,148,99,82,67,255,67,67,87,52,96,23,71,75,55,60,58,36,57,154,103,63,53,233,75,41,60,50,57,57,71,70,155,116,91,85,122,138,106,78,50,204,91,31,92,53,133,129,83,44,74,61,79,59,70,153,118,103,143,180,99,39,64,75,69,57,199,119,131,110,78,51,87,126],[128,155,116,99,77,109,65,60,62,36,227,116,77,56,136,93,118,106,105,87,19,93,46,93,0,255,119,79,58,142,96,119,106,110,88,19,94,46,93,0,250,118,75,48,137,84,133,117,106,82,15,93,36,95,33,250,132,74,46,84,80,169,125,102,70,98,88,53,46,39,240,116,70,48,168,87,125,132,105,76],[206,206,146,163,141,139,132,145,126,118,115,145,107,123,104,177,174,199,116,98,220,145,137,252,175,134,138,148,134,150,120,138,140,224,138,132,220,131,139,165,116,159,137,125,120,214,184,162,127,255,163,119,141,126,121,175,206,135,135,118,107,149,202,188,135,126,120,111,134,225,133,170,214,150,139,242,188,136,146,142],[255,54,55,180,50,51,53,59,53,39,87,148,48,50,48,51,251,72,109,133,83,72,76,68,183,44,69,44,51,244,48,51,43,64,184,101,47,56,44,81,56,40,233,75,62,185,64,88,56,63,51,40,55,173,55,49,50,44,247,66,104,199,70,75,67,65,207,55,54,55,48,238,60,67,54,50,164,144,47,47]];
+const rows=Array.from(document.querySelectorAll('.tracks li'));
+const limit=x=>Math.min(1,Math.max(0,x));
+const cubic=x=>limit(x)**2*(3-2*limit(x));
+let w=1,h=1,phone=false,stopped=media.matches,centers=[],y=scrollY;
+function signal(index,t){
+  const a=levels[index],s=t*10%80,i=s|0;
+  return stopped?0:((a[i]*(1-s+i)+a[(i+1)%80]*(s-i))/255);
+}
+let program;
+const vertex='#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0.,1.);}';
+const fragment='#version 300 es\n'+document.getElementById('material').textContent;
+function compile(kind,src){
+ const shader=gl.createShader(kind);
+ gl.shaderSource(shader,src);gl.compileShader(shader);
+ if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));
+ gl.attachShader(program,shader);
+}
+const locations=new Map;
+function loc(k){
+ if(!locations.has(k))locations.set(k,gl.getUniformLocation(program,k));
+ return locations.get(k)
+}
+const uni=(key,value)=>gl.uniform1f(loc(key),value);
+let frame=0,previous=0,ready=false,measure=true;
+const schedule=()=>{if(ready&&!frame&&!document.hidden)frame=requestAnimationFrame(render)};
+const layout=()=>{measure=true;schedule()};
+function dimensions(){
+ w=document.documentElement.clientWidth;h=innerHeight;phone=w<=760;
+ const ratio=Math.min(devicePixelRatio||1,1.85,Math.sqrt(2550000/(w*h)));
+ canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+ gl.viewport(0,0,canvas.width,canvas.height);
+ centers=rows.map(el=>{const b=el.getBoundingClientRect();return b.top+scrollY+b.height*.5});
+ gl.uniform2f(loc('size'),w,h);uni('mobile',+phone);
+ measure=false;measureScene();
+}
+const restart=document.getElementById('restart');
+let length=1,fallEnd=1,mouse=0,lean=0,fly=0;
+function measureScene(){
+ length=centers[9]-.52*h;
+ fallEnd=centers[0]-.41*h
+}
+function scene(t,dt){
+ // The first step belongs to the ledge. The remaining steps progressively bleach the ink.
+ const p=stopped?0:limit(y/length);
+ const fall=stopped?0:cubic(y/fallEnd);
+ const at=limit((y+.52*h-centers[0])/(centers[9]-centers[0]))*9;
+ const current=Math.min(9,Math.max(0,Math.round(at)));
+ const charge=1.-(.1*fall+.9*(Math.floor(at)+cubic(at%1))/9);
+ const past=stopped?0:cubic((y-length)/(.6*h));
+ lean+=(mouse-lean)*(1-Math.exp(-4*dt));
+ uni('tint',stopped?1:charge);uni('past',past);uni('fall',fall);
+ uni('progress',p);uni('sway',stopped?0:lean);uni('beat',signal(current,t))
+}
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mouse=e.clientX/w-.5},{passive:true});
+restart.addEventListener('click',()=>{
+ cancelAnimationFrame(fly);
+ const from=scrollY,start=performance.now();
+ function lift(now){
+   const k=stopped?1:limit((now-start)/1460);
+   scrollTo({top:from*(1-cubic(k)),behavior:'instant'});
+   if(k<1)fly=requestAnimationFrame(lift);
+   else {fly=0;document.querySelector('.brand').focus({preventScroll:true})}
+ }
+ fly=requestAnimationFrame(lift)
+});
+for(const event of ['wheel','touchstart','keydown'])addEventListener(event,()=>{if(fly)cancelAnimationFrame(fly);fly=0},{passive:true});
+function render(now){
+ frame=0;y=Math.max(0,scrollY);
+ if(measure)dimensions();
+ const dt=previous?Math.min(.06,(now-previous)*.001):.016;previous=now;
+ const t=stopped?0:now*.001;
+ if(stopped)y=0;
+ uni('time',t);uni('motion',+!stopped);
+ scene(t,dt);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+ if(!stopped)schedule()
+}
+async function start(){
+ const images=await Promise.all(textures.map(async src=>{const im=new Image();im.src=src;await im.decode();return im}));
+ program=gl.createProgram();locations.clear();
+ compile(gl.VERTEX_SHADER,vertex);compile(gl.FRAGMENT_SHADER,fragment);
+ gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);
+ gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
+ images.forEach((im,i)=>{
+  gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+  gl.generateMipmap(gl.TEXTURE_2D);gl.uniform1i(loc('tex'+i),i)
+ });
+ await document.fonts.ready;
+ ready=true;layout()
+}
+const fallback=e=>{console.error(e);document.body.classList.remove("etched");document.body.classList.add('still');canvas.width=1};
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;cancelAnimationFrame(frame);frame=0});
+canvas.addEventListener('webglcontextrestored',()=>start().catch(fallback));
+media.addEventListener('change',()=>{stopped=media.matches;layout()});
+addEventListener('resize',layout,{passive:true});
+addEventListener('scroll',()=>{if(!stopped)schedule()},{passive:true});
+document.addEventListener('visibilitychange',schedule);
+start().catch(fallback);
+})();
+</script>
+</body>
+</html>

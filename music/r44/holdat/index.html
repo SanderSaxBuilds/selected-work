@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#13110e">
+<title>HOLDAT!, SanderSax</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="../fonts/Syne-800-name.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Lineal-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Lineal-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Syne;src:url(../fonts/Syne-800-name.woff2) format('woff2');font-weight:800;font-display:block}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+html{font-family:Lineal;font-size:18px;-webkit-text-size-adjust:100%;font-synthesis:none;scroll-behavior:smooth}
+body,h1,ol{margin:0;padding:0}
+body{isolation:isolate;color:var(--paper);background:var(--base);-webkit-font-smoothing:antialiased}
+button,a{border:0;background:none;padding:0;text-decoration:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;display:block}
+.still canvas{position:absolute;height:100svh;background:url(still.webp) center top/100% 100% no-repeat}
+@media(max-width:760px){.still canvas{background-image:url(still-phone.webp)}}
+.brand{display:inline-flex;align-items:center;min-height:44px;line-height:1.08;white-space:nowrap;font:800 clamp(24px,2.32vw,46px)/1.08 Syne;letter-spacing:-.025em;
+background:linear-gradient(106deg,transparent 35%,var(--tint) 47%,#fff 51%,transparent 61%) 100% 50%/310% 100%,
+linear-gradient(177deg,#aaa8a5 4%,#fff9eb 35%,#dcd9d8 45%,#8b8077 51%,#efe7db 67%,#fff 76%,#a6a3a0 92%) center/100% 1.1em no-repeat;background-clip:text;-webkit-background-clip:text;color:transparent;animation:polish 8s ease-in-out infinite alternate}
+.brand:focus-visible{outline-color:var(--paper)}
+@keyframes polish{0%,9%{background-position:100% 50%,center}86%,100%{background-position:0 50%,center}}
+time{white-space:nowrap;font-size:clamp(16px,1.35vw,24px)}
+.lead,.more,nav a,.back,.buy a,.single{min-height:44px;display:inline-flex;align-items:center}
+.lead,.single{gap:.44em}
+.lead svg,.single svg{width:1em;height:1em;fill:currentColor;flex-shrink:0}
+.more,.buy a,.back{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.26em}
+ol{list-style:none}
+nav{display:flex;flex-wrap:wrap}
+.n,.d{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ft{font-size:.56em;letter-spacing:-.015em;display:block;line-height:1.25}
+@media(max-width:760px){html{font-size:17px}.brand{font-size:clamp(18px,5.8vw,30px)}time{font-size:15px}}
+@media(prefers-reduced-motion:reduce){canvas{position:absolute;height:100svh}html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+canvas{position:absolute}
+:root{--base:#120f0c;--paper:#e7dfcf;--tint:#efc271;--edge:5vw}
+.stone{position:relative;min-height:100svh;padding:3.6svh var(--edge) 7svh}
+header{display:flex;justify-content:space-between;align-items:center}
+time{color:#e1d4b7}
+@media(min-width:761px){header{width:47vw}.brand{font-size:2.25vw}time{font-size:1.45vw}}
+h1{font-size:15.3vw;letter-spacing:-.067em;line-height:.92;margin:4.6svh 0 2.4svh -.042em;font-weight:700;color:#eddfc2;
+background:linear-gradient(162deg,#fff8ec 6%,#e3d7b9 46%,#bda881 78%,#ede2c8 95%);background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 -3px 1px #050403) drop-shadow(0 1px 0 #f6deb85c)}
+.etched h1{background:none;filter:none}
+.etched .carve .t{color:transparent;text-shadow:none}
+.etched .cut{visibility:hidden}
+@media(forced-colors:active){.etched .carve .t,.etched h1,.brand{color:CanvasText;-webkit-text-fill-color:CanvasText}}
+.tracks{width:47vw;display:grid;gap:0}
+li{display:flex;align-items:center;--lit:0;color:color-mix(in srgb,#a8a299,var(--tint) calc(var(--lit)*100%));font-size:clamp(22px,2.04vw,44px);min-height:max(5.55svh,1.74em,46px);line-height:1;letter-spacing:-.03em}
+.carve,.single{display:flex;align-items:center;text-shadow:-1px -2px 0 #070603,0 1px 0 #f9edcb44;align-self:stretch;min-height:44px}
+.carve{flex:1;text-align:left}
+.n,.d{font-size:clamp(15px,1.12vw,22px);letter-spacing:.005em}
+.n{min-width:3.8vw;font-weight:700}
+.cut{margin:0 .38em 0 .75em;height:2px;flex:1;background:#070604db;border-bottom:1px solid currentColor;opacity:calc(.35 + .63*var(--lit))}
+.single{min-width:3.3em;justify-content:flex-end;gap:.45em}
+.single svg{width:.63em;height:.63em;opacity:calc(.28 + .7*var(--lit))}
+li[data-on],li:focus-within{color:#ffe09b}
+.seal{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:1.5vw;position:absolute;left:75%;bottom:max(8svh,4vw);transform:translateX(-50%);width:max-content}
+.seal img{grid-row:span 2;width:clamp(88px,7vw,148px);height:auto}
+.lead{font-size:clamp(28px,2.56vw,52px);letter-spacing:-.04em}
+.more{font-size:clamp(17px,1.45vw,30px);color:#decaa2}
+#listen,footer{padding:0 var(--edge) 7svh}
+#listen{padding-top:7svh;border-top:1px solid #b29c723f}
+#listen nav{display:grid;grid-template-columns:repeat(5,1fr);gap:.15em 1vw;font-size:clamp(20px,1.88vw,36px);letter-spacing:-.04em}
+#listen nav a{padding:.58em 0;border-bottom:1px solid #dbbf8e44}
+.buy{margin-top:1.5em}
+footer,footer nav{display:flex;gap:0 2em;color:#c5bca9;flex-wrap:wrap}
+footer{justify-content:space-between}
+@media(hover:hover){a:hover:not(.brand){color:#ffdd90}}
+@media(max-width:1020px){.tracks{width:51vw}.n{min-width:32px}.seal{left:77%}#listen nav{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+.stone{padding-top:2svh;padding-bottom:5svh;min-height:0;--art:clamp(285px,87vw,430px)}
+header{justify-content:center}
+time{position:absolute;right:var(--edge);top:calc(var(--art) + 2svh + 33vw + 9px);font-size:clamp(14px,3.65vw,20px)}
+h1{font-size:29vw;margin:calc(var(--art) - 44px) 0 .19em -.04em}
+.seal{position:static;transform:none;column-gap:14px;margin-bottom:3.5svh}
+.seal img{width:79px}
+.lead{font-size:clamp(22px,6.2vw,34px)}
+.more{margin-top:-6px}
+li{font-size:clamp(19px,5.6vw,28px);min-height:56px}
+.tracks{width:100%}.single{min-width:62px;gap:9px}.single svg{width:15px;height:15px}
+.cut{margin-left:10px;margin-right:6px}.n{min-width:30px}
+#listen{padding-top:4svh;padding-bottom:4svh}
+#listen nav{grid-template-columns:repeat(2,1fr);gap:0 4vw;font-size:clamp(18px,5vw,24px)}
+footer nav{width:100%;justify-content:space-between;gap:0;font-size:16px}
+footer{padding-bottom:5svh}
+}
+@media(max-width:356px){.seal img{width:64px}.seal{column-gap:8px}li{font-size:17px}.n{min-width:25px}.single{min-width:56px}}
+</style>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<main>
+<div class="stone">
+<header><a class="brand" href="../" aria-label="SanderSax, all releases">SanderSax</a><time datetime="2026-10-02">2 October 2026</time></header>
+<h1>HOLDAT!</h1>
+<div class="seal"><img src="cover.jpg" alt="HOLDAT! cover" width="80" height="80"><a class="lead" href="https://open.spotify.com/album/2E9YnAnBStDGYa9sSO6QCh" aria-label="Listen to HOLDAT! on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>Spotify</a><a href="#listen" class="more">All services</a></div>
+<ol class="tracks" aria-label="Tracks">
+<li><button class="carve" aria-pressed="false" aria-label="Hold light on wish that i !DID!"><span class="n">01</span><span class="t">wish that i !DID!</span><span class="cut"></span></button><a class="single" href="https://open.spotify.com/track/4O5dMBLjPsDa0R0adyeW6d" aria-label="wish that i !DID! on Spotify, 3:21"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span class="d">3:21</span></a></li>
+<li><button class="carve" aria-pressed="false" aria-label="Hold light on a different line"><span class="n">02</span><span class="t">a different line</span><span class="cut"></span></button><a class="single" href="https://open.spotify.com/track/76UI2Snx6WQnnJvv4BN2Yh" aria-label="a different line on Spotify, 3:13"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span class="d">3:13</span></a></li>
+<li><button class="carve" aria-pressed="false" aria-label="Hold light on !PROBLEMATICS!"><span class="n">03</span><span class="t">!PROBLEMATICS!</span><span class="cut"></span></button><a class="single" href="https://open.spotify.com/track/44FhWKbScKpM6HGPIxpbZe" aria-label="!PROBLEMATICS! on Spotify, 2:04"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span class="d">2:04</span></a></li>
+<li><button class="carve" aria-pressed="false" aria-label="Hold light on Past Midnight"><span class="n">04</span><span class="t">Past Midnight</span><span class="cut"></span></button><a class="single" href="https://open.spotify.com/track/0C0tz9yIQeJA1oGY5qMc9D" aria-label="Past Midnight on Spotify, 3:43"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span class="d">3:43</span></a></li>
+<li><button class="carve" aria-pressed="false" aria-label="Hold light on psych ward !SKIT!"><span class="n">05</span><span class="t">psych ward !SKIT!</span><span class="cut"></span></button><a class="single" href="https://open.spotify.com/track/5aslVfxiVJBLixL97PSmUv" aria-label="psych ward !SKIT! on Spotify, 0:37"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span class="d">0:37</span></a></li>
+<li><button class="carve" aria-pressed="false" aria-label="Hold light on unpreserved"><span class="n">06</span><span class="t">unpreserved</span><span class="cut"></span></button><a class="single" href="https://open.spotify.com/track/5mDB0Mq99kDsooj0r5jeo5" aria-label="unpreserved on Spotify, 2:27"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span class="d">2:27</span></a></li>
+<li><button class="carve" aria-pressed="false" aria-label="Hold light on Insane !GRAC!"><span class="n">07</span><span class="t">Insane !GRAC!</span><span class="cut"></span></button><a class="single" href="https://open.spotify.com/track/7COPh9pJlPFuVTq90QIayo" aria-label="Insane !GRAC! on Spotify, 2:35"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span class="d">2:35</span></a></li>
+<li><button class="carve" aria-pressed="false" aria-label="Hold light on SALUT!"><span class="n">08</span><span class="t">SALUT!</span><span class="cut"></span></button><a class="single" href="https://open.spotify.com/track/1527goCw8C6RIcKPr9QE12" aria-label="SALUT! on Spotify, 2:29"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span class="d">2:29</span></a></li>
+<li><button class="carve" aria-pressed="false" aria-label="Hold light on Patina !AGE!"><span class="n">09</span><span class="t">Patina !AGE!</span><span class="cut"></span></button><a class="single" href="https://open.spotify.com/track/5krg41nEkJ8cLb2NcuEl4M" aria-label="Patina !AGE! on Spotify, 3:15"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span class="d">3:15</span></a></li>
+<li><button class="carve" aria-pressed="false" aria-label="Hold light on Commas! and Dots!"><span class="n">10</span><span class="t">Commas! and Dots!</span><span class="cut"></span></button><a class="single" href="https://open.spotify.com/track/6QeUqXr70F1Ola7hd684Or" aria-label="Commas! and Dots! on Spotify, 2:42"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span class="d">2:42</span></a></li></ol>
+</div>
+<section id="listen" aria-label="Listen and buy"><nav aria-label="Streaming services"><a class="" href="https://open.spotify.com/album/2E9YnAnBStDGYa9sSO6QCh">Spotify</a>
+<a class="" href="https://music.apple.com/us/album/holdat/6818808817">Apple Music</a>
+<a class="" href="https://music.youtube.com/playlist?list=OLAK5uy_nzLSriU8zJoQuCspM1D_rDyxQ5zC_Wff4">YouTube Music</a>
+<a class="" href="https://www.youtube.com/playlist?list=OLAK5uy_nzLSriU8zJoQuCspM1D_rDyxQ5zC_Wff4">YouTube</a>
+<a class="" href="https://music.amazon.com/albums/B0HLTY6WQZ">Amazon Music</a>
+<a class="" href="https://tidal.com/album/566684767">TIDAL</a>
+<a class="" href="https://www.deezer.com/album/1112355592">Deezer</a>
+<a class="" href="https://play.anghami.com/album/1101354655">Anghami</a>
+<a class="" href="https://www.boomplay.com/albums/EQVxO4Dww0VGif54DwYGFnr1">Boomplay</a>
+<a class="" href="https://www.iheart.com/artist/sandersax-33520732/albums/holdat-437271312/">iHeartRadio</a></nav><div class="buy">Buy on <a class="" href="https://music.apple.com/us/album/holdat/6818808817?app=itunes">iTunes</a> or <a class="" href="https://www.amazon.com/dp/B0HLTY6WQZ">Amazon</a></div></section>
+</main><footer><nav aria-label="Follow SanderSax"><a class="" href="https://www.tiktok.com/@sandersax_create" aria-label="SanderSax on TikTok">TikTok</a> <a class="" href="https://www.instagram.com/sandersax_character/" aria-label="SanderSax on Instagram">Instagram</a> <a class="" href="https://www.youtube.com/@sandersax4337" aria-label="SanderSax on YouTube">YouTube</a> <a class="" href="https://open.spotify.com/artist/3oVtU3dTk11pApcAzKdjXL" aria-label="SanderSax on Spotify">Spotify</a></nav><a href="../" class="back">All SanderSax releases</a></footer>
+<script type="x-shader/x-fragment" id="material">
+precision highp float;
+in vec2 uv;
+out vec4 color;
+uniform sampler2D tex0,tex1;
+uniform vec2 size;
+uniform float time,mobile,motion;
+float sat(float v){return clamp(v,0.,1.);}
+uniform sampler2D inscription;
+uniform vec2 carved,lamp;
+uniform vec4 seal;
+uniform float offset,beat,surfaceH;
+vec3 unpackNormal(vec2 v){
+ vec2 n=(v-.5)*2.;
+ return normalize(vec3(n,sqrt(max(.004,1.-dot(n,n)))));
+}
+void main(){
+ vec2 p=uv*vec2(size.x,surfaceH);
+ vec2 screen=vec2(uv.x,(p.y-offset)/size.y);
+ float scale=max(620.,size.x);
+ vec2 st=p/scale*vec2(1.,1.455);
+ vec3 wall=texture(tex0,1.-abs(1.-mod(st,2.))).rgb;
+ vec3 n=unpackNormal(wall.xy);
+ vec2 delta=(lamp-screen)*size/min(size.y,max(size.x,630.));
+ float fall=1./(1.+dot(delta,delta)*7.5);
+ vec3 L=normalize(vec3(delta.x-.27,delta.y-.21,.15));
+ float light=max(0.,dot(n,L));
+ float rim=pow(max(0.,dot(n,normalize(vec3(L.xy,1.2)))),10.);
+
+ float shade=(.096+.40*fall*light+.055*light+.18*rim*fall)*wall.b;
+ vec3 rock=shade*vec3(1.06,.982,.89)+vec3(.009,.008,.006);
+ vec2 coord=(p-seal.xy)/seal.zw+.5;
+ vec4 foil=texture(tex1,coord);
+ float coverage=foil.a*step(0.,coord.y)*step(coord.y,1.)*step(0.,coord.x)*step(coord.x,1.);
+ vec2 shadowUV=coord-L.xy*.037;
+ float block=textureLod(tex1,shadowUV,3.7).a*step(shadowUV.y,1.)*step(0.,shadowUV.y);
+ rock*=1.-.8*block*mix(1.,smoothstep(.12,.32,coord.y),mobile)*step(0.,shadowUV.x)*step(shadowUV.x,1.);
+ vec3 f=unpackNormal(foil.rg);
+ float polish=pow(max(0.,dot(f,normalize(L+vec3(0.,0.,1.)))),18.);
+ float bright=(.31+fall*.53+.075*beat);
+ float ore=clamp(.07+foil.b*.98,0.,1.);
+ vec3 metal=mix(vec3(.17,.075,.018),vec3(1.4,1.01,.45),ore);
+ metal*=bright*(.65+1.12*max(0.,dot(f,L))+.33*max(0.,dot(f,vec3(.32,.29,.8))));
+ metal+=vec3(1.,.92,.68)*polish*bright*1.23;
+ metal+=vec3(.85,.55,.19)*pow(max(0.,1.-f.z),3.)*fall;
+ float dissolve=mix(1.,smoothstep(.13,.32,coord.y),mobile);
+ metal=metal/(1.+.21*metal);
+ vec3 c=mix(rock,metal,coverage*dissolve);
+ c*=1.-.26*length(screen-.5);
+ // Opposing walls of the cut pick up light on different sides as the lamp moves.
+ vec2 plate=p/carved;
+ if(motion>0. && max(plate.x,plate.y)<1.){
+    vec3 mark=texture(inscription,plate).rgb;
+    vec2 axis=L.xy/carved;
+    vec3 dark=texture(inscription,plate+axis*vec2(1.35,1.75)).rgb;
+    vec3 lit=texture(inscription,plate-axis*vec2(1.35,1.75)).rgb;
+    float struck=exp(-delta.y*delta.y*55.-delta.x*delta.x*2.);
+    float chisel=dot(n,L)*.11+(wall.b-.59)*.13;
+    float rimLight=max(0.,lit.r-dark.r);
+    vec3 stone=vec3(.887,.828,.71)*(.91+chisel+.205*fall+.088*rimLight);
+    stone-=vec3(.20,.20,.18)*max(0.,dark.r-lit.r);
+    c*=1.-.77*max(dark.g,dark.r);
+    c+=vec3(.22,.194,.14)*max(lit.r,lit.g)*(.25+.66*fall);
+    c=mix(c,stone,mark.r);
+    float cut=max(0.,lit.g-dark.g);
+    vec3 fill=mix(vec3(.716,.67,.62),vec3(1.,.825,.493),struck);
+    fill+=vec3(.125*cut+.42*chisel-.15*max(0.,dark.g-lit.g));
+    c=mix(c,fill,mark.g);
+    c*=1.-mark.b*.91;
+    c+=vec3(1.,.759,.373)*lit.b*(.14+.61*struck);
+ }
+
+ color=vec4(c,1.);
+}
+</script>
+<script>
+(()=>{
+'use strict';
+const canvas=document.querySelector('canvas');
+const gl=canvas.getContext('webgl2',{alpha:false,depth:false,antialias:false,powerPreference:'low-power'});
+const media=matchMedia('(prefers-reduced-motion: reduce)');
+
+if(!gl){
+ document.body.classList.add('still');
+ document.querySelector('#restart')?.addEventListener('click',()=>{scrollTo({top:0,behavior:'instant'});document.querySelector('.brand').focus()});
+ return
+}
+const textures=["masonry.webp", "gilding.png"],levels=[[66,158,113,113,107,79,147,115,101,133,113,140,90,72,124,23,71,145,102,100,103,123,143,79,227,75,65,70,66,88,56,47,169,113,104,99,73,222,46,41,169,116,106,96,78,168,49,22,183,114,109,126,107,248,93,71,51,35,136,117,101,96,90,56,68,33,238,76,64,63,60,78,47,40,178,109,95,81,55,255],[134,72,180,108,92,80,69,58,45,4,81,215,143,135,104,86,61,46,213,136,135,90,92,141,37,229,137,120,90,72,61,31,214,105,71,51,147,41,98,242,128,128,86,67,54,30,43,17,231,124,99,97,143,157,125,114,73,71,180,127,82,118,153,102,92,75,81,56,191,145,120,101,81,209,43,255,99,95,110,74],[204,64,81,64,81,78,82,87,174,55,124,97,106,99,214,81,79,99,83,55,127,112,105,120,115,115,97,143,97,108,113,211,100,85,87,90,99,83,92,79,82,88,93,78,79,98,89,82,191,55,101,86,111,83,255,68,82,79,77,89,79,79,80,85,90,84,77,83,87,81,88,64,122,106,88,79,85,222,66,79],[165,114,226,193,191,77,216,139,172,33,238,132,128,46,158,113,111,77,204,124,128,108,136,185,160,161,114,255,195,206,106,222,179,170,56,220,131,112,76,149,108,107,69,150,127,137,173,119,164,163,147,121,244,176,169,118,237,173,168,33,240,135,131,41,166,118,107,71,175,120,129,110,133,176,152,152,109,253,196,181],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[32,90,56,138,52,64,240,109,103,77,40,108,87,102,80,91,107,133,187,153,75,87,74,96,72,60,255,88,62,29,47,89,56,83,106,58,113,75,201,157,32,68,77,104,45,126,218,118,95,67,50,85,62,64,46,44,113,73,181,173,29,71,64,113,69,81,241,83,65,29,24,82,80,76,71,57,104,86,199,158],[103,88,188,172,89,36,255,117,186,139,89,107,71,162,201,158,154,173,141,199,144,106,80,136,89,69,68,105,122,82,125,52,59,129,112,162,179,141,207,72,59,51,59,94,125,215,99,47,219,216,129,115,205,167,120,95,117,93,89,77,78,236,164,134,117,205,145,189,118,114,53,125,193,165,162,183,145,136,154,125],[198,150,84,132,148,75,66,210,96,74,197,126,192,138,167,111,142,124,118,105,91,255,106,103,67,37,83,90,138,110,82,53,128,91,53,230,136,84,126,107,182,108,227,144,161,142,127,104,72,213,102,76,102,79,78,89,139,160,94,105,245,170,144,137,198,103,105,151,78,129,92,129,220,154,119,155,76,73,87,83],[137,171,139,132,75,57,234,106,190,127,195,96,89,62,60,128,120,119,59,246,157,126,70,79,39,255,89,83,61,47,152,121,92,92,67,39,204,108,162,69,104,42,214,130,64,118,127,73,78,196,123,89,67,196,55,207,114,67,55,156,97,194,145,130,70,59,205,107,171,120,192,102,90,66,31,136,121,120,59,223],[210,114,115,90,100,21,252,135,87,208,75,216,122,202,149,211,159,148,218,138,165,186,138,176,214,188,167,165,154,132,123,91,82,57,40,72,43,19,17,32,37,12,121,24,59,36,54,13,43,31,83,104,25,19,255,131,21,233,74,105,63,149,201,215,170,147,126,123,106,231,168,146,186,204,171,155,152,129,108,94]];
+const rows=Array.from(document.querySelectorAll('.tracks li'));
+const limit=x=>Math.min(1,Math.max(0,x));
+const cubic=x=>limit(x)**2*(3-2*limit(x));
+let w=1,h=1,phone=false,stopped=media.matches,centers=[],y=scrollY;
+function signal(index,t){
+  const a=levels[index],s=t*10%80,i=s|0;
+  return stopped?0:((a[i]*(1-s+i)+a[(i+1)%80]*(s-i))/255);
+}
+let program;
+const vertex='#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0.,1.);}';
+const fragment='#version 300 es\n'+document.getElementById('material').textContent;
+function compile(kind,src){
+ const shader=gl.createShader(kind);
+ gl.shaderSource(shader,src);gl.compileShader(shader);
+ if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));
+ gl.attachShader(program,shader);
+}
+const locations=new Map;
+function loc(k){
+ if(!locations.has(k))locations.set(k,gl.getUniformLocation(program,k));
+ return locations.get(k)
+}
+const uni=(key,value)=>gl.uniform1f(loc(key),value);
+let frame=0,previous=0,ready=false,measure=true;
+const schedule=()=>{if(ready&&!frame&&!document.hidden)frame=requestAnimationFrame(render)};
+const layout=()=>{measure=true;schedule()};
+function dimensions(){
+ w=document.documentElement.clientWidth;h=innerHeight;phone=w<=760;
+ const ratio=Math.min(devicePixelRatio||1,1.85,Math.sqrt(2550000/(w*h)));
+ canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+ gl.viewport(0,0,canvas.width,canvas.height);
+ centers=rows.map(el=>{const b=el.getBoundingClientRect();return b.top+scrollY+b.height*.5});
+ gl.uniform2f(loc('size'),w,h);uni('mobile',+phone);
+ measure=false;measureScene();
+}
+const title=document.querySelector('h1'),badge=document.querySelector('.seal');
+let mx=.76,my=.44,lx=.77,ly=.41,stamp,lock=-1,hover=-1,focus=-1,manual=-10;
+const age=()=>performance.now()*.001;
+const track=i=>{lock=lock===i?-1:i;rows.forEach((r,j)=>r.querySelector('button').setAttribute('aria-pressed',j===lock));schedule()};
+rows.forEach((row,i)=>{
+ row.querySelector('button').onclick=()=>track(i);
+ row.onpointerenter=e=>{if(e.pointerType==='mouse')hover=i};
+ row.onpointerleave=()=>hover=-1;
+ row.onfocusin=e=>{if(e.target.matches(':focus-visible'))focus=i;schedule()};row.onfocusout=()=>{focus=-1;schedule()};
+});
+addEventListener('pointermove',e=>{
+ if(e.pointerType==='mouse'){mx=e.clientX/w;my=e.clientY/h;manual=age()}
+},{passive:true});
+addEventListener('pointerdown',e=>{
+ if(!e.target.closest('li')){
+  if(lock!==-1)track(lock);
+  mx=e.clientX/w;my=e.clientY/h;manual=age()
+ }
+},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lock>=0)track(lock)});
+// Rasterize only when the type reflows. The visible buttons keep native hit areas,
+// accessible text, keyboard selection, and the static rendering when motion is reduced.
+let lettering;
+function etch(){
+ const list=document.querySelector('.tracks').getBoundingClientRect();
+ const ratio=Math.min(2.6,4096/w,4096/(list.bottom+scrollY+12));
+ const bw=Math.ceil(list.right+12),bh=Math.ceil(list.bottom+scrollY+12);
+ const bitmap=document.createElement('canvas');
+ bitmap.width=Math.ceil(bw*ratio);bitmap.height=Math.ceil(bh*ratio);
+ const ctx=bitmap.getContext('2d');
+ function glyph(el,tone){
+   const box=el.getBoundingClientRect(),f=getComputedStyle(el);
+   ctx.font=f.fontWeight+' '+f.fontSize+' Lineal';
+   ctx.letterSpacing=f.letterSpacing;
+   const m=ctx.measureText(el.textContent);
+   const baseline=box.top+scrollY+(box.height+m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2;
+   ctx.fillStyle=tone;ctx.fillText(el.textContent,box.left,baseline)
+ }
+ ctx.scale(bitmap.width/bw,bitmap.height/bh);
+ ctx.fillStyle='#000';ctx.fillRect(0,0,bw,bh);
+ glyph(title,'#f00');
+ rows.forEach(row=>{
+   glyph(row.querySelector('.t'),'#0f0');
+   const cut=row.querySelector('.cut').getBoundingClientRect();
+   ctx.fillStyle='#00f';ctx.fillRect(cut.x,cut.top+scrollY,cut.width,1.95);
+ });
+ gl.activeTexture(gl.TEXTURE2);
+ lettering=lettering||gl.createTexture();
+ gl.bindTexture(gl.TEXTURE_2D,lettering);
+ for(const dir of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,dir,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bitmap);
+ gl.generateMipmap(gl.TEXTURE_2D);
+ gl.uniform1i(loc('inscription'),2);
+ gl.uniform2f(loc('carved'),bw,bh);
+ document.body.classList.toggle('etched',!stopped)
+}
+canvas.addEventListener('webglcontextlost',()=>{lettering=null;document.body.classList.remove('etched')});
+function measureScene(){
+ if(!stopped){
+   // Anchor cuts to the page itself, so type never lags native scrolling.
+   const full=document.body.offsetHeight;
+   const d=Math.min(devicePixelRatio||1,2,Math.sqrt(4250000/(w*full)),gl.getParameter(gl.MAX_TEXTURE_SIZE)/full);
+   canvas.width=Math.round(w*d);canvas.height=Math.round(full*d);
+   canvas.style.height=full+'px';
+   gl.viewport(0,0,canvas.width,canvas.height);uni('surfaceH',full);
+ }else{canvas.style.height='';uni('surfaceH',h)}
+ etch();
+ const bound=title.getBoundingClientRect().top+scrollY;
+ const b=badge.getBoundingClientRect().top+scrollY;
+ const height=phone?bound*.86:Math.min(.507*w,b*.94);
+ stamp=[w*(phone?.50:.754),height*(phone?.598:.43),height*.947,height];
+}
+const previousLit=rows.map(()=>-1);
+function scene(t,dt){
+ let current=lock>=0?lock:hover>=0?hover:focus;
+ if(current>=0&&(centers[current]<y||centers[current]>y+h))current=-1;
+ let tx=.57+.29*Math.cos(t*.48+y*.003),ty=.4+.28*Math.sin(t*.64+y*.002);
+ if(t-manual<3.7){tx=mx;ty=my}
+ if(current!==-1){tx=phone?.4:.27;ty=(centers[current]-y)/h}
+ if(stopped){lx=.73;ly=.46}
+ else{
+  const a=1-Math.exp(-dt*(current>=0?17:11));
+  lx+=(tx-lx)*a;ly+=(ty-ly)*a
+ }
+ const sc=y;
+ gl.uniform4f(loc('seal'),stamp[0],stamp[1],stamp[2],stamp[3]);
+ gl.uniform2f(loc('lamp'),lx,ly);uni('offset',sc);uni('beat',signal(Math.max(0,current),t));
+ rows.forEach((row,i)=>{
+   const dy=(centers[i]-y-ly*h)/Math.min(h,900);
+   const dx=lx-(phone?.48:.26);
+   const value=Math.round(Math.exp(-57*dy*dy-3*dx*dx)*24);
+   if(previousLit[i]!==value){row.style.setProperty('--lit',value/24);previousLit[i]=value}
+   if(row.hasAttribute('data-on')!==(i===current))row.toggleAttribute('data-on',i===current)
+ })
+}
+function render(now){
+ frame=0;y=Math.max(0,scrollY);
+ if(measure)dimensions();
+ const dt=previous?Math.min(.06,(now-previous)*.001):.016;previous=now;
+ const t=stopped?0:now*.001;
+ if(stopped)y=0;
+ uni('time',t);uni('motion',+!stopped);
+ scene(t,dt);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+ if(!stopped)schedule()
+}
+async function start(){
+ const images=await Promise.all(textures.map(async src=>{const im=new Image();im.src=src;await im.decode();return im}));
+ program=gl.createProgram();locations.clear();
+ compile(gl.VERTEX_SHADER,vertex);compile(gl.FRAGMENT_SHADER,fragment);
+ gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);
+ gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
+ images.forEach((im,i)=>{
+  gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+  gl.generateMipmap(gl.TEXTURE_2D);gl.uniform1i(loc('tex'+i),i)
+ });
+ await document.fonts.ready;
+ ready=true;layout()
+}
+const fallback=e=>{console.error(e);document.body.classList.remove("etched");document.body.classList.add('still');canvas.width=1};
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;cancelAnimationFrame(frame);frame=0});
+canvas.addEventListener('webglcontextrestored',()=>start().catch(fallback));
+media.addEventListener('change',()=>{stopped=media.matches;layout()});
+addEventListener('resize',layout,{passive:true});
+addEventListener('scroll',()=>{if(!stopped)schedule()},{passive:true});
+document.addEventListener('visibilitychange',schedule);
+start().catch(fallback);
+})();
+</script>
+</body>
+</html>

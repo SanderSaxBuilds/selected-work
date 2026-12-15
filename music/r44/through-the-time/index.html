@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120906">
+<title>Through the Time, SanderSax</title>
+<link rel="icon" href="cover.webp">
+<link rel="preload" as="image" href="cover.webp">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/Lineal-Medium.woff2" crossorigin>
+<style>
+@font-face{font-family:Syne;src:url(../fonts/Syne-800-name.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font:400 17px/1.2 Lineal;font-synthesis:none;-webkit-font-smoothing:antialiased}
+body,h1,p{margin:0}
+button,input{font:inherit}
+button{border:0;color:inherit;padding:0;background:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+a,button,nav{display:flex;align-items:center}
+svg{fill:currentColor;flex:none}
+nav a,.sound{min-height:44px;gap:.48em;white-space:nowrap}
+nav a>svg,.sound svg{width:1.07em;height:1.07em}
+.sound path:last-child,.sound.playing path:first-child{display:none}
+.sound.playing path:last-child{display:block}
+.brand{font:800 clamp(23px,2.2vw,42px)/1 Syne;white-space:nowrap;position:relative;min-height:44px;width:max-content}
+.brand{background-image:linear-gradient(107deg,transparent 16%,var(--tint) 28%,#fffcf4 34%,transparent 42%),linear-gradient(177deg,#b6a9a2 1%,#fffef8 33%,#efede9 46%,#a9a29b 54%,#f5e9dc 69%,#fffaf1 90%);background-size:300% 100%,100% 100%;background-position:35% 50%,0 0;background-clip:text;-webkit-background-clip:text;color:transparent;animation:shine 8s ease-in-out infinite}
+.brand:focus-visible{outline-color:#fff}
+@keyframes shine{0%{background-position:72% 0,0 0}66%,100%{background-position:-38% 0,0 0}}
+.social a{width:44px;justify-content:center}
+@media(hover:hover){nav a:hover,.sound:hover{color:var(--hover)}}
+@media(max-width:600px){.brand{font-size:clamp(18px,5.55vw,25px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){.brand{color:LinkText}}
+
+:root{--tint:#f08b60;--hover:#ff8056;background:#110907;color:#fff4e1}
+main{height:262svh}
+.stage{position:sticky;top:0;height:100dvh;min-height:480px;overflow:clip;isolation:isolate;--g:5vw}
+canvas,.curtain{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;z-index:-1}
+.curtain{background:linear-gradient(180deg,rgba(10,4,2,.68),transparent 20%,transparent 62%,rgba(10,4,2,.91) 100%)}
+header,footer{position:absolute;left:var(--g);right:var(--g);display:flex;align-items:center;justify-content:space-between}
+header{top:max(env(safe-area-inset-top),3.5svh);z-index:2}
+header time{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.sound{font-weight:500;font-size:18px}
+.voice{position:absolute;left:calc(var(--g) - .055em);top:46%;transform:translateY(-50%);font-size:min(12.3vw,21svh);line-height:.86;font-weight:500;letter-spacing:-.068em}
+.voice span{display:block}
+.verse{font-weight:400;font-size:min(6.6vw,12svh);letter-spacing:-.055em;line-height:.99;opacity:0;white-space:nowrap}
+footer{bottom:max(5svh,env(safe-area-inset-bottom))}
+.first{gap:clamp(23px,3.4vw,76px);font-size:clamp(19px,1.55vw,28px);font-weight:500}
+.skip{min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;font-size:17px;color:#f7deca}
+.fall{position:relative;gap:15px;min-height:44px}
+.fall i{width:1px;height:46px;background:#f5bd9460;position:relative;overflow:hidden}
+.fall i:before{content:"";position:absolute;inset:0;background:#fff4e1;transform:translateY(-105%);animation:tick 2.3s infinite}
+@keyframes tick{0%{transform:translateY(-105%)}78%,100%{transform:translateY(105%)}}
+:is(.skip,.fall):hover{color:var(--hover)}
+.end-title{position:absolute;top:12svh;font-size:min(5.2vw,8svh);width:100%;text-align:center;line-height:1;letter-spacing:-.055em;opacity:0;font-weight:500}
+#aperture{position:absolute;left:50%;top:22svh;transform:translateX(-50%);width:min(46svh,55vw);aspect-ratio:1}
+#aperture img{display:block;width:100%;height:100%;visibility:hidden}
+#aperture:disabled{cursor:default;pointer-events:none}
+.rest,.social{display:none}
+.landed footer{flex-direction:column;justify-content:center;bottom:auto;top:70svh;gap:1svh}
+.landed .skip,.landed .fall{display:none}
+.landed .first,.landed .rest,.landed .social{display:flex;justify-content:center}
+.landed .first{font-size:clamp(18px,1.55vw,26px)}
+.rest{gap:0 clamp(20px,2vw,48px);flex-wrap:wrap;font-size:clamp(17px,1.24vw,22px)}
+.social{color:#d7bdac}
+.landed .social{margin-top:1.1svh}
+@media(max-width:1050px){.rest{max-width:610px}.landed footer{gap:0}.landed .social{margin-top:0}}
+@media(max-width:760px) and (orientation:portrait){
+ .stage{--g:6vw;min-height:550px}
+ header{top:max(2.5svh,env(safe-area-inset-top))}
+ header time{left:0;transform:none;top:calc(100% + 3svh);font-size:16px}
+ .sound{font-size:16px}
+ .voice{font-size:min(24vw,12.4svh);top:28.5%}
+ .verse{font-size:min(12vw,6.5svh)}
+ .verse span{white-space:normal}
+ footer{bottom:max(4svh,env(safe-area-inset-bottom))}
+ .first{font-size:20px;gap:7vw}
+ .first a:nth-child(n+2){display:none}
+ .skip{font-size:16px}
+ .fall{font-size:15px;gap:9px}
+ .landed header time{left:50%;transform:translateX(-50%);top:100%}
+ .end-title{font-size:min(12.2vw,6.4svh);top:13svh}
+ #aperture{width:min(42svh,86vw);top:22svh}
+ .landed footer{left:2vw;right:2vw;top:calc(24svh + min(42svh,86vw));gap:.65svh}
+ .landed .first{gap:4.5vw;font-size:clamp(14px,4.15vw,19px)}
+ .landed .first a{display:flex;gap:.28em}
+ .landed .first a svg{width:.94em}
+ .rest{display:none;width:100%;font-size:clamp(15px,4.15vw,19px);gap:0 5vw}
+ .landed .rest{display:grid;grid-template-columns:repeat(3,max-content);justify-items:center}
+ .social a{width:50px}
+}
+@media(max-height:740px) and (orientation:portrait){
+ header time{top:100%}
+ #aperture{width:35svh;top:22svh}.landed footer{top:58svh}
+ .end-title{top:14.5svh}
+}
+@media(max-height:620px) and (orientation:landscape){
+ .stage{min-height:0}.brand{font-size:19px}.voice{font-size:18svh}
+ header{top:1svh}header time{left:0;transform:none;top:91%;font-size:14px}.first{gap:3vw;font-size:16px}
+ .fall{display:none}.landed footer{top:56svh}
+ .end-title{top:3svh;font-size:6svh}
+ #aperture{width:42svh;top:12svh}
+ .rest{font-size:15px;gap:0 3vw}.landed nav a{min-height:10svh}
+ .landed .social{margin-top:0}.landed footer{gap:0}.landed .rest{max-width:570px}
+}
+@media(max-width:760px) and (min-height:741px) and (max-height:790px) and (orientation:portrait){
+ #aperture{width:40svh}.landed footer{top:63svh}
+}
+@media(max-width:360px){.brand{font-size:17px}.sound{font-size:14px}.voice{font-size:22vw}.verse{font-size:11vw}}
+@media(min-width:761px) and (max-height:720px) and (min-height:621px){
+ #aperture{width:41svh}.landed footer{top:64svh;gap:0}
+}
+@media(prefers-reduced-motion:reduce){main{height:100dvh}.stage{position:relative}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-spotify" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></symbol><symbol id="i-applemusic" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M23.994 6.124a9.23 9.23 0 00-.24-2.19c-.317-1.31-1.062-2.31-2.18-3.043a5.022 5.022 0 00-1.877-.726 10.496 10.496 0 00-1.564-.15c-.04-.003-.083-.01-.124-.013H5.986c-.152.01-.303.017-.455.026-.747.043-1.49.123-2.193.4-1.336.53-2.3 1.452-2.865 2.78-.192.448-.292.925-.363 1.408-.056.392-.088.785-.1 1.18 0 .032-.007.062-.01.093v12.223c.01.14.017.283.027.424.05.815.154 1.624.497 2.373.65 1.42 1.738 2.353 3.234 2.801.42.127.856.187 1.293.228.555.053 1.11.06 1.667.06h11.03a12.5 12.5 0 001.57-.1c.822-.106 1.596-.35 2.295-.81a5.046 5.046 0 001.88-2.207c.186-.42.293-.87.37-1.324.113-.675.138-1.358.137-2.04-.002-3.8 0-7.595-.003-11.393zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.157-1.07.173-.95.045-1.773-.6-1.943-1.536a1.88 1.88 0 011.038-2.022c.323-.16.67-.25 1.018-.324.378-.082.758-.153 1.134-.24.274-.063.457-.23.51-.516a.904.904 0 00.02-.193c0-1.815 0-3.63-.002-5.443a.725.725 0 00-.026-.185c-.04-.15-.15-.243-.304-.234-.16.01-.318.035-.475.066-.76.15-1.52.303-2.28.456l-2.325.47-1.374.278c-.016.003-.032.01-.048.013-.277.077-.377.203-.39.49-.002.042 0 .086 0 .13-.002 2.602 0 5.204-.003 7.805 0 .42-.047.836-.215 1.227-.278.64-.77 1.04-1.434 1.233-.35.1-.71.16-1.075.172-.96.036-1.755-.6-1.92-1.544-.14-.812.23-1.685 1.154-2.075.357-.15.73-.232 1.108-.31.287-.06.575-.116.86-.177.383-.083.583-.323.6-.714v-.15c0-2.96 0-5.922.002-8.882 0-.123.013-.25.042-.37.07-.285.273-.448.546-.518.255-.066.515-.112.774-.165.733-.15 1.466-.296 2.2-.444l2.27-.46c.67-.134 1.34-.27 2.01-.403.22-.043.442-.088.663-.106.31-.025.523.17.554.482.008.073.012.148.012.223.002 1.91.002 3.822 0 5.732z"/></symbol><symbol id="i-youtubemusic" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228s6.228-2.796 6.228-6.228S15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z"/></symbol><symbol id="i-tiktok" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="i-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol></defs></svg>
+<main>
+<div class="stage">
+<canvas aria-hidden="true"></canvas><div class="curtain"></div>
+<header><a class="brand" href="../" aria-label="SanderSax, all releases">SanderSax</a><time datetime="2026-11-10">10 November 2026</time><audio preload="none" src="preview.mp3"></audio><button class="sound" type="button" aria-label="Play 26 second preview"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2L18 10L4 18Z"/><path d="M3 2H8V18H3ZM12 2H17V18H12Z"/></svg><span>Play preview</span></button></header>
+<h1 class="voice"><span>Through</span> <span>the Time</span></h1>
+<p class="voice verse"><span>When I fell</span> <span>through the time</span></p>
+<p class="voice verse"><span>When no one was</span> <span>online to hear</span></p>
+<div class="end-title" aria-hidden="true">Through the Time</div>
+<button type="button" id="aperture" aria-label="Replay the cover opening" disabled><img src="cover.webp" alt="Through the Time cover, a glowing red arc suspended in warm grey"></button>
+<footer>
+<nav class="first" aria-label="Listen to Through the Time"><a href="https://open.spotify.com/track/4kVSIxD4mIpnvCgwb3W6b7" aria-label="Listen to Through the Time on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-spotify"/></svg>Spotify</a><a href="https://music.apple.com/us/album/through-the-time-single/6832796902?i=6832796903" aria-label="Listen to Through the Time on Apple Music"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-applemusic"/></svg>Apple Music</a><a href="https://music.youtube.com/watch?v=GsMAkdeTM40" aria-label="Listen to Through the Time on YouTube Music"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-youtubemusic"/></svg>YouTube Music</a><button class="skip" type="button">All services</button></nav>
+<button type="button" class="fall" aria-label="Scroll down through the song">Scroll<i></i></button>
+<nav class="rest" aria-label="More services"><a href="https://www.youtube.com/watch?v=GsMAkdeTM40" aria-label="Watch Through the Time on YouTube">YouTube</a><a href="https://music.amazon.com/albums/B0HR4KGCFR?trackAsin=B0HR4CBQT5" aria-label="Listen to Through the Time on Amazon Music">Amazon Music</a><a href="https://tidal.com/track/577495867" aria-label="Listen to Through the Time on TIDAL">TIDAL</a><a href="https://www.deezer.com/track/4403829861" aria-label="Listen to Through the Time on Deezer">Deezer</a><a href="https://soundcloud.com/user-785950860/through-the-time" aria-label="Listen to Through the Time on SoundCloud">SoundCloud</a><a href="https://play.anghami.com/song/1312844052" aria-label="Listen to Through the Time on Anghami">Anghami</a><a href="https://www.boomplay.com/songs/EQt6QRGT-81D1OIZQU5NzMjL" aria-label="Listen to Through the Time on Boomplay">Boomplay</a><a href="https://music.apple.com/us/album/through-the-time-single/6832796902?i=6832796903&amp;app=itunes" aria-label="Buy Through the Time on iTunes">iTunes</a><a href="https://www.amazon.com/dp/B0HR4CBQT5" aria-label="Buy Through the Time on Amazon">Amazon</a></nav>
+<nav class="social" aria-label="Follow SanderSax"><a href="https://www.tiktok.com/@sandersax_create" aria-label="SanderSax on TikTok"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tiktok"/></svg></a><a href="https://www.instagram.com/sandersax_character/" aria-label="SanderSax on Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-instagram"/></svg></a><a href="https://www.youtube.com/@sandersax4337" aria-label="SanderSax on YouTube"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-youtube"/></svg></a><a href="https://open.spotify.com/artist/3oVtU3dTk11pApcAzKdjXL" aria-label="SanderSax on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-spotify"/></svg></a></nav>
+</footer>
+</div>
+</main>
+<script>
+const audio = document.querySelector('audio')
+const sound = document.querySelector('.sound')
+function playback(label, active) {
+  sound.classList.toggle('playing', active)
+  sound.querySelector('span').textContent = label
+  sound.setAttribute('aria-label', active ? 'Pause preview' : 'Play 26 second preview')
+}
+sound.addEventListener('click', () => {
+  if (!audio.paused) return audio.pause()
+  audio.play().catch(() => playback('Retry preview', false))
+})
+audio.addEventListener('play', () => playback('Pause preview', true))
+audio.addEventListener('pause', () => playback(audio.ended ? 'Play preview' : 'Resume', false))
+audio.addEventListener('ended', () => playback('Play preview', false))
+window.addEventListener('pagehide', () => audio.pause())
+
+</script>
+<script src="fall.js"></script>
+</body>
+</html>
