@@ -1,0 +1,106 @@
+:root{
+  --paper:#f8f4e9;
+  --black:#191813;
+  --rim:#9b151d;
+  --green:#13442c;
+  --line:#a9a596;
+  --pad:3.15vw;
+  --size:clamp(24px,2.55vw,50px);
+  --tint:#9ade99bf;
+}
+*{box-sizing:border-box}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--black);
+  font:500 18px/1.15 Lineal;
+  font-synthesis:none;-webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--green);color:var(--paper)}
+a{color:inherit;touch-action:manipulation;text-decoration:none}
+a:focus-visible{outline:2px solid var(--rim);outline-offset:-2px}
+.hero{display:grid;grid-template-columns:55% 45%;align-items:stretch;min-height:100vh;min-height:100svh}
+.exam{
+  background:#ad7065 url(exposure.webp) center/cover;
+  position:relative;min-height:100vh;min-height:100svh;
+  overflow:hidden;isolation:isolate;
+}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.exam:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(174deg,rgba(18,8,3,.93),rgba(28,13,4,.64) 10%,transparent 27%);
+  pointer-events:none
+}
+.logo{position:absolute;z-index:2;top:max(2.7svh,env(safe-area-inset-top));left:var(--pad)}
+.logo:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+.gauge{position:absolute;top:53%;left:0;right:0;height:1px;background:var(--rim)}
+.chart{min-width:0}
+.meta,.access{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-inline:var(--pad);
+}
+.meta{
+  padding-top:max(2svh,env(safe-area-inset-top));
+  border-bottom:1px solid var(--black);min-height:74px;
+  color:var(--green);font-size:clamp(16px,1.31vw,28px);
+}
+.meta a,.access a,.back{
+  display:flex;align-items:center;min-height:44px;
+  text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px
+}
+.meta time{margin-right:auto}
+.meta span{margin-left:1.3em}
+h1{
+  margin:3.1vw var(--pad) 2.3vw;
+  color:var(--rim);font-size:6.3vw;letter-spacing:-.04em;line-height:.94;
+  font-weight:500
+}
+h1 span{display:block;white-space:nowrap}
+.access{font-size:clamp(20px,1.8vw,36px);letter-spacing:-.02em}
+.access a{min-height:52px}
+.spotify svg{width:1em;height:1em;fill:currentColor;margin-right:.35em}
+#tracks{margin:0;padding:0;list-style:none;scroll-margin-top:10svh}
+/* The chart stays a chart, one quiet ruled line per track. */
+#tracks{margin-top:2.4vw;border-block:2px solid var(--black)}
+#tracks a{
+  display:grid;align-items:stretch;
+  grid-template-columns:calc(var(--pad) + 2.4em) 1fr calc(var(--pad) + 3em);
+  font-size:16px;line-height:1.2;
+  min-height:38px;
+}
+#tracks li+li{border-top:1px solid var(--line)}
+#tracks span{display:flex;align-items:center}
+.n,.d{font-size:14px;font-weight:400;font-variant-numeric:tabular-nums}
+.n{padding-left:var(--pad);border-right:1px solid var(--line);color:var(--rim)}
+.t{padding:0 .9em;letter-spacing:-.01em;transition:color .35s ease}
+.d{color:var(--green);justify-content:end;padding-right:var(--pad);border-left:1px solid var(--line)}
+#tracks{margin-bottom:3.2vw}
+.listen{--l-bg:#f8f4e9;--l-ink:#191813;--l-dim:#5f5b4e;--l-mark:#9b151d;--l-rule:#bcb8a9;--l-hover:#13442c;border-top:2px solid var(--black)}
+.listen .rec img{background:#ad7065}
+@media(hover:hover) and (pointer:fine){
+ .chart a:hover{color:var(--rim)}
+ #tracks a:hover .t{color:var(--green);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+}
+@media(max-width:1050px) and (min-width:801px){
+ main{grid-template-columns:49% 51%}
+ h1{font-size:7.15vw}
+}
+@media(max-width:800px){
+ :root{--pad:5vw;--size:clamp(19px,5.4vw,29px);--exam:clamp(170px,37svh,80vw)}
+ .hero{display:block;min-height:0}
+ .exam{height:var(--exam);min-height:0}
+ .logo{top:max(1.5svh,env(safe-area-inset-top))}
+ .exam:after{background:linear-gradient(175deg,rgba(19,5,3,.96),rgba(19,5,3,.7) 16%,transparent 35%)}
+ .meta{padding:2px 0;min-height:50px;font-size:16px}
+ h1{font-size:14.5vw;line-height:.94;margin-block:6vw 4vw}
+ .access{font-size:21px}
+ .access a{min-height:46px}
+ #tracks{margin-top:5vw;margin-bottom:9vw}
+ #tracks a{font-size:15px;min-height:40px;grid-template-columns:calc(var(--pad) + 2.2em) 1fr calc(var(--pad) + 2.8em)}
+ .n,.d{font-size:13px}
+ .t{padding:0 .7em}
+}
+@media(max-height:510px) and (max-width:800px){
+ :root{--exam:38svh}
+ .logo{top:1px;--size:19px}
+ h1{font-size:clamp(38px,9vw,60px)}
+}

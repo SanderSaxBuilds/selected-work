@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0806">
+<title>Magic Worn Off, SanderSax</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="../fonts/Syne-800-name.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Lineal-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="heights.webp" as="image">
+<link rel="preload" href="edge.webp" as="image">
+<link rel="stylesheet" href="../shared/listen.css">
+<style>
+@font-face{font-family:Syne;src:url(../fonts/Syne-800-name.woff2) format('woff2');font-weight:800;font-display:block}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{--paper:#fff4e9;--base:#0c0805;--tint:#f7893b;--dim:#c9b4a2}
+*{box-sizing:border-box}
+html{font-family:Lineal;font-size:18px;-webkit-text-size-adjust:100%;font-synthesis:none;background:var(--base)}
+body,h1,ol{margin:0;padding:0}
+body{isolation:isolate;color:var(--paper);background:var(--base);-webkit-font-smoothing:antialiased}
+a,button{border:0;background:none;padding:0;color:inherit;font:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+ol{list-style:none}
+/* The picture sits in the first screen and scrolls away with it. */
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2;display:block;background:var(--base)}
+.still canvas{background:url(still.webp) center top/cover no-repeat}
+@media(max-width:760px){.still canvas{background-image:url(still-phone.webp)}}
+.brand{display:inline-flex;align-items:center;min-height:44px;line-height:1.08;white-space:nowrap;font:800 clamp(24px,2.32vw,46px)/1.08 Syne;letter-spacing:-.025em;
+background:linear-gradient(106deg,transparent 35%,var(--tint) 47%,#fff 51%,transparent 61%) 100% 50%/310% 100%,
+linear-gradient(177deg,#aaa8a5 4%,#fff9eb 35%,#dcd9d8 45%,#8b8077 51%,#efe7db 67%,#fff 76%,#a6a3a0 92%) center/100% 1.1em no-repeat;background-clip:text;-webkit-background-clip:text;color:transparent;animation:polish 8s ease-in-out infinite alternate}
+.brand:focus-visible{outline-color:var(--paper)}
+@keyframes polish{0%,9%{background-position:100% 50%,center}86%,100%{background-position:0 50%,center}}
+time{white-space:nowrap;font-size:clamp(16px,1.35vw,24px)}
+header{position:relative;isolation:isolate;overflow:clip;height:100svh;min-height:49vw;display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto 1fr;align-items:center;padding:3.6svh 4.6vw 0}
+.brand{grid-column:2;grid-row:1}
+time{grid-column:1;grid-row:1}
+.play{grid-column:3;grid-row:1;justify-self:end;display:inline-flex;align-items:center;gap:.44em;min-height:44px;font-size:clamp(19px,1.5vw,30px);letter-spacing:-.02em}
+.play svg{width:1em;height:1em;fill:currentColor;flex:none}
+h1{position:relative;grid-column:1/-1;align-self:start;margin:5.8svh auto 0;width:100%;max-width:174svh;font-weight:400}
+h1 svg{display:block;overflow:visible;width:100%}
+h1 text{font-size:181px;letter-spacing:-.042em;fill:currentColor}
+.small{display:none}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;z-index:-1;pointer-events:none;background:linear-gradient(rgba(12,8,5,0),var(--base))}
+.descent{display:grid;justify-items:center;padding:clamp(36px,6vw,80px) 5vw clamp(56px,8vw,110px)}
+.list{width:min(560px,100%)}
+.tracks{font-size:16px;line-height:1.2;text-shadow:0 1px 3px #0c0805,0 0 14px rgba(12,8,5,.7)}
+.tracks a{display:grid;grid-template-columns:2.3em minmax(0,1fr) auto;align-items:center;min-height:38px;border-top:1px solid rgba(255,232,210,.16)}
+.tracks li:last-child a{border-bottom:1px solid rgba(255,232,210,.16)}
+.tracks .n,.tracks .d{color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums}
+.tracks .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:1em}
+.tracks small{font-size:13px;color:var(--dim);margin-left:.45em}
+@media(hover:hover) and (pointer:fine){
+ .play:hover{color:#fba66d}
+ .tracks a:hover .t{color:#fba66d}
+}
+.listen{--l-bg:#0c0805;--l-ink:#fff4e9;--l-dim:#cdb8a6;--l-mark:#f7893b;--l-rule:rgba(255,232,210,.16);--l-hover:#fba66d}
+@media(max-width:760px){
+ html{font-size:17px}
+ header{padding-top:2.7svh;position:relative;display:flex;flex-direction:column;align-items:center;height:100svh;min-height:540px}
+ .brand{font-size:clamp(23px,7.2vw,38px)}
+ time{order:1;margin-top:.1em;font-size:15px}
+ h1{order:2;margin-top:5svh}
+ h1 svg{display:none}
+ .small{display:block;font-size:min(22.35vw,11.8svh);letter-spacing:-.043em;text-align:center;line-height:.86}
+ .play{order:3;font-size:18px;margin-top:3svh;justify-self:auto}
+ .tracks{font-size:15px}
+ .tracks a{min-height:40px;grid-template-columns:2.1em minmax(0,1fr) auto}
+ .tracks .n,.tracks .d{font-size:13px}
+ .tracks small{font-size:12px}
+}
+@media(max-height:650px){h1{margin-top:3svh}.play{margin-top:1svh}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+<header><canvas aria-hidden="true"></canvas><a class="brand" href="../" aria-label="SanderSax, all releases">SanderSax</a><time datetime="2026-08-19">19 August 2026</time><a class="play" href="https://open.spotify.com/album/4IwwIPMjJl3AbnciSO1MGJ" aria-label="Listen to Magic Worn Off on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-spotify"/></svg>Spotify</a>
+<h1><svg viewBox="0 0 1300 260" role="img" aria-label="Magic Worn Off"><defs><path id="arc" d="M8 207 Q650 -9 1292 207"/></defs><text><textPath href="#arc" startOffset="50%" text-anchor="middle">Magic Worn Off</textPath></text></svg><span class="small" aria-hidden="true">Magic<br>Worn Off</span></h1>
+</header>
+<section class="descent" aria-label="Tracks">
+<div class="list">
+<ol class="tracks" aria-label="Tracks on Spotify">
+<li><a href="https://open.spotify.com/track/33XbpW52Yna9BxEwTX4y1s"><span class="n">01</span><span class="t">Cannot Live Without It</span><span class="d">3:14</span></a></li>
+<li><a href="https://open.spotify.com/track/6Abw1tqCbiD0uzOptkS0nY"><span class="n">02</span><span class="t">There&#x27;s Always Somebody<small>feat. Iakovlev</small></span><span class="d">2:45</span></a></li>
+<li><a href="https://open.spotify.com/track/3Zs8WuR7EXkVRhphLqegFK"><span class="n">03</span><span class="t">Same MFs<small>feat. Iakovlev</small></span><span class="d">2:36</span></a></li>
+<li><a href="https://open.spotify.com/track/4gxS5plCuWqeSaSt971rvH"><span class="n">04</span><span class="t">At What Cost?</span><span class="d">3:32</span></a></li>
+<li><a href="https://open.spotify.com/track/1uqp0gtPI0SUk5Tq5qxyQN"><span class="n">05</span><span class="t">A Dark Night</span><span class="d">4:07</span></a></li>
+<li><a href="https://open.spotify.com/track/1fLaRPxFxE4M2m3x1mA0pj"><span class="n">06</span><span class="t">Reaching Zen<small>feat. Iakovlev</small></span><span class="d">2:41</span></a></li>
+<li><a href="https://open.spotify.com/track/429aZ4OVHMRfZGQXpuV7o7"><span class="n">07</span><span class="t">All Over the Floor</span><span class="d">2:39</span></a></li>
+<li><a href="https://open.spotify.com/track/5dF4RtZNBqxFHr6fn2fbM7"><span class="n">08</span><span class="t">Twice</span><span class="d">3:40</span></a></li>
+<li><a href="https://open.spotify.com/track/0k3sy84dsh9UrqQ8zQ3aCo"><span class="n">09</span><span class="t">Ball Out<small>feat. Iakovlev</small></span><span class="d">2:12</span></a></li>
+<li><a href="https://open.spotify.com/track/7HfEthiXQbcwBePpOEsEHA"><span class="n">10</span><span class="t">Restart It<small>feat. Iakovlev</small></span><span class="d">2:31</span></a></li>
+</ol>
+</div>
+</section>
+<section class="listen" id="listen" aria-label="Listen to Magic Worn Off">
+ <div class="in">
+  <div class="top">
+   <div class="rec"><img src="cover-300.jpg" alt="" width="64" height="64"><div><b>Magic Worn Off</b><span>SanderSax, 19 August 2026</span></div></div>
+   <a class="lead" href="https://open.spotify.com/album/4IwwIPMjJl3AbnciSO1MGJ" aria-label="Listen to Magic Worn Off on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-spotify"/></svg><span>Spotify</span></a>
+  </div>
+  <ul class="ways">
+   <li><a href="https://music.apple.com/us/album/magic-worn-off/6803359096" aria-label="Listen to Magic Worn Off on Apple Music"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-applemusic"/></svg><span>Apple Music</span></a></li>
+   <li><a href="https://music.youtube.com/playlist?list=OLAK5uy_kVZnxH8pjvafK2p9yYI2YmKHmbNjtYFRY" aria-label="Listen to Magic Worn Off on YouTube Music"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-youtubemusic"/></svg><span>YouTube Music</span></a></li>
+   <li><a href="https://www.youtube.com/playlist?list=OLAK5uy_kVZnxH8pjvafK2p9yYI2YmKHmbNjtYFRY" aria-label="Listen to Magic Worn Off on YouTube"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-youtube"/></svg><span>YouTube</span></a></li>
+   <li><a href="https://music.amazon.com/albums/B0HFV9XV93" aria-label="Listen to Magic Worn Off on Amazon Music"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-amazon"/></svg><span>Amazon Music</span></a></li>
+   <li><a href="https://tidal.com/album/553936568" aria-label="Listen to Magic Worn Off on TIDAL"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-tidal"/></svg><span>TIDAL</span></a></li>
+   <li><a href="https://www.deezer.com/album/1058474222" aria-label="Listen to Magic Worn Off on Deezer"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-deezer"/></svg><span>Deezer</span></a></li>
+   <li><a href="https://soundcloud.com/user-785950860/sets/magic-worn-off" aria-label="Listen to Magic Worn Off on SoundCloud"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-soundcloud"/></svg><span>SoundCloud</span></a></li>
+   <li><a href="https://www.boomplay.com/albums/EQW85ezINbIYIeGEV9_S4Pew" aria-label="Listen to Magic Worn Off on Boomplay"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-note"/></svg><span>Boomplay</span></a></li>
+   <li><a href="https://www.iheart.com/artist/sandersax-33520732/albums/magic-worn-off-426128098/" aria-label="Listen to Magic Worn Off on iHeartRadio"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-note"/></svg><span>iHeartRadio</span></a></li>
+  </ul>
+  <p class="buy">Buy on <a href="https://music.apple.com/us/album/magic-worn-off/6803359096?app=itunes">iTunes</a> or <a href="https://www.amazon.com/dp/B0HFV9XV93">Amazon</a></p>
+  <div class="foot">
+   <ul class="follow">
+    <li><a href="https://www.tiktok.com/@sandersax_create" aria-label="SanderSax on TikTok"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-tiktok"/></svg><span>TikTok</span></a></li>
+    <li><a href="https://www.instagram.com/sandersax_character/" aria-label="SanderSax on Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-instagram"/></svg><span>Instagram</span></a></li>
+    <li><a href="https://www.youtube.com/@sandersax4337" aria-label="SanderSax on YouTube"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-youtube"/></svg><span>YouTube</span></a></li>
+    <li><a href="https://open.spotify.com/artist/3oVtU3dTk11pApcAzKdjXL" aria-label="SanderSax on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-spotify"/></svg><span>Spotify</span></a></li>
+   </ul>
+   <a class="all" href="../">All SanderSax releases</a>
+  </div>
+ </div>
+</section>
+</main>
+<script type="x-shader/x-fragment" id="material">
+precision highp float;
+in vec2 uv;
+out vec4 color;
+uniform sampler2D tex0,tex1;
+uniform vec2 size;
+uniform float time,mobile,motion,fall,progress,tint,past,sway;
+const float pi=3.14159265;
+float sat(float v){return clamp(v,0.,1.);}
+vec3 ink(float v){
+ vec3 c=mix(vec3(.026,.017,.014),vec3(.75,.226,.047),smoothstep(.009,.48,v));
+ return mix(c,vec3(1.23,1.02,.75),smoothstep(.38,.96,v));
+}
+void main(){
+ float f=fall;
+ float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;
+ float shiver=(.45+.45*sin(time*1.5+uv.y*6.))*tint;
+ float horizon=mix(.416,.574,mobile);
+ float tall=size.y/size.x;
+ float wheel=smoothstep(0.,.58,progress);
+ vec2 q=uv-vec2(.50+.032*sway,.5+.042*cos(progress*4.1));
+ q.x/=tall;
+ float radius=length(q);
+ // The distant ridge first tips up, then folds around the edge of the descent.
+ float cx=uv.x-.5;
+ float curve=4.*cx*cx*(.145-.39*f);
+ vec2 view=vec2(cx*mix(1.,.63,mobile)+.5+.023*sway,.334+(uv.y-horizon-curve+.39*f)*1.34);
+ vec2 st=view;
+ if(wheel>0.){
+  float a=atan(q.y,q.x)+progress*1.1;
+  float edgeAngle=abs(mod(a+pi,2.*pi)-pi)/pi;
+  st=mix(view,vec2(edgeAngle*1.24+.04*progress,radius*(1.55-.36*progress)+progress*1.5),wheel);
+ }
+ vec2 map=1.-abs(1.-mod(st,2.));
+ float dg=texture(tex0,map).g;
+ float shift=(.0018+.003*shiver)*motion*tint;
+ vec2 pos=map+vec2((dg-.3)*sway*.026,dg*progress*.055);
+ vec3 A=texture(tex0,pos).rgb;
+ float far=A.r,burn=A.g,fog=A.b;
+ vec3 city=ink(sat(far*1.06+.24*burn))*(.93+shiver*.25);
+ if(shift>.0003){
+  vec3 B=texture(tex0,pos+vec2(shift*3.,shift)).rgb;
+  city+=vec3(.48,.08,.016)*max(0.,B.r-far)*(.49+shiver);
+  city+=vec3(.11,.25,.16)*max(0.,B.g-burn)*shiver;
+ }
+ float edge=smoothstep(.13,.24,view.y)*(1.-smoothstep(.63,.95,view.y));
+ float band=exp(-abs(view.y-.348)*8.);
+ float run=sin(cx*5.1+time*.35)*.05;
+ float air=mix(edge,smoothstep(.11,.65,radius),wheel);
+ vec3 sky=vec3(.026,.017,.013)+vec3(.38,.17,.079)*(fog+grain*.052);
+ sky+=vec3(.67,.14,.013)*band*(.67+run+.16*shiver)*(.64+fog);
+ vec3 world=mix(sky,city+sky*.38,sat(air*1.46));
+ if(wheel>0.){
+  vec3 echo=texture(tex0,1.-map).rgb;
+  world+=wheel*(.3+.7*progress)*ink(echo.r+.2*echo.g);
+ }
+ world*=mix(1.,smoothstep(.095,.62,radius)*.58+.085,f);
+ world+=vec3(.45,.12,.014)*band*(1.-f)*(.3+fog*.7);
+ world+=grain*.029;
+ world*=1.-.36*past;
+ world*=1.-.46*smoothstep(.22,.55,f)*(1.-smoothstep(.13,.49,abs(cx)));
+ // Near stone and shoes move as a single solid surface with a different vanishing point.
+ float height=mix(min(.652,.749*tall+.13),.462,mobile);
+ float top=mix(.44,.562,mobile)+f*.596;
+ float scale=mix(.975,1.37,f);
+ vec2 ledge=vec2(cx*.568/(tall*height*scale)+.515+.043*sway,(uv.y-top)/(height*scale));
+ ledge.y-=.27*(ledge.x-.49)*(ledge.x-.49);
+ if(ledge.y>-.05&&ledge.y<1.){
+  vec2 uvNear=vec2(.5+.5*sin(clamp((ledge.x-.5)*2.,-1.5,1.5)),clamp(ledge.y,0.,1.));
+  vec4 m=texture(tex1,uvNear);
+  float silhouette=m.a*step(0.,ledge.y)*(1.-smoothstep(.1,.61,f)*.94);
+  float shade=sat((m.r-.034)*1.05+(m.g-.5)*.31);
+  vec3 surface=ink(shade*.94)+.097*grain;
+  float tide=.5+.5*sin(m.r*18.+time*1.34+6.*uv.x+5.1*uv.y+1.12*sin(time*.89+uv.x*4.));
+  surface+=vec3(.78,.25,.033)*m.b*(.48+tide*.26);
+  surface+=vec3(.18,.095,.015)*tide*shiver*shade;
+  vec3 fringe=vec3(0.);
+  float fr=tint*(1.-f);
+  if(fr>.002&&shift>.0003){
+   // Misregistered orange and mineral-green edges peel off first.
+   vec4 hot=texture(tex1,uvNear+vec2(3.*shift,shift));
+   vec4 cold=texture(tex1,uvNear-vec2(1.9*shift,1.6*shift));
+   surface+=vec3(.50,.105,.024)*(hot.r-shade)*tint;
+   fringe=fr*(vec3(.85,.19,.01)*max(0.,hot.a-m.a)+vec3(.16,.36,.22)*max(0.,cold.a-m.a));
+  }
+  surface*=1.-smoothstep(.42,1.42,abs(ledge.x-.49)*2.)*.9;
+  world=mix(world,surface,silhouette)+fringe;
+ }
+ world*=1.-.72*dot(uv-.5,uv-.5);
+ float silver=dot(world,vec3(.32,.52,.16));
+ color=vec4(mix(vec3(silver),world,tint),1.);
+}
+</script>
+<script>
+(()=>{
+'use strict';
+const canvas=document.querySelector('canvas');
+const gl=canvas.getContext('webgl2',{alpha:false,depth:false,antialias:false,powerPreference:'low-power'});
+const media=matchMedia('(prefers-reduced-motion: reduce)');
+const header=document.querySelector('header');
+if(!gl){document.body.classList.add('still');return}
+const limit=x=>Math.min(1,Math.max(0,x));
+const cubic=x=>limit(x)**2*(3-2*limit(x));
+let stopped=media.matches,program,frame=0,previous=0,ready=false,inView=true,w=1,h=1,p=-1,drawn=-1;
+const vertex='#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0.,1.);}';
+const fragment='#version 300 es\n'+document.getElementById('material').textContent;
+const locations=new Map;
+const loc=k=>{if(!locations.has(k))locations.set(k,gl.getUniformLocation(program,k));return locations.get(k)};
+const uni=(k,v)=>gl.uniform1f(loc(k),v);
+function compile(kind,src){
+ const s=gl.createShader(kind);gl.shaderSource(s,src);gl.compileShader(s);
+ if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+ gl.attachShader(program,s);
+}
+const schedule=()=>{if(ready&&inView&&!frame&&!document.hidden)frame=requestAnimationFrame(render)};
+function dimensions(){
+ w=header.clientWidth;h=header.clientHeight;
+ // About 0.65 million pixels at most. The art is grainy and soft, CSS upscaling is invisible.
+ const ratio=Math.min(devicePixelRatio||1,1.5,Math.sqrt(650000/(w*h)));
+ canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+ gl.viewport(0,0,canvas.width,canvas.height);
+ gl.uniform2f(loc('size'),w,h);uni('mobile',+(w<=760));uni('motion',+!stopped);
+ uni('progress',0);uni('past',0);uni('sway',0);
+ drawn=-1;
+}
+// One effect: the ledge drops away under the shoes as the first screen scrolls.
+function scene(q){
+ // The fall stops at the edge, the city below stays lit.
+ const fall=.5*cubic(q/.7);
+ uni('fall',fall);
+ uni('tint',1-.1*fall);
+ uni('time',2+3*q);
+}
+function render(now){
+ frame=0;
+ const dt=previous?Math.min(.1,(now-previous)/1000):.016;
+ const goal=stopped?.35:limit(scrollY/Math.max(1,h));
+ // Wheel steps glide: exponential approach, 0.1 s time constant.
+ if(p<0||stopped)p=goal;else p+=(goal-p)*(1-Math.exp(-dt/.1));
+ if(Math.abs(goal-p)<.0004)p=goal;
+ if(p!==drawn){scene(p);gl.drawArrays(gl.TRIANGLES,0,3);drawn=p}
+ if(p!==goal){previous=now;schedule()}else previous=0;
+}
+addEventListener('scroll',schedule,{passive:true});
+document.addEventListener('visibilitychange',()=>{previous=0;schedule()});
+media.addEventListener('change',()=>{stopped=media.matches;if(ready){dimensions();p=-1;schedule()}});
+new ResizeObserver(()=>{if(ready){dimensions();schedule()}}).observe(header);
+new IntersectionObserver(e=>{inView=e[0].isIntersecting;if(inView){p=-1;schedule()}}).observe(header);
+const fallback=e=>{console.error(e);document.body.classList.add('still');canvas.width=1};
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;cancelAnimationFrame(frame);frame=0});
+canvas.addEventListener('webglcontextrestored',()=>start().catch(fallback));
+async function start(){
+ const images=await Promise.all(['heights.webp','edge.webp'].map(async src=>{const im=new Image();im.src=src;await im.decode();return im}));
+ program=gl.createProgram();locations.clear();
+ compile(gl.VERTEX_SHADER,vertex);compile(gl.FRAGMENT_SHADER,fragment);
+ gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);
+ gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
+ images.forEach((im,i)=>{
+  gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_NEAREST);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+  gl.generateMipmap(gl.TEXTURE_2D);gl.uniform1i(loc('tex'+i),i);
+ });
+ dimensions();p=-1;render(performance.now());
+ ready=true;
+}
+start().catch(fallback);
+})();
+</script>
+</body>
+</html>

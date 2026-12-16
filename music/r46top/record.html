@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SanderSax</title>
+<style>
+@font-face{font-family:"Syne";src:url("../r29/fonts/Syne-800-name.woff2") format("woff2");font-weight:800;font-display:block}
+@font-face{font-family:"Lineal";src:url("../fonts/lineal/Lineal-Regular.woff2") format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Lineal";src:url("../fonts/lineal/Lineal-Medium.woff2") format("woff2");font-weight:500;font-display:block}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0d0b0b;color:#f6eee2;font-family:Lineal,sans-serif;-webkit-font-smoothing:antialiased}
+.hero{position:relative;height:100svh;min-height:520px;overflow:hidden}
+#fx{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,8,7,.45),rgba(10,8,7,0) 22%,rgba(10,8,7,0) 52%,rgba(10,8,7,.72))}
+.logo{position:absolute;z-index:2;left:clamp(16px,3vw,44px);top:clamp(14px,2.4vw,30px);font-family:Syne;font-weight:800;font-size:clamp(22px,2.2vw,32px);line-height:1;text-decoration:none;
+ background:linear-gradient(102deg,#f5efe6 0%,#e8b376 26%,#e45838 48%,#f6f1e8 70%,#9bb0a3 90%,#f5efe6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px rgba(10,8,7,.7))}
+.cap{position:absolute;z-index:2;left:clamp(16px,3vw,44px);right:clamp(16px,3vw,44px);bottom:clamp(22px,4vw,56px)}
+h1{margin:0;font-weight:500;font-size:clamp(44px,7.4vw,120px);line-height:.95;letter-spacing:-.025em;max-width:14ch;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.meta{display:flex;align-items:center;gap:22px;margin-top:18px;font-size:clamp(15px,1.25vw,18px);color:#e6dccd}
+.meta a{color:#f6eee2;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.next{height:40svh;background:#14100e}
+</style>
+</head>
+<body>
+<section class="hero"><canvas id="fx" aria-hidden="true"></canvas><a class="logo" href="../">SanderSax</a>
+<div class="cap"><h1 id="t"></h1><div class="meta"><span id="d"></span><a href="#">Spotify</a></div></div></section>
+<div class="next"></div>
+<script>
+(()=>{const Q=new URLSearchParams(location.search),S=Q.get('s')||'through-the-time',MODE=+Q.get('t')||2,AT=Q.has('at')?+Q.get('at'):null,PF=Q.has('p')?+Q.get('p'):null;
+const R={'through-the-time':['Through the Time','10 November 2026',.44],'breadcrumbs':['Breadcrumbs','30 October 2026',.62,.5,1.9],'on-sound':['On Sound','29 October 2026',.56],'fantasy':['Fantasy','14 October 2026',.36],'my-dose':['My Dose','9 October 2026',.5],'panned-out':['Panned Out','5 October 2026',.52],'holdat':['HOLDAT!','2 October 2026',.5,.76,1.4],'red-sun-bushehir':['Red Sun: Bushehir','20 August 2026',.47],'magic-worn-off':['Magic Worn Off','19 August 2026',.5,.5,1.6],'full-extension':['FULL EXTENSION','23 February 2026',.5],'face':['i look. at YOUR! FACE! and i FUCKING! feel nothing.','6 January 2026',.42]}[S];
+document.getElementById('t').textContent=R[0];document.getElementById('d').textContent=R[1];document.title=R[0]+', SanderSax';
+if(S==='face')document.getElementById('t').style.fontSize='clamp(34px,4.6vw,76px)';
+const cv=document.getElementById('fx'),gl=cv.getContext('webgl',{antialias:false,preserveDrawingBuffer:AT!==null});
+const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+const HEAD=`precision mediump float;varying vec2 v;uniform sampler2D A;uniform float P,T,AS,FY,IA,FX,EX;
+vec2 cov(vec2 u){/* cover-fit the square record into the screen, FY = where the record's eye sits */
+ if(AS>IA)return vec2(u.x,FY+(u.y-.5)*IA/AS);float hw=.5*AS/IA;return vec2(clamp(FX,hw,1.-hw)+(u.x-.5)*AS/IA,u.y);}
+vec3 c(vec2 u){return texture2D(A,clamp(cov(u),.001,.999)).rgb;}
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+`;
+const MAIN={
+/* slit scan: a scan line crosses the record as you scroll, behind it the record smears into light streaks */
+2:`void main(){float L=.1+.8*P+.015*sin(T*.9);float g=smoothstep(L-.004,L+.05,v.x);
+ float back=L-v.x;float sx=L-back*.09+.006*sin(v.y*40.+T*2.)+.01*sin(T*.7+v.x*3.);vec2 su=vec2(sx,v.y+.004*sin(v.x*30.-T*3.)+.003*sin(v.x*90.+T*5.));
+ vec3 st=c(su);st*=.9+.18*h(vec2(floor(v.x*900.),floor(T*12.)));float age=1.-smoothstep(0.,.6,back);st=mix(st*.6,st*1.22,age);
+ vec3 im=c(v);vec3 s=mix(st,im,g);float edge=exp(-abs(v.x-L)*160.);s+=vec3(1.,.6,.45)*edge*.3;gl_FragColor=vec4(s,1.);}`,
+/* halftone wave: the record printed in big dots, scrolling sends a wave of ink through it */
+4:`void main(){float N=AS>1.?124.:46.;vec2 g=vec2(N,N/AS);vec2 px=v*g;vec2 cell=floor(px),f=fract(px)-.5;f.y*=1.;vec2 qc=(cell+.5)/g;
+ vec3 col=min(c(qc)*EX,vec3(1.));float Lm=dot(col,vec3(.3,.59,.11));float wave=.5+.5*sin(qc.x*9.+qc.y*5.-P*9.-T*1.4);
+ float rad=sqrt(Lm)*.66*mix(.5,1.18,wave);float d=1.-smoothstep(rad-.07,rad+.07,length(f));
+ vec3 s=mix(vec3(.05,.04,.04),col*1.3,d);gl_FragColor=vec4(s,1.);}`};
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,HEAD+MAIN[MODE]));gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+const U={};['A','P','T','AS','FY','IA','FX','EX'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+let ok=false,W=0,H=0,p=PF??0,tp=p;
+const img=new Image();img.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([a,b])=>gl.texParameteri(gl.TEXTURE_2D,a,b));ok=true;kick()};
+img.src=S==='holdat'?'holdat-wall.webp':'../'+S+'/cover-1080.webp';/* HOLDAT cover shows his face, so the page uses its own wall art */
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);let w=r.width*d,h=r.height*d;const m=1e6/(w*h);if(m<1){w*=Math.sqrt(m);h*=Math.sqrt(m)}w=Math.round(w);h=Math.round(h);if(w!==W||h!==H){W=cv.width=w;H=cv.height=h;gl.viewport(0,0,w,h)}}
+function draw(t){if(!ok)return;size();gl.uniform1f(U.P,p);gl.uniform1f(U.T,t);gl.uniform1f(U.AS,W/H);gl.uniform1f(U.FY,1.-R[2]);gl.uniform1f(U.IA,img.width/img.height);gl.uniform1f(U.FX,R[3]??.5);gl.uniform1f(U.EX,R[4]??1);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+const hero=document.querySelector('.hero');const target=()=>PF??Math.min(1,Math.max(0,scrollY/hero.offsetHeight));
+let raf=0,last=0,lt=0;function tick(n){raf=0;tp=target();const dt=Math.min(.1,(n-lt)/1000||.016);lt=n;p+=(tp-p)*(1-Math.exp(-dt/.1));
+ if(n-last>=33){last=n;draw(AT??n/1000)}if(AT===null)raf=requestAnimationFrame(tick)}
+function kick(){if(AT!==null){p=PF??0;draw(AT);return}if(!raf)raf=requestAnimationFrame(tick)}
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);
+})();
+</script>
+</body>
+</html>

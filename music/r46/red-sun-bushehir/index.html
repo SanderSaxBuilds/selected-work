@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a0807">
+<title>Red Sun: Bushehir, SanderSax</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="../fonts/Syne-800-name.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Lineal-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Lineal-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="print.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="../shared/listen.css">
+<style>
+@font-face{font-family:Syne;src:url(../fonts/Syne-800-name.woff2) format('woff2');font-weight:800;font-display:block}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{--burnt:#2a0807;--ink:#fff1dc;--dim:#e4b9ad;--pink:#f08aa4;--sun:#ff2d1c;--sky:#ffc46a;--g:5vw}
+*{box-sizing:border-box}
+html{font-family:Lineal,sans-serif;font-size:16px;-webkit-text-size-adjust:100%;font-synthesis:none;background:var(--burnt)}
+body{margin:0;color:var(--ink);background:var(--burnt);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,ol,p{margin:0;padding:0}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+
+/* The film sits in the first screen and scrolls away with it. */
+#film{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1;pointer-events:none;background:var(--burnt) url(print.webp) 50% 42%/cover no-repeat}
+.ready #film{background:var(--burnt)}
+/* moving grain over the first screen and the tracks: one tile, moved by the compositor at 12 steps a second */
+.grain{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden;contain:strict}
+.grain i{position:absolute;inset:-256px;background-size:256px 256px;will-change:transform;animation:grain 1s infinite}
+@keyframes grain{
+ 0%{transform:translate3d(0,0,0);animation-timing-function:steps(1,end)}
+ 8.333%{transform:translate3d(-91px,47px,0);animation-timing-function:steps(1,end)}
+ 16.667%{transform:translate3d(63px,-118px,0);animation-timing-function:steps(1,end)}
+ 25%{transform:translate3d(-127px,-29px,0);animation-timing-function:steps(1,end)}
+ 33.333%{transform:translate3d(104px,86px,0);animation-timing-function:steps(1,end)}
+ 41.667%{transform:translate3d(-38px,121px,0);animation-timing-function:steps(1,end)}
+ 50%{transform:translate3d(17px,-71px,0);animation-timing-function:steps(1,end)}
+ 58.333%{transform:translate3d(-112px,92px,0);animation-timing-function:steps(1,end)}
+ 66.667%{transform:translate3d(122px,13px,0);animation-timing-function:steps(1,end)}
+ 75%{transform:translate3d(-59px,-101px,0);animation-timing-function:steps(1,end)}
+ 83.333%{transform:translate3d(81px,-44px,0);animation-timing-function:steps(1,end)}
+ 91.667%{transform:translate3d(-17px,66px,0);animation-timing-function:steps(1,end)}
+ 100%{transform:translate3d(0,0,0)}
+}
+
+.mast{position:absolute;z-index:5;top:max(3.2svh,18px);left:var(--g);right:var(--g);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font:800 clamp(24px,2.3vw,44px)/1.08 Syne;letter-spacing:-.025em;
+background:linear-gradient(106deg,transparent 35%,#ff8a5c 47%,#fff 51%,transparent 61%) 100% 50%/310% 100%,
+linear-gradient(177deg,#aaa8a5 4%,#fff9eb 35%,#dcd9d8 45%,#8b8077 51%,#efe7db 67%,#fff 76%,#a6a3a0 92%) center/100% 1.1em no-repeat;background-clip:text;-webkit-background-clip:text;color:transparent;animation:polish 8s ease-in-out infinite alternate}
+@keyframes polish{0%,9%{background-position:100% 50%,center}86%,100%{background-position:0 50%,center}}
+.mast time{font-size:clamp(15px,1.15vw,19px);white-space:nowrap;color:var(--ink);text-shadow:0 1px 12px rgba(60,6,4,.55)}
+
+main{position:relative;z-index:2;isolation:isolate}
+.hero{position:relative;isolation:isolate;overflow:clip;height:100svh;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--g) max(7svh,40px)}
+.title{position:relative;font-weight:400;font-size:clamp(60px,8.6vw,168px);line-height:.86;letter-spacing:-.05em;margin-left:-.04em;text-shadow:0 2px 30px rgba(42,8,7,.35)}
+.title .ghost{position:absolute;inset:0;z-index:0;color:var(--pink);opacity:.5;text-shadow:none;pointer-events:none;transform:translate(.09em,.05em)}
+.title .print{position:relative;z-index:1}
+.spot{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:clamp(18px,3svh,34px);font-size:17px;font-weight:500;align-self:flex-start}
+.spot svg{width:20px;height:20px;fill:currentColor}
+.spot span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:var(--sun)}
+
+.tracks{padding:clamp(44px,7vw,96px) var(--g) clamp(64px,9vw,120px)}
+.tracks ol{list-style:none;position:relative;width:min(470px,100%);counter-reset:t}
+.tracks li a{display:grid;grid-template-columns:2.1em minmax(0,1fr) auto;align-items:baseline;column-gap:6px;min-height:38px;padding:9px 0 8px;border-top:1px solid rgba(255,225,205,.17);font-size:16px;line-height:1.25;transition:color .15s}
+.tracks li:last-child a{border-bottom:1px solid rgba(255,225,205,.17)}
+.tracks .n,.tracks .d{font-variant-numeric:tabular-nums;color:var(--dim);font-size:14px}
+.tracks .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tracks .ft{color:var(--dim);font-size:13.5px;margin-left:.45em}
+@media(hover:hover) and (pointer:fine){.tracks li a:hover{color:var(--sky)}}
+
+.listen{--l-bg:#300807;--l-ink:#fff0de;--l-dim:#d9aaa0;--l-mark:#ff3a22;--l-rule:rgba(255,214,196,.17);--l-hover:#ffbf6a}
+.listen::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:72px;background:linear-gradient(rgba(48,8,7,0),#300807);pointer-events:none}
+.listen .rec img{filter:none}
+
+@media(max-width:759px){
+ :root{--g:20px}
+ .brand{font-size:clamp(20px,6vw,28px)}
+ .mast time{font-size:14px}
+ .hero{padding-bottom:max(6svh,32px)}
+ .title{font-size:min(17.5vw,11svh)}
+ .spot{font-size:16px}
+ .tracks{padding:36px var(--g) 64px}
+ .tracks li a{font-size:15px;min-height:36px;padding:8px 0 7px}
+ .tracks .n,.tracks .d{font-size:13px}
+ .tracks .ft{font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .grain i,.brand{animation:none}
+}
+</style>
+</head>
+<body>
+<header class="mast"><a class="brand" href="../" aria-label="SanderSax, all releases">SanderSax</a><time datetime="2026-08-20">20 August 2026</time></header>
+<main>
+<div class="grain" aria-hidden="true"><i></i></div>
+<section class="hero">
+ <canvas id="film" aria-hidden="true"></canvas>
+ <h1 class="title"><span class="print">Red Sun:<br>Bushehir</span><span class="ghost" aria-hidden="true">Red Sun:<br>Bushehir</span></h1>
+ <a class="spot" href="https://open.spotify.com/album/6AElCcBGdRpClqKd7qV3l1" aria-label="Listen to Red Sun: Bushehir on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-spotify"/></svg><span>Listen on Spotify</span></a>
+</section>
+<section class="tracks" aria-label="Tracks">
+<ol>
+<li><a href="https://open.spotify.com/track/7HUYDcyAe5Auaw423TyVS9" aria-label="How Long It&#x27;s Been? on Spotify, 2:18"><span class="n">1</span><span class="t">How Long It&#x27;s Been?</span><span class="d">2:18</span></a></li>
+<li><a href="https://open.spotify.com/track/3EANYAQV7jPGAMQjbZY4TU" aria-label="Anita feat. Silas on Spotify, 2:55"><span class="n">2</span><span class="t">Anita<span class="ft">feat. Silas</span></span><span class="d">2:55</span></a></li>
+<li><a href="https://open.spotify.com/track/4Pg4T1mP4tfQd5wHjrTu1R" aria-label="Turn to Ghost feat. Lil Zatee on Spotify, 2:39"><span class="n">3</span><span class="t">Turn to Ghost<span class="ft">feat. Lil Zatee</span></span><span class="d">2:39</span></a></li>
+<li><a href="https://open.spotify.com/track/553MBtrt5dL5crDemgppqy" aria-label="Bushehir on Spotify, 2:22"><span class="n">4</span><span class="t">Bushehir</span><span class="d">2:22</span></a></li>
+<li><a href="https://open.spotify.com/track/2QyoO05wfpZ2rohYwQPEYi" aria-label="Self Harm on Spotify, 2:21"><span class="n">5</span><span class="t">Self Harm</span><span class="d">2:21</span></a></li>
+<li><a href="https://open.spotify.com/track/5Yqym5U6eWlquc0KTOg2gK" aria-label="Differentiate feat. Shadi Naji on Spotify, 2:45"><span class="n">6</span><span class="t">Differentiate<span class="ft">feat. Shadi Naji</span></span><span class="d">2:45</span></a></li>
+<li><a href="https://open.spotify.com/track/4tp5WvEdWshv3nyos6QgBi" aria-label="Knew Me on Spotify, 2:02"><span class="n">7</span><span class="t">Knew Me</span><span class="d">2:02</span></a></li>
+<li><a href="https://open.spotify.com/track/1BN55XIlcXSg1eoy0WiODX" aria-label="Another Empty Seat on Spotify, 3:14"><span class="n">8</span><span class="t">Another Empty Seat</span><span class="d">3:14</span></a></li>
+<li><a href="https://open.spotify.com/track/0TuPA4V1Hh8rrUESd5JxBx" aria-label="Can&#x27;t Unsee feat. Lil Zatee on Spotify, 2:51"><span class="n">9</span><span class="t">Can&#x27;t Unsee<span class="ft">feat. Lil Zatee</span></span><span class="d">2:51</span></a></li>
+<li><a href="https://open.spotify.com/track/5Pz8yyIvgEC62kRKmIqcvc" aria-label="Brotherhood feat. Lil Zatee on Spotify, 3:07"><span class="n">10</span><span class="t">Brotherhood<span class="ft">feat. Lil Zatee</span></span><span class="d">3:07</span></a></li>
+</ol>
+</section>
+</main>
+<section class="listen" id="listen" aria-label="Listen to Red Sun: Bushehir">
+ <div class="in">
+  <div class="top">
+   <div class="rec"><img src="cover-300.webp" alt="Red Sun: Bushehir cover, a red sun over a road at dusk" width="64" height="64"><div><b>Red Sun: Bushehir</b><span>SanderSax, 20 August 2026</span></div></div>
+   <a class="lead" href="https://open.spotify.com/album/6AElCcBGdRpClqKd7qV3l1" aria-label="Listen to Red Sun: Bushehir on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-spotify"/></svg><span>Spotify</span></a>
+  </div>
+  <ul class="ways">
+   <li><a href="https://music.apple.com/us/album/red-sun-bushehir/6804101977" aria-label="Listen to Red Sun: Bushehir on Apple Music"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-applemusic"/></svg><span>Apple Music</span></a></li>
+   <li><a href="https://music.youtube.com/playlist?list=OLAK5uy_noEbTzclOvmAsWEl31Ou-KJb46BFr-0Lk" aria-label="Listen to Red Sun: Bushehir on YouTube Music"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-youtubemusic"/></svg><span>YouTube Music</span></a></li>
+   <li><a href="https://www.youtube.com/playlist?list=OLAK5uy_noEbTzclOvmAsWEl31Ou-KJb46BFr-0Lk" aria-label="Listen to Red Sun: Bushehir on YouTube"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-youtube"/></svg><span>YouTube</span></a></li>
+   <li><a href="https://music.amazon.com/albums/B0HG3BSH9Y" aria-label="Listen to Red Sun: Bushehir on Amazon Music"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-amazon"/></svg><span>Amazon Music</span></a></li>
+   <li><a href="https://tidal.com/album/554542350" aria-label="Listen to Red Sun: Bushehir on TIDAL"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-tidal"/></svg><span>TIDAL</span></a></li>
+   <li><a href="https://www.deezer.com/album/1060066952" aria-label="Listen to Red Sun: Bushehir on Deezer"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-deezer"/></svg><span>Deezer</span></a></li>
+   <li><a href="https://soundcloud.com/user-785950860/sets/red-sun-bushehir" aria-label="Listen to Red Sun: Bushehir on SoundCloud"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-soundcloud"/></svg><span>SoundCloud</span></a></li>
+   <li><a href="https://www.boomplay.com/albums/EQU55cqUGbiDMin3woa36ZuX" aria-label="Listen to Red Sun: Bushehir on Boomplay"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-note"/></svg><span>Boomplay</span></a></li>
+   <li><a href="https://www.iheart.com/artist/sandersax-33520732/albums/red-sun-bushehir-426673165/" aria-label="Listen to Red Sun: Bushehir on iHeartRadio"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-note"/></svg><span>iHeartRadio</span></a></li>
+  </ul>
+  <p class="buy">Buy on <a href="https://music.apple.com/us/album/red-sun-bushehir/6804101977?app=itunes">iTunes</a> or <a href="https://www.amazon.com/dp/B0HG3BSH9Y">Amazon</a></p>
+  <div class="foot">
+   <ul class="follow">
+    <li><a href="https://www.tiktok.com/@sandersax_create" aria-label="SanderSax on TikTok"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-tiktok"/></svg><span>TikTok</span></a></li>
+    <li><a href="https://www.instagram.com/sandersax_character/" aria-label="SanderSax on Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-instagram"/></svg><span>Instagram</span></a></li>
+    <li><a href="https://www.youtube.com/@sandersax4337" aria-label="SanderSax on YouTube"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-youtube"/></svg><span>YouTube</span></a></li>
+    <li><a href="https://open.spotify.com/artist/3oVtU3dTk11pApcAzKdjXL" aria-label="SanderSax on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-spotify"/></svg><span>Spotify</span></a></li>
+   </ul>
+   <a class="all" href="../">All SanderSax releases</a>
+  </div>
+ </div>
+</section>
+<script type="x-shader/x-fragment" id="frag">
+precision highp float;
+in vec2 uv;
+out vec4 o;
+uniform sampler2D cov;
+uniform vec2 res;
+uniform vec3 pa;
+uniform vec3 pb;
+uniform vec3 dc;
+uniform float blow,seed,wb,gs,edge;
+uniform vec3 burn;
+float h21(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+vec3 tx(vec2 p){p=1.-abs(mod(p,2.)-1.);return texture(cov,p).rgb;}
+void main(){
+ vec2 P=uv*res;
+ float S=pa.z;
+ vec3 a=tx((P-pa.xy)/S+.5);
+ vec2 qb=(P-pa.xy)/(S*pb.z)-pb.xy;qb.x=-qb.x;
+ vec3 b=tx(qb+.5);
+ vec3 bt=b*vec3(1.,.76,.9)+vec3(.04,0.,.05);
+ vec3 col=mix(a,max(a,bt),wb);
+ col=1.-(1.-col)*(1.-bt*wb*.16);
+ float R=.264*S*dc.z;
+ vec2 d=P-dc.xy;
+ vec2 st=vec2(.011,.02)*R;
+ float row=floor(d.y/st.y);
+ d.x+=(h21(vec2(row,7.))-.5)*.014*R;
+ vec2 dq=(floor(d/st)+.5)*st;
+ vec2 ax=vec2(1.,.917)*R;
+ float inside=1.-step(1.,length(dq/ax));
+ vec2 dg=dq+vec2(.014,.011)*R;
+ float rim=clamp(1.-step(1.,length(dg/ax))-inside,0.,1.);
+ float halo=(1.-step(1.035,length(dq/ax)))*(1.-inside)*(1.-rim);
+ col*=1.-.22*halo;
+ if(inside>.5){
+  vec3 c=tx(vec2(.506,.504)+(P-dc.xy)/S/dc.z);
+  col=mix(c*vec3(1.08,.88,.88),vec3(1.,.11,.06)*(.66+.62*dot(c,vec3(.6,.3,.1))),.26);
+ }
+ col=mix(col,vec3(1.,.84,.82),rim*.6);
+ col=mix(col,col*col*(3.-2.*col),.45);
+ float l=dot(col,vec3(.3,.55,.15));
+ col=mix(col,col*vec3(1.02,.8,1.)+vec3(.04,0.,.05),(1.-smoothstep(.04,.5,l))*.55);
+ float sky=(1.-smoothstep(0.,.36,uv.y))*(.62+.38*blow)*(1.-.75*burn.x*burn.y);
+ col=1.-(1.-col)*(1.-vec3(1.,.9,.5)*.78*sky);
+ col=min(col*(1.+blow*vec3(1.6,1.4,.85))+blow*vec3(.2,.12,.03),1.);
+ vec2 v=(uv-.5)*vec2(res.x/res.y,1.);
+ col*=mix(vec3(1.),vec3(.36,.1,.08),smoothstep(.5,1.12,length(v*vec2(.7,1.15))));
+ float tl=1.-smoothstep(.15,1.,length(P/vec2(min(560.,res.x*.75),190.)));
+ float tr=1.-smoothstep(.15,1.,length((P-vec2(res.x,0.))/vec2(min(340.,res.x*.5),150.)));
+ float side=burn.x*mix(1.-smoothstep(res.x*.3,res.x*.52,P.x),1.,burn.y);
+ float k=max(max(tl,tr)*.62*burn.z,side*.8);
+ float lk=dot(col,vec3(.3,.55,.15));
+ col=mix(col,vec3(.34,.035,.06)*(.45+.75*lk),k);
+ col.gb*=1.-.45*k;
+ col=mix(col,vec3(.165,.031,.027),smoothstep(edge-res.y*.34,edge,P.y));
+ vec2 g=floor(gl_FragCoord.xy/gs)+seed;
+ float n=h21(g)-.5,m=fract(n*91.7+.31)-.5;
+ col+=n*(.12+.12*l)+m*vec3(.05,-.04,.03);
+ o=vec4(col,1.);
+}
+</script>
+<script>
+(()=>{
+'use strict';
+const root=document.documentElement;
+const canvas=document.getElementById('film');
+const hero=document.querySelector('.hero');
+const media=matchMedia('(prefers-reduced-motion: reduce)');
+let still=media.matches;
+
+// grain tile, made once: 128 px of noise shown at 256 px, so the specks clump like the cover's film
+(()=>{
+ const c=document.createElement('canvas');c.width=c.height=128;
+ const x=c.getContext('2d'),im=x.createImageData(128,128),p=im.data;
+ for(let i=0;i<p.length;i+=4){
+  const n=Math.random()+Math.random()-1,a=Math.min(1,Math.abs(n)**1.5*.3);
+  if(n>0){p[i]=255;p[i+1]=228;p[i+2]=212}else{p[i]=46;p[i+1]=4;p[i+2]=12}
+  p[i+3]=Math.round(a*255)
+ }
+ x.putImageData(im,0,0);
+ document.querySelector('.grain i').style.backgroundImage='url('+c.toDataURL()+')';
+})();
+
+const gl=canvas.getContext('webgl2',{alpha:false,depth:false,stencil:false,antialias:false,powerPreference:'low-power',preserveDrawingBuffer:false});
+const fallback=e=>{if(e)console.warn(e);root.classList.remove('ready')};
+if(!gl){fallback();return}
+
+const clamp=v=>v<0?0:v>1?1:v;
+const sm=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
+const mix=(a,b,t)=>a+(b-a)*t;
+let W=1,H=1,ratio=1,phone=false,prog=-1,drawn=-1,raf=0,last=0,seed=0,ready=false,inView=true,u={};
+
+function compile(type,src,prog){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(prog,s)}
+function measure(){
+ W=hero.clientWidth;H=hero.clientHeight;phone=W<760;
+ ratio=Math.min(devicePixelRatio||1,1.5,Math.sqrt(6.5e5/(W*H)));
+ canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio);
+ gl.viewport(0,0,canvas.width,canvas.height);
+ gl.uniform2f(u.res,W,H);
+ gl.uniform1f(u.gs,Math.max(1,1.7*ratio));
+ drawn=-1;
+}
+// One effect: the mirrored print slides against the original as the first screen scrolls.
+function draw(p){
+ const q=sm(0,.8,p);
+ const S=phone?Math.max(1.4*W,.56*H):Math.max(1.08*H,.6*W);
+ const ax=W*.5,ay=H*(phone?.42:.55);
+ const bx=mix(.15,-.1,q),by=mix(.085,-.13,q),bs=mix(1.04,1.06,q);
+ gl.uniform3f(u.pa,ax,ay,S);
+ gl.uniform3f(u.pb,bx,by,bs);
+ gl.uniform3f(u.dc,ax+.006*S,ay+.006*S,1);
+ gl.uniform1f(u.blow,0);
+ gl.uniform1f(u.edge,H*1.03);
+ gl.uniform3f(u.burn,0,phone?1:0,1);
+ gl.uniform1f(u.wb,.7);
+ gl.uniform1f(u.seed,still?0:(seed=(seed+37)%997));
+ gl.drawArrays(gl.TRIANGLES,0,3);
+}
+const target=()=>still?.35:clamp(scrollY/Math.max(1,H));
+function frame(now){
+ raf=0;
+ const dt=last?Math.min(.1,(now-last)/1000):.016;
+ const goal=target();
+ // Wheel steps glide: exponential approach, 0.1 s time constant.
+ if(prog<0||still)prog=goal;else prog+=(goal-prog)*(1-Math.exp(-dt/.1));
+ if(Math.abs(goal-prog)<.0004)prog=goal;
+ if(prog!==drawn){draw(prog);drawn=prog}
+ if(prog!==goal){last=now;schedule()}else last=0;
+}
+function schedule(){if(ready&&inView&&!raf&&!document.hidden)raf=requestAnimationFrame(frame)}
+
+async function start(){
+ const img=new Image();img.src='print.webp';await img.decode();
+ const prog_=gl.createProgram();
+ compile(gl.VERTEX_SHADER,'#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0.,1.);}',prog_);
+ compile(gl.FRAGMENT_SHADER,'#version 300 es\n'+document.getElementById('frag').textContent,prog_);
+ gl.linkProgram(prog_);
+ if(!gl.getProgramParameter(prog_,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog_));
+ gl.useProgram(prog_);
+ for(const k of ['res','pa','pb','dc','blow','seed','wb','gs','cov','burn','edge'])u[k]=gl.getUniformLocation(prog_,k);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
+ gl.uniform1i(u.cov,0);
+ measure();
+ prog=-1;frame(performance.now());
+ ready=true;root.classList.add('ready');
+}
+addEventListener('scroll',schedule,{passive:true});
+document.addEventListener('visibilitychange',()=>{last=0;schedule()});
+media.addEventListener('change',()=>{still=media.matches;prog=-1;drawn=-1;schedule()});
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;cancelAnimationFrame(raf);raf=0;root.classList.remove('ready')});
+canvas.addEventListener('webglcontextrestored',()=>start().catch(fallback));
+new ResizeObserver(()=>{if(ready){measure();schedule()}}).observe(hero);
+new IntersectionObserver(e=>{inView=e[0].isIntersecting;if(inView){prog=-1;schedule()}}).observe(hero);
+start().catch(fallback);
+})();
+</script>
+</body>
+</html>
