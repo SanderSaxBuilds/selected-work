@@ -7,25 +7,26 @@
 <meta name="theme-color" content="#0e0e0c">
 <title>Panned Out, SanderSax</title>
 <link rel="icon" href="data:,">
+<link rel="preload" href="cover-1080.webp" as="image" fetchpriority="high">
 <link rel="preload" href="../fonts/Syne-800-name.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/Lineal-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="underpass.webp" as="image">
+<link rel="preload" href="../fonts/Lineal-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../shared/listen.css">
-<link rel="stylesheet" href="record.css">
-<script defer src="etch.js"></script>
-<script defer src="distance.js"></script>
+<link rel="stylesheet" href="../shared/hero.css">
+<style>
+:root{--bg:#0e0e0c;--ink:#fff3d6;--dim:#cbbd9d;--rule:rgba(255,218,119,.2);--hover:#ffda77}
+.hero{background-image:url(cover-1080.webp);background-position:50% 52%}
+.listen{--l-bg:#0e0e0c;--l-ink:#fff3d6;--l-dim:#cbbd9d;--l-mark:#ffda77;--l-rule:rgba(255,218,119,.2);--l-hover:#ffda77;border-top:2px solid #c7994d}
+
+</style>
+<script defer src="../shared/hero.js"></script>
 </head>
 <body>
 <main>
-<div id="record">
-<section class="stage" aria-label="Panned Out">
- <canvas aria-label="Ochre and ivory ink follow a night road under a bend sign." role="img"></canvas>
- <header><a class="signature" href="../" aria-label="SanderSax, all releases">SanderSax</a></header>
- <div class="sky"><h1>Panned Out</h1><time datetime="2026-10-05">5 October 2026</time></div>
- <nav class="first" aria-label="Listen"><a class="spot" href="https://open.spotify.com/track/1hKe5QMUfBlxz52I9Itqge" aria-label="Listen to Panned Out on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-spotify"/></svg><span>Spotify</span></a></nav>
+<section class="hero" aria-label="Panned Out">
+<canvas id="fx" aria-hidden="true" data-mode="2" data-src="cover-1080.webp" data-fy="0.52" data-fx="0.5" data-ex="1"></canvas>
+<a class="logo" href="../" aria-label="SanderSax, all releases">SanderSax</a>
+<div class="cap"><h1>Panned Out</h1><div class="meta"><time datetime="2026-10-05">5 October 2026</time><a href="https://open.spotify.com/track/1hKe5QMUfBlxz52I9Itqge" aria-label="Listen to Panned Out on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-spotify"/></svg>Spotify</a></div></div>
 </section>
-</div>
-</main>
 <section class="listen" id="listen" aria-label="Listen to Panned Out">
  <div class="in">
   <div class="top">
@@ -55,6 +56,6 @@
   </div>
  </div>
 </section>
-<span role="status" class="a11y"></span>
+</main>
 </body>
 </html>

@@ -2,78 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#120906">
+<meta name="theme-color" content="#110907">
 <title>Through the Time, SanderSax</title>
-<link rel="icon" href="cover.webp">
-<link rel="preload" as="image" href="cover.webp">
-<link rel="preload" as="font" type="font/woff2" href="../fonts/Lineal-Medium.woff2" crossorigin>
+<link rel="icon" href="data:,">
+<link rel="preload" href="cover-1080.webp" as="image" fetchpriority="high">
+<link rel="preload" href="../fonts/Syne-800-name.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Lineal-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../shared/listen.css">
+<link rel="stylesheet" href="../shared/hero.css">
 <style>
-@font-face{font-family:Syne;src:url(../fonts/Syne-800-name.woff2) format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:Lineal;src:url(../fonts/Lineal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Lineal;src:url(../fonts/Lineal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:Lineal;src:url(../fonts/Lineal-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;font:400 17px/1.2 Lineal;font-synthesis:none;-webkit-font-smoothing:antialiased}
-body,h1,p{margin:0}
-a{color:inherit;text-decoration:none}
-a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.brand{display:flex;align-items:center;font:800 clamp(23px,2.2vw,42px)/1 Syne;white-space:nowrap;position:relative;min-height:44px;width:max-content}
-.brand{background-image:linear-gradient(107deg,transparent 16%,var(--tint) 28%,#fffcf4 34%,transparent 42%),linear-gradient(177deg,#b6a9a2 1%,#fffef8 33%,#efede9 46%,#a9a29b 54%,#f5e9dc 69%,#fffaf1 90%);background-size:300% 100%,100% 100%;background-position:35% 50%,0 0;background-clip:text;-webkit-background-clip:text;color:transparent;animation:shine 8s ease-in-out infinite}
-.brand:focus-visible{outline-color:#fff}
-@keyframes shine{0%{background-position:72% 0,0 0}66%,100%{background-position:-38% 0,0 0}}
-@media(max-width:600px){.brand{font-size:clamp(18px,5.55vw,25px)}}
-@media(forced-colors:active){.brand{color:LinkText}}
-
-:root{--tint:#f08b60;--hover:#ff8056;background:#110907;color:#fff4e1}
-body{background:#110907}
-/* The first screen scrolls away like any other content. Only the scan inside the art follows the scroll. */
-.hero{position:relative;height:100svh;min-height:520px;overflow:clip;isolation:isolate;--g:5vw}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;background:#110907}
-header,footer{position:absolute;left:var(--g);right:var(--g);display:flex;align-items:center;justify-content:space-between}
-header{top:max(env(safe-area-inset-top),3.5svh);z-index:2}
-header time{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
-h1{position:absolute;left:calc(var(--g) - .055em);top:46%;transform:translateY(-50%);font-size:min(10.6vw,19svh);line-height:.86;font-weight:500;letter-spacing:-.068em;text-shadow:0 0 .5em #110907}
-h1 span{display:block}
-footer{bottom:max(5svh,env(safe-area-inset-bottom))}
-.spot{display:flex;align-items:center;gap:.48em;min-height:44px;font-size:clamp(19px,1.55vw,28px);font-weight:500}
-.spot svg{width:1.07em;height:1.07em;fill:currentColor}
-@media(hover:hover){.spot:hover{color:var(--hover)}}
-/* The cover. Its box places the scan, it shows as a plain picture only without WebGL. */
-.cover{position:absolute;right:11vw;top:50%;width:min(52svh,36vw);aspect-ratio:1;transform:translateY(-50%);display:block;visibility:hidden}
-.flat .cover{visibility:visible}
-@media(max-width:760px) and (orientation:portrait){
- .hero{--g:6vw;min-height:560px}
- header{top:max(2.5svh,env(safe-area-inset-top))}
- header time{left:0;transform:none;top:calc(100% + 2.2svh);font-size:16px}
- h1{font-size:min(19vw,10svh);top:15.5svh;transform:none}
- .cover{right:auto;left:12vw;width:76vw;top:auto;bottom:17svh;transform:none}
- footer{bottom:max(4svh,env(safe-area-inset-bottom))}
- .spot{font-size:20px}
-}
-@media(max-height:620px) and (orientation:landscape){
- .hero{min-height:0}.brand{font-size:19px}h1{font-size:16svh}
- header{top:1svh}header time{left:0;transform:none;top:91%;font-size:14px}.spot{font-size:16px}
- .cover{width:62svh}
-}
-@media(max-width:360px){.brand{font-size:17px}h1{font-size:18vw}}
+:root{--bg:#110907;--ink:#fff4e1;--dim:#d7bdac;--rule:rgba(255,232,210,.16);--hover:#ff8056}
+.hero{background-image:url(cover-1080.webp);background-position:50% 44%}
 .listen{--l-bg:#110907;--l-ink:#fff4e1;--l-dim:#d7bdac;--l-mark:#f08b60;--l-rule:rgba(255,232,210,.16);--l-hover:#ff8056}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
 </style>
+<script defer src="../shared/hero.js"></script>
 </head>
 <body>
-<main class="hero">
-<canvas aria-hidden="true"></canvas>
-<header><a class="brand" href="../" aria-label="SanderSax, all releases">SanderSax</a><time datetime="2026-11-10">10 November 2026</time></header>
-<h1><span>Through</span> <span>the Time</span></h1>
-<img class="cover" src="cover.webp" alt="Through the Time cover, a glowing red arc suspended in warm grey">
-<footer>
-<a class="spot" href="https://open.spotify.com/track/4kVSIxD4mIpnvCgwb3W6b7" aria-label="Listen to Through the Time on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-spotify"/></svg>Spotify</a>
-</footer>
-</main>
+<main>
+<section class="hero" aria-label="Through the Time">
+<canvas id="fx" aria-hidden="true" data-mode="2" data-src="cover-1080.webp" data-fy="0.44" data-fx="0.5" data-ex="1"></canvas>
+<a class="logo" href="../" aria-label="SanderSax, all releases">SanderSax</a>
+<div class="cap"><h1>Through the Time</h1><div class="meta"><time datetime="2026-11-10">10 November 2026</time><a href="https://open.spotify.com/track/4kVSIxD4mIpnvCgwb3W6b7" aria-label="Listen to Through the Time on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-spotify"/></svg>Spotify</a></div></div>
+</section>
 <section class="listen" id="listen" aria-label="Listen to Through the Time">
  <div class="in">
   <div class="top">
@@ -103,6 +56,6 @@ footer{bottom:max(5svh,env(safe-area-inset-bottom))}
   </div>
  </div>
 </section>
-<script src="scan.js"></script>
+</main>
 </body>
 </html>

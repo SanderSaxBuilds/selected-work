@@ -7,25 +7,26 @@
 <meta name="theme-color" content="#050506">
 <title>My Dose, SanderSax</title>
 <link rel="icon" href="data:,">
+<link rel="preload" href="cover-1080.webp" as="image" fetchpriority="high">
 <link rel="preload" href="../fonts/Syne-800-name.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/Lineal-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="e0.webp" as="image" media="(min-width:681px)">
-<link rel="preload" href="m0.webp" as="image" media="(max-width:680px)">
+<link rel="preload" href="../fonts/Lineal-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../shared/listen.css">
-<link rel="stylesheet" href="record.css">
-<script defer src="exposure.js"></script>
+<link rel="stylesheet" href="../shared/hero.css">
+<style>
+:root{--bg:#050506;--ink:#f0efe9;--dim:#b9b7b0;--rule:rgba(240,239,233,.14);--hover:#f2a78f}
+.hero{background-image:url(cover-1080.webp);background-position:50% 50%}
+.listen{--l-bg:#050506;--l-ink:#f0efe9;--l-dim:#b9b7b0;--l-mark:#e9957d;--l-rule:rgba(240,239,233,.14);--l-hover:#f2a78f;border-top:1px solid #292929}
+
+</style>
+<script defer src="../shared/hero.js"></script>
 </head>
 <body>
 <main>
-<div id="record">
-<section class="stage" aria-label="My Dose">
- <canvas aria-label="A hand reaches through the darkness of a collapsing room." role="img"></canvas>
- <header><a class="signature" href="../" aria-label="SanderSax, all releases">SanderSax</a><time datetime="2026-10-09">9 October 2026</time></header>
- <div class="prescription"><h1>My Dose</h1></div>
- <nav class="listening" aria-label="Listen"><a class="spot" href="https://open.spotify.com/track/1WhPwU3qOAsm9ykYwFq45g" aria-label="Listen to My Dose on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-spotify"/></svg><span>Spotify</span></a></nav>
+<section class="hero" aria-label="My Dose">
+<canvas id="fx" aria-hidden="true" data-mode="4" data-src="cover-1080.webp" data-fy="0.5" data-fx="0.5" data-ex="1"></canvas>
+<a class="logo" href="../" aria-label="SanderSax, all releases">SanderSax</a>
+<div class="cap"><h1>My Dose</h1><div class="meta"><time datetime="2026-10-09">9 October 2026</time><a href="https://open.spotify.com/track/1WhPwU3qOAsm9ykYwFq45g" aria-label="Listen to My Dose on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-spotify"/></svg>Spotify</a></div></div>
 </section>
-</div>
-</main>
 <section class="listen" id="listen" aria-label="Listen to My Dose">
  <div class="in">
   <div class="top">
@@ -56,6 +57,6 @@
   </div>
  </div>
 </section>
-<span role="status" class="a11y"></span>
+</main>
 </body>
 </html>
