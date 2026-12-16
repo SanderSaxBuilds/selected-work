@@ -1,4 +1,4 @@
-/* r46b top: the year's records printed in halftone dots behind the name, a wave of ink runs through them and the next record prints over the last.
+/* r46b top: the year's records slit-scanned behind the name, the slit races across fast and a hot scan line sweeps through, the next record wipes in from the middle.
    The clock only runs while the page is at rest, so nothing moves with the scroll. ?at=seconds freezes time for stills. */
 (()=>{const cv=document.getElementById('fx');if(!cv)return;
 const Q=new URLSearchParams(location.search),AT=Q.has('at')?+Q.get('at'):null;
@@ -10,10 +10,11 @@ const FS=`precision mediump float;varying vec2 v;uniform sampler2D A,B;uniform f
 vec2 cov(vec2 q,float fy){return vec2(.5+(q.x-.5)/1.06,fy+q.y/1.06);}
 vec3 ca(vec2 q){return texture2D(A,cov(q,fa)).rgb;}vec3 cb(vec2 q){return texture2D(B,cov(q,fb)).rgb;}
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-void main(){vec2 px=v*vec2(1.,R)*140.;vec2 cell=floor(px),f=fract(px)-.5;vec2 qc=(cell+.5)/140.;vec2 q=vec2(qc.x,qc.y-.5*R);
- float sw=step(h(cell)*.25+qc.x*.75,K*1.2);vec3 c=mix(cb(q),ca(q),sw);float L=dot(c,vec3(.3,.59,.11));
- float wave=.55+.45*sin(qc.x*18.-T*2.4+qc.y*40.);float rad=sqrt(L)*.62*mix(.55,1.15,wave);
- float d=1.-smoothstep(rad-.06,rad+.06,length(f));gl_FragColor=vec4(mix(vec3(.05,.04,.04),c*1.25,d),1.);}`;
+void main(){vec2 q=vec2(v.x,(v.y-.5)*R);
+ float sx=.5+.42*sin(T*1.7-v.x*1.1)+.03*sin(T*4.3+v.x*7.)+.012*sin(T*9.-v.x*40.);vec2 u=vec2(sx,q.y+.014*sin(v.x*6.+T*3.1));
+ vec3 a=ca(u),b=cb(u);float w=smoothstep(K*1.25-.2,K*1.25,1.-abs(v.x-.5)*2.);vec3 s=mix(b,a,w);
+ float L=fract(T*.32)*1.3-.15;s+=vec3(1.,.62,.46)*exp(-abs(v.x-L)*90.)*.35;
+ s*=.92+.16*h(vec2(floor(v.x*900.),floor(T*24.)));gl_FragColor=vec4(s*1.1,1.);}`;
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o}
 const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
