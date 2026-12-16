@@ -1,4 +1,4 @@
-/* r46c top: the year's records behind the name, no colour, only their light. Under it one slow warped slit, on top a second slit running the other way printed in coarse dots, too smeared to read which cover it is.
+/* r46d top: the year's records behind the name in their own colours. Under it one slow warped slit, on top a second slit running the other way printed in coarse dots, too smeared to read which cover it is.
    The clock only runs while the page is at rest, so nothing moves with the scroll. ?at=seconds freezes time for stills. */
 (()=>{const cv=document.getElementById('fx');if(!cv)return;
 const Q=new URLSearchParams(location.search),AT=Q.has('at')?+Q.get('at'):null;
@@ -9,21 +9,21 @@ const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4
 const FS=`precision mediump float;varying vec2 v;uniform sampler2D A,B;uniform float K,T,R,fa,fb;uniform vec2 Z;
 vec2 cov(vec2 q,float fy){return vec2(.5+(q.x-.5)/1.06,fy+q.y/1.06);}
 float L(vec3 c){return dot(c,vec3(.3,.59,.11));}
-float la(vec2 q){return L(texture2D(A,cov(q,fa)).rgb);}float lb(vec2 q){return L(texture2D(B,cov(q,fb)).rgb);}
+vec3 la(vec2 q){return texture2D(A,cov(q,fa)).rgb;}vec3 lb(vec2 q){return texture2D(B,cov(q,fb)).rgb;}
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 void main(){vec2 q=vec2(v.x,(v.y-.5)*R);vec2 w=q;
  for(int i=0;i<2;i++){float fi=float(i);w+=vec2(sin(w.y*6.+T*.7+fi*1.3),cos(w.x*5.-T*.55+fi*2.1))*.045;}
  float k=smoothstep(K*1.25-.2,K*1.25,1.-abs(v.x-.5)*2.);
- /* under: one slow slit through the record, in its light only */
+ /* under: one slow slit through the record */
  vec2 u=vec2(.5+.4*sin(T*.62)+.12*sin(w.x*3.-T*.45),w.y*1.5);
- float b=smoothstep(.06,.85,mix(lb(u),la(u),k));
+ vec3 b=smoothstep(vec3(.04),vec3(.9),mix(lb(u),la(u),k));
  /* on top: a second slit going the other way, printed in coarse dots */
  float S=Z.x>900.?13.:10.;vec2 gp=gl_FragCoord.xy/S;vec2 c=floor(gp),f=fract(gp)-.5;vec2 cv=(c+.5)*S/Z;vec2 qc=vec2(cv.x,(cv.y-.5)*R);
  vec2 u2=vec2(.5+.42*sin(-T*.41+2.)+.1*cos(qc.x*4.+T*.3),qc.y*1.2+.04*sin(T*.35));
- float d2=smoothstep(.05,.9,mix(lb(u2),la(u2),k));float ink=(1.-smoothstep(d2*.5-.06,d2*.5+.06,length(f)))*smoothstep(.04,.2,d2);
- float s=1.-(1.-b*.82)*(1.-ink*.5);
- s+=(h(gl_FragCoord.xy+floor(T*12.))-.5)*.05;
- gl_FragColor=vec4(mix(vec3(.045,.04,.037),vec3(.95,.92,.86),clamp(s,0.,1.)),1.);}`;
+ vec3 c2=mix(lb(u2),la(u2),k);float d2=smoothstep(.05,.9,L(c2));float ink=(1.-smoothstep(d2*.5-.06,d2*.5+.06,length(f)))*smoothstep(.04,.2,d2);
+ vec3 s=1.-(1.-b*.9)*(1.-c2*ink*.6);
+ s+=(h(gl_FragCoord.xy+floor(T*12.))-.5)*.04;
+ gl_FragColor=vec4(clamp(s*1.05,0.,1.),1.);}`;
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o}
 const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
