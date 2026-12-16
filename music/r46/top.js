@@ -1,4 +1,4 @@
-/* r46b top: the year's records melted into a fast hallucination behind the name: warped slits, split colour, hue drift, two records bleeding into each other, no cover readable.
+/* r46b top: the year's records as one fast warped slit behind the name, in each record's own colours, too smeared to read which cover it is.
    The clock only runs while the page is at rest, so nothing moves with the scroll. ?at=seconds freezes time for stills. */
 (()=>{const cv=document.getElementById('fx');if(!cv)return;
 const Q=new URLSearchParams(location.search),AT=Q.has('at')?+Q.get('at'):null;
@@ -10,16 +10,11 @@ const FS=`precision mediump float;varying vec2 v;uniform sampler2D A,B;uniform f
 vec2 cov(vec2 q,float fy){return vec2(.5+(q.x-.5)/1.06,fy+q.y/1.06);}
 vec3 ca(vec2 q){return texture2D(A,cov(q,fa)).rgb;}vec3 cb(vec2 q){return texture2D(B,cov(q,fb)).rgb;}
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-vec3 hue(vec3 c,float a){const vec3 k=vec3(.57735);float co=cos(a);return c*co+cross(k,c)*sin(a)+k*dot(k,c)*(1.-co);}
 void main(){vec2 q=vec2(v.x,(v.y-.5)*R);vec2 w=q;
- for(int i=0;i<3;i++){float fi=float(i);w+=vec2(sin(w.y*9.+T*2.6+fi*1.3),cos(w.x*7.-T*2.1+fi*2.1))*.045;}
- float row=floor(v.y*R*26.+sin(v.x*4.+T*3.)*2.);float jump=.35*sin(row*1.7+T*4.1)+.25*sin(row*.37-T*2.3);
- float sx=fract(.5+.5*sin(T*2.4-w.x*2.2)+jump*h(vec2(row,floor(T*6.))));vec2 u=vec2(sx,w.y*1.6+.08*sin(T*1.3+v.x*5.));
- float sp=.02+.015*sin(T*3.7);vec3 a=vec3(ca(u+vec2(sp,0.)).r,ca(u).g,ca(u-vec2(sp,0.)).b);
- vec3 bb=cb(vec2(1.-sx,-u.y)+vec2(.02*sin(T*5.),0.));float m=.5+.5*sin(w.x*6.+w.y*11.-T*3.3);vec3 s=mix(bb,a,smoothstep(.3,.7,m));
- s=mix(s,s.gbr,.5+.5*sin(T*1.1+v.x*3.));s=hue(s,1.1*sin(T*.9)+w.x*1.2);s=pow(s,vec3(.85))*1.25;
- float L=fract(T*.6)*1.3-.15;s+=vec3(1.,.55,.4)*exp(-abs(v.x-L)*70.)*.35;
- s*=.88+.24*h(vec2(floor(v.x*700.),floor(T*24.)));gl_FragColor=vec4(s,1.);}`;
+ for(int i=0;i<2;i++){float fi=float(i);w+=vec2(sin(w.y*8.+T*2.2+fi*1.3),cos(w.x*6.-T*1.8+fi*2.1))*.05;}
+ float sx=.5+.4*sin(T*2.3)+.14*sin(w.x*3.-T*1.6);vec2 u=vec2(sx,w.y*1.5);
+ float k=smoothstep(K*1.25-.2,K*1.25,1.-abs(v.x-.5)*2.);vec3 s=mix(cb(u),ca(u),k);
+ s*=.94+.1*h(vec2(floor(v.x*700.),floor(T*24.)));gl_FragColor=vec4(s*1.12,1.);}`;
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o}
 const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
