@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120f0c">
+<title>HOLDAT!, SanderSax</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="../fonts/Syne-800-name.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Lineal-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Lineal-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="masonry.webp" as="image">
+<link rel="preload" href="gilding.webp" as="image">
+<link rel="stylesheet" href="../shared/listen.css">
+<style>
+@font-face{font-family:Syne;src:url(../fonts/Syne-800-name.woff2) format('woff2');font-weight:800;font-display:block}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--base:#120f0c;--paper:#e7dfcf;--dim:#a89d88;--tint:#efc271;--gold:#ffdd90;--edge:5vw}
+*{box-sizing:border-box}
+html{font-family:Lineal;font-size:18px;-webkit-text-size-adjust:100%;font-synthesis:none;background:var(--base)}
+body,h1,ol{margin:0;padding:0}
+body{color:var(--paper);background:var(--base);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+ol{list-style:none}
+.stone{position:relative;isolation:isolate;min-height:100svh;padding:3.6svh var(--edge) 9svh;overflow:hidden}
+.stone canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block;pointer-events:none;background:#16120e}
+.stone:after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(150px,16svh);background:linear-gradient(rgba(18,15,12,0),var(--base));z-index:-1;pointer-events:none}
+.still .stone canvas{height:100svh;bottom:auto;background:url(still.webp) center top/cover no-repeat}
+@media(max-width:760px){.still .stone canvas{background-image:url(still-phone.webp)}}
+header{display:flex;justify-content:space-between;align-items:center}
+.brand{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font:800 clamp(24px,2.25vw,46px)/1.08 Syne;letter-spacing:-.025em;
+background:linear-gradient(106deg,transparent 35%,var(--tint) 47%,#fff 51%,transparent 61%) 100% 50%/310% 100%,
+linear-gradient(177deg,#aaa8a5 4%,#fff9eb 35%,#dcd9d8 45%,#8b8077 51%,#efe7db 67%,#fff 76%,#a6a3a0 92%) center/100% 1.1em no-repeat;background-clip:text;-webkit-background-clip:text;color:transparent;animation:polish 8s ease-in-out infinite alternate}
+.brand:focus-visible{outline-color:var(--paper)}
+@keyframes polish{0%,9%{background-position:100% 50%,center}86%,100%{background-position:0 50%,center}}
+time{white-space:nowrap;color:#e1d4b7;font-size:clamp(16px,1.3vw,22px)}
+h1{font-size:14.2vw;letter-spacing:-.067em;line-height:.92;margin:4svh 0 1.6svh -.042em;font-weight:700;color:#eddfc2;
+background:linear-gradient(162deg,#fff8ec 6%,#e3d7b9 46%,#bda881 78%,#ede2c8 95%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+.etched h1{background:none}
+@media(forced-colors:active){.etched h1,h1,.brand{color:CanvasText;-webkit-text-fill-color:CanvasText;background:none}}
+.spot{display:inline-flex;align-items:center;gap:.5em;min-height:44px;font-size:18px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.26em;text-decoration-color:#efc27199}
+.spot svg{width:1.05em;height:1.05em;fill:currentColor;flex:none}
+.col{width:min(47vw,700px)}
+.tracks{margin-top:2.2svh;font-size:16px;line-height:1.2;text-shadow:0 1px 2px #0a0806}
+.tracks a{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;align-items:center;min-height:38px;border-top:1px solid rgba(219,191,142,.2);transition:color .3s}
+.tracks li:last-child a{border-bottom:1px solid rgba(219,191,142,.2)}
+.tracks .n,.tracks .d{font-variant-numeric:tabular-nums;color:var(--dim);font-size:14px;transition:color .3s}
+.tracks .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:1em}
+.tracks a:focus-visible{outline-offset:2px}
+.tracks a[data-on],.tracks a:focus-visible{color:var(--gold)}
+.tracks a[data-on] .n,.tracks a[data-on] .d{color:#d9b877}
+@media(hover:hover) and (pointer:fine){.spot:hover{color:var(--gold)}}
+.listen{--l-bg:#120f0c;--l-ink:#ece3d1;--l-dim:#b3a78f;--l-mark:#e0b765;--l-rule:rgba(219,191,142,.2);--l-hover:#ffdd90}
+.listen .rec img{background:#16120e}
+@media(min-width:761px){header{width:min(47vw,700px)}}
+@media(max-width:1020px) and (min-width:761px){.col,header{width:52vw}}
+@media(max-width:760px){
+ html{font-size:17px}
+ .stone{padding-top:2svh;padding-bottom:6svh;--art:clamp(285px,87vw,430px)}
+ header{justify-content:center}
+ header time{display:none}
+ .brand{font-size:clamp(18px,5.8vw,30px)}
+ h1{font-size:28vw;margin:calc(var(--art) - 44px) 0 .12em -.04em}
+ .meta{display:flex;justify-content:space-between;align-items:center;gap:12px}
+ time{font-size:15px}
+ .col{width:100%}
+ .tracks{font-size:15px;margin-top:2.6svh}
+ .tracks a{min-height:40px}
+ .tracks .n,.tracks .d{font-size:13px}
+ .tracks a{grid-template-columns:2.2em minmax(0,1fr) auto}
+}
+@media(min-width:761px){.meta{display:block}.meta time{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="stone" aria-label="HOLDAT!">
+<canvas aria-hidden="true"></canvas>
+<header><a class="brand" href="../" aria-label="SanderSax, all releases">SanderSax</a><time datetime="2026-10-02">2 October 2026</time></header>
+<div class="col">
+<h1>HOLDAT!</h1>
+<div class="meta"><a class="spot" href="https://open.spotify.com/album/2E9YnAnBStDGYa9sSO6QCh" aria-label="Listen to HOLDAT! on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-spotify"/></svg>Spotify</a><time datetime="2026-10-02" aria-hidden="true">2 October 2026</time></div>
+<ol class="tracks" aria-label="Tracks on Spotify">
+<li><a href="https://open.spotify.com/track/4O5dMBLjPsDa0R0adyeW6d"><span class="n">01</span><span class="t">wish that i !DID!</span><span class="d">3:21</span></a></li>
+<li><a href="https://open.spotify.com/track/76UI2Snx6WQnnJvv4BN2Yh"><span class="n">02</span><span class="t">a different line</span><span class="d">3:13</span></a></li>
+<li><a href="https://open.spotify.com/track/44FhWKbScKpM6HGPIxpbZe"><span class="n">03</span><span class="t">!PROBLEMATICS!</span><span class="d">2:04</span></a></li>
+<li><a href="https://open.spotify.com/track/0C0tz9yIQeJA1oGY5qMc9D"><span class="n">04</span><span class="t">Past Midnight</span><span class="d">3:43</span></a></li>
+<li><a href="https://open.spotify.com/track/5aslVfxiVJBLixL97PSmUv"><span class="n">05</span><span class="t">psych ward !SKIT!</span><span class="d">0:37</span></a></li>
+<li><a href="https://open.spotify.com/track/5mDB0Mq99kDsooj0r5jeo5"><span class="n">06</span><span class="t">unpreserved</span><span class="d">2:27</span></a></li>
+<li><a href="https://open.spotify.com/track/7COPh9pJlPFuVTq90QIayo"><span class="n">07</span><span class="t">Insane !GRAC!</span><span class="d">2:35</span></a></li>
+<li><a href="https://open.spotify.com/track/1527goCw8C6RIcKPr9QE12"><span class="n">08</span><span class="t">SALUT!</span><span class="d">2:29</span></a></li>
+<li><a href="https://open.spotify.com/track/5krg41nEkJ8cLb2NcuEl4M"><span class="n">09</span><span class="t">Patina !AGE!</span><span class="d">3:15</span></a></li>
+<li><a href="https://open.spotify.com/track/6QeUqXr70F1Ola7hd684Or"><span class="n">10</span><span class="t">Commas! and Dots!</span><span class="d">2:42</span></a></li>
+</ol>
+</div>
+</section>
+<section class="listen" id="listen" aria-label="Listen to HOLDAT!">
+ <div class="in">
+  <div class="top">
+   <div class="rec"><img src="relief-160.webp" alt="" width="64" height="64"><div><b>HOLDAT!</b><span>SanderSax, 2 October 2026</span></div></div>
+   <a class="lead" href="https://open.spotify.com/album/2E9YnAnBStDGYa9sSO6QCh" aria-label="Listen to HOLDAT! on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-spotify"/></svg><span>Spotify</span></a>
+  </div>
+  <ul class="ways">
+   <li><a href="https://music.apple.com/us/album/holdat/6818808817" aria-label="Listen to HOLDAT! on Apple Music"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-applemusic"/></svg><span>Apple Music</span></a></li>
+   <li><a href="https://music.youtube.com/playlist?list=OLAK5uy_nzLSriU8zJoQuCspM1D_rDyxQ5zC_Wff4" aria-label="Listen to HOLDAT! on YouTube Music"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-youtubemusic"/></svg><span>YouTube Music</span></a></li>
+   <li><a href="https://www.youtube.com/playlist?list=OLAK5uy_nzLSriU8zJoQuCspM1D_rDyxQ5zC_Wff4" aria-label="Listen to HOLDAT! on YouTube"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-youtube"/></svg><span>YouTube</span></a></li>
+   <li><a href="https://music.amazon.com/albums/B0HLTY6WQZ" aria-label="Listen to HOLDAT! on Amazon Music"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-amazon"/></svg><span>Amazon Music</span></a></li>
+   <li><a href="https://tidal.com/album/566684767" aria-label="Listen to HOLDAT! on TIDAL"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-tidal"/></svg><span>TIDAL</span></a></li>
+   <li><a href="https://www.deezer.com/album/1112355592" aria-label="Listen to HOLDAT! on Deezer"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-deezer"/></svg><span>Deezer</span></a></li>
+   <li><a href="https://play.anghami.com/album/1101354655" aria-label="Listen to HOLDAT! on Anghami"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-note"/></svg><span>Anghami</span></a></li>
+   <li><a href="https://www.boomplay.com/albums/EQVxO4Dww0VGif54DwYGFnr1" aria-label="Listen to HOLDAT! on Boomplay"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-note"/></svg><span>Boomplay</span></a></li>
+   <li><a href="https://www.iheart.com/artist/sandersax-33520732/albums/holdat-437271312/" aria-label="Listen to HOLDAT! on iHeartRadio"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-note"/></svg><span>iHeartRadio</span></a></li>
+  </ul>
+  <p class="buy">Buy on <a href="https://music.apple.com/us/album/holdat/6818808817?app=itunes">iTunes</a> or <a href="https://www.amazon.com/dp/B0HLTY6WQZ">Amazon</a></p>
+  <div class="foot">
+   <ul class="follow">
+    <li><a href="https://www.tiktok.com/@sandersax_create" aria-label="SanderSax on TikTok"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-tiktok"/></svg><span>TikTok</span></a></li>
+    <li><a href="https://www.instagram.com/sandersax_character/" aria-label="SanderSax on Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-instagram"/></svg><span>Instagram</span></a></li>
+    <li><a href="https://www.youtube.com/@sandersax4337" aria-label="SanderSax on YouTube"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-youtube"/></svg><span>YouTube</span></a></li>
+    <li><a href="https://open.spotify.com/artist/3oVtU3dTk11pApcAzKdjXL" aria-label="SanderSax on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-spotify"/></svg><span>Spotify</span></a></li>
+   </ul>
+   <a class="all" href="../">All SanderSax releases</a>
+  </div>
+ </div>
+</section>
+</main>
+<script type="x-shader/x-fragment" id="material">
+precision highp float;
+in vec2 uv;
+out vec4 color;
+uniform sampler2D tex0,tex1,inscription,shadow;
+uniform vec2 size,lamp;
+uniform float view,offset,mobile,motion;
+uniform vec4 seal,plate;
+vec3 unpackNormal(vec2 v){
+ vec2 n=(v-.5)*2.;
+ return normalize(vec3(n,sqrt(max(.004,1.-dot(n,n)))));
+}
+void main(){
+ vec2 p=uv*size;
+ vec2 screen=vec2(uv.x,(p.y-offset)/view);
+ float scale=max(620.,size.x);
+ vec2 st=p/scale*vec2(1.,1.455);
+ vec3 wall=texture(tex0,1.-abs(1.-mod(st,2.))).rgb;
+ vec3 n=unpackNormal(wall.xy);
+ vec2 delta=(lamp-screen)*vec2(size.x,view)/min(view,max(size.x,630.));
+ float fall=1./(1.+dot(delta,delta)*7.5);
+ vec3 L=normalize(vec3(delta.x-.27,delta.y-.21,.15));
+ float light=max(0.,dot(n,L));
+ float r1=max(0.,dot(n,normalize(vec3(L.xy,1.2)))),r2=r1*r1,r8=r2*r2*r2*r2;
+ float rim=r8*r2;
+ float shade=(.096+.40*fall*light+.055*light+.18*rim*fall)*wall.b;
+ vec3 c=shade*vec3(1.06,.982,.89)+vec3(.009,.008,.006);
+ vec2 coord=(p-seal.xy)/seal.zw+.5;
+ if(coord.x>-.05&&coord.x<1.05&&coord.y>-.05&&coord.y<1.05){
+  vec4 foil=texture(tex1,coord);
+  float coverage=foil.a*step(0.,coord.y)*step(coord.y,1.)*step(0.,coord.x)*step(coord.x,1.);
+  vec2 shadowUV=coord-L.xy*.037;
+  float block=texture(shadow,shadowUV).a*step(shadowUV.y,1.)*step(0.,shadowUV.y)*step(0.,shadowUV.x)*step(shadowUV.x,1.);
+  c*=1.-.8*block*mix(1.,smoothstep(.12,.32,coord.y),mobile);
+  vec3 f=unpackNormal(foil.rg);
+  float s1=max(0.,dot(f,normalize(L+vec3(0.,0.,1.)))),s2=s1*s1,s4=s2*s2,s8=s4*s4;
+  float polish=s8*s8*s2;
+  float bright=.31+fall*.53;
+  float ore=clamp(.07+foil.b*.98,0.,1.);
+  vec3 metal=mix(vec3(.17,.075,.018),vec3(1.4,1.01,.45),ore);
+  metal*=bright*(.65+1.12*max(0.,dot(f,L))+.33*max(0.,dot(f,vec3(.32,.29,.8))));
+  metal+=vec3(1.,.92,.68)*polish*bright*1.23;
+  float e=max(0.,1.-f.z);
+  metal+=vec3(.85,.55,.19)*e*e*e*fall;
+  float dissolve=mix(1.,smoothstep(.13,.32,coord.y),mobile);
+  metal=metal/(1.+.21*metal);
+  c=mix(c,metal,coverage*dissolve);
+ }
+ c*=1.-.26*length(screen-.5);
+ // The title is cut into the wall. Opposing walls of each stroke catch the lamp on different sides.
+ vec2 q=(p-plate.xy)/plate.zw;
+ if(motion>0.&&q.x>0.&&q.y>0.&&q.x<1.&&q.y<1.){
+  float mark=texture(inscription,q).r;
+  vec2 axis=L.xy/plate.zw;
+  float dark=texture(inscription,q+axis*vec2(1.35,1.75)).r;
+  float lit=texture(inscription,q-axis*vec2(1.35,1.75)).r;
+  float chisel=dot(n,L)*.11+(wall.b-.59)*.13;
+  float rimLight=max(0.,lit-dark);
+  vec3 stone=vec3(.887,.828,.71)*(.91+chisel+.205*fall+.088*rimLight);
+  stone-=vec3(.20,.20,.18)*max(0.,dark-lit);
+  c*=1.-.77*dark;
+  c+=vec3(.22,.194,.14)*lit*(.25+.66*fall);
+  c=mix(c,stone,mark);
+ }
+ color=vec4(c,1.);
+}
+</script>
+<script>
+(()=>{
+'use strict';
+const stone=document.querySelector('.stone');
+const canvas=stone.querySelector('canvas');
+const gl=canvas.getContext('webgl2',{alpha:false,depth:false,antialias:false,powerPreference:'low-power'});
+const media=matchMedia('(prefers-reduced-motion: reduce)');
+if(!gl){document.body.classList.add('still');return}
+const title=document.querySelector('h1');
+const rows=Array.from(document.querySelectorAll('.tracks a'));
+let stopped=media.matches;
+let program,frame=0,previous=0,ready=false,measure=true,visible=true;
+let w=1,h=1,vh=1,top=0,phone=false,centers=[];
+let drawn=0,ys=scrollY,lx=-.15,ly=.12,mx=.5,my=.5,manual=-10,hover=-1,focus=-1,wake=0;
+const vertex='#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0.,1.);}';
+const fragment='#version 300 es\n'+document.getElementById('material').textContent;
+const locations=new Map;
+const loc=k=>{if(!locations.has(k))locations.set(k,gl.getUniformLocation(program,k));return locations.get(k)};
+const uni=(k,v)=>gl.uniform1f(loc(k),v);
+function compile(kind,src){
+ const s=gl.createShader(kind);gl.shaderSource(s,src);gl.compileShader(s);
+ if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+ gl.attachShader(program,s);
+}
+const schedule=()=>{if(ready&&visible&&!frame&&!document.hidden)frame=requestAnimationFrame(render)};
+const layout=()=>{measure=true;schedule()};
+// The lettering is rasterized once per layout and engraved by the shader.
+let lettering;
+function etch(){
+ const box=title.getBoundingClientRect(),f=getComputedStyle(title);
+ const pad=24,bw=Math.ceil(box.width+pad*2),bh=Math.ceil(box.height+pad*2);
+ const r=Math.min(2,2048/bw);
+ const bitmap=document.createElement('canvas');
+ bitmap.width=Math.ceil(bw*r);bitmap.height=Math.ceil(bh*r);
+ const ctx=bitmap.getContext('2d');
+ ctx.scale(r,r);ctx.fillStyle='#000';ctx.fillRect(0,0,bw,bh);
+ ctx.font=f.fontWeight+' '+f.fontSize+' Lineal';
+ ctx.letterSpacing=f.letterSpacing;
+ const m=ctx.measureText(title.textContent);
+ const baseline=pad+(box.height+m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2;
+ ctx.fillStyle='#f00';ctx.fillText(title.textContent,pad+parseFloat(f.paddingLeft||0),baseline);
+ const s=stone.getBoundingClientRect();
+ gl.uniform4f(loc('plate'),box.left-s.left-pad,box.top-s.top-pad,bw,bh);
+ gl.activeTexture(gl.TEXTURE2);
+ lettering=lettering||gl.createTexture();
+ gl.bindTexture(gl.TEXTURE_2D,lettering);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bitmap);
+ gl.generateMipmap(gl.TEXTURE_2D);
+ gl.uniform1i(loc('inscription'),2);
+ document.body.classList.toggle('etched',!stopped);
+}
+function dimensions(){
+ measure=false;
+ const s=stone.getBoundingClientRect();
+ w=s.width;h=s.height;vh=innerHeight;top=s.top+scrollY;phone=innerWidth<=760;
+ // About one million pixels at most. The wall is soft, CSS upscaling is invisible.
+ const ratio=Math.min(devicePixelRatio||1,1.5,Math.sqrt(1000000/(w*h)));
+ canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+ gl.viewport(0,0,canvas.width,canvas.height);
+ gl.uniform2f(loc('size'),w,h);uni('view',vh);uni('mobile',+phone);uni('motion',+!stopped);
+ centers=rows.map(el=>{const b=el.getBoundingClientRect();return b.top+scrollY+b.height*.5});
+ const bound=title.getBoundingClientRect().top-s.top;
+ const ht=phone?bound*.86:Math.min(.507*w,h*.86);
+ gl.uniform4f(loc('seal'),w*(phone?.50:.754),ht*(phone?.598:.43),ht*.947,ht);
+ etch();
+}
+// The lamp follows the scroll, then the pointer, then a hovered track.
+function aim(){
+ if(stopped)return [.73,.46];
+ let current=hover>=0?hover:focus;
+ if(current>=0){const c=(centers[current]-ys)/vh;if(c>0&&c<1)return [phone?.42:.27,c]}
+ if(performance.now()-manual<3700)return [mx,my];
+ return [.63+.2*Math.cos(ys*.0036+.55),.4+.17*Math.sin(ys*.0042+.15)];
+}
+function render(now){
+ frame=0;
+ const fresh=measure;
+ if(measure)dimensions();
+ const dt=previous&&now-previous<200?(now-previous)*.001:.016;previous=now;
+ const sy=Math.max(0,scrollY);
+ if(stopped){ys=sy;lx=.73;ly=.46}
+ else{
+  ys+=(sy-ys)*(1-Math.exp(-dt/.12));
+  if(Math.abs(sy-ys)<.4)ys=sy;
+  const [tx,ty]=aim();
+  const k=1-Math.exp(-dt/(hover>=0||focus>=0?.16:.32));
+  lx+=(tx-lx)*k;ly+=(ty-ly)*k;
+  if(Math.abs(tx-lx)+Math.abs(ty-ly)<.0008){lx=tx;ly=ty}
+  else schedule();
+  if(ys!==sy)schedule();
+ }
+ // A light that only follows the scroll is redrawn at most every other frame, so the
+ // page itself keeps scrolling at full rate on slow devices. The settled frame is always drawn.
+ const direct=hover>=0||focus>=0||now-manual<3700;
+ if(frame&&!direct&&!fresh&&now-drawn<30)return;
+ drawn=now;
+ uni('offset',ys-top);
+ gl.uniform2f(loc('lamp'),lx,ly);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+}
+rows.forEach((row,i)=>{
+ row.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=i;row.toggleAttribute('data-on',true);schedule()}});
+ row.addEventListener('pointerleave',()=>{hover=-1;row.removeAttribute('data-on');schedule()});
+ row.addEventListener('focus',()=>{if(row.matches(':focus-visible')){focus=i;schedule()}});
+ row.addEventListener('blur',()=>{focus=-1;schedule()});
+});
+addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||stopped)return;
+ mx=e.clientX/innerWidth;my=e.clientY/vh;manual=performance.now();schedule();
+ clearTimeout(wake);wake=setTimeout(schedule,3750);
+},{passive:true});
+addEventListener('scroll',schedule,{passive:true});
+addEventListener('resize',layout,{passive:true});
+document.addEventListener('visibilitychange',schedule);
+media.addEventListener('change',()=>{stopped=media.matches;layout()});
+new ResizeObserver(layout).observe(stone);
+new IntersectionObserver(e=>{visible=e[e.length-1].isIntersecting;schedule()}).observe(stone);
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;lettering=null;cancelAnimationFrame(frame);frame=0;document.body.classList.remove('etched')});
+canvas.addEventListener('webglcontextrestored',()=>start().catch(fallback));
+const fallback=e=>{console.error(e);document.body.classList.remove('etched');document.body.classList.add('still');canvas.width=1};
+async function start(){
+ const images=await Promise.all(['masonry.webp','gilding.webp'].map(async src=>{const im=new Image();im.src=src;await im.decode();return im}));
+ program=gl.createProgram();locations.clear();
+ compile(gl.VERTEX_SHADER,vertex);compile(gl.FRAGMENT_SHADER,fragment);
+ gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);
+ gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
+ // Both maps are close to 1:1 with the capped buffer, so plain bilinear sampling is enough.
+ // The relief's cast shadow comes from a small pre-softened copy of its alpha.
+ const soft=document.createElement('canvas');soft.width=72;soft.height=76;
+ const sc=soft.getContext('2d');sc.filter='blur(1.5px)';sc.drawImage(images[1],4,4,64,68);
+ [images[0],images[1],null,soft].forEach((im,i)=>{
+  if(!im)return;
+  gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+ });
+ gl.uniform1i(loc('tex0'),0);gl.uniform1i(loc('tex1'),1);gl.uniform1i(loc('shadow'),3);
+ await document.fonts.ready;
+ ready=true;layout();
+}
+start().catch(fallback);
+})();
+</script>
+</body>
+</html>

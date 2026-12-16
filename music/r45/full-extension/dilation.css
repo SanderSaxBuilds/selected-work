@@ -1,0 +1,119 @@
+:root{
+  color-scheme:dark;
+  --night:#050501;
+  --ivory:#fffce9;
+  --sulphur:#e1dd7a;
+  --gutter:4.1vw;
+}
+*{box-sizing:border-box}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  color:var(--ivory);
+  font:500 18px/1.12 Lineal;
+  font-synthesis:none;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{color:var(--night);background:var(--sulphur)}
+a{color:inherit;text-decoration:none;touch-action:manipulation}
+a:focus-visible{outline:2px solid var(--sulphur);outline-offset:3px}
+header a:not(.logo){min-height:44px;display:inline-flex;align-items:center}
+.field{
+  position:fixed;inset:0;pointer-events:none;
+  height:100lvh;
+  background:var(--night) url(iris.webp) center/cover no-repeat;
+}
+.field canvas{display:block;width:100%;height:100%}
+main{position:relative}
+header{
+  height:100vh;height:100svh;min-height:330px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:linear-gradient(to bottom,rgba(2,3,0,.90),transparent 21%,transparent 57%,rgba(4,4,0,.85) 77%,var(--night) 100%);
+}
+header .top,.doors{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-inline:var(--gutter);gap:8px
+}
+header .top{padding-top:max(2.8svh,env(safe-area-inset-top));font-size:clamp(17px,1.5vw,28px)}
+.logo{--size:clamp(20px,2.55vw,55px);--tint:#e7dc78b3}
+.call{
+  padding-bottom:max(3.7svh,env(safe-area-inset-bottom));
+  text-align:center;
+}
+h1{
+  margin:0;
+  white-space:nowrap;
+  font-size:min(14.05vw,25svh);
+  font-weight:700;
+  line-height:1.01;
+  letter-spacing:-.044em;
+  padding-inline-end:.044em;
+}
+.doors{
+  margin-top:1.7svh;font-size:clamp(18px,1.75vw,34px);
+  display:grid;grid-template-columns:1fr 1fr;
+}
+.doors a:first-child{justify-self:start}
+.doors a:last-child{justify-self:end}
+.doors a{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.spotify svg{width:1.05em;height:1.05em;fill:currentColor;margin-right:.38em}
+/* The pupil opens around a small, quiet list. */
+.core{
+  padding:34svh 0 38svh;
+  background:linear-gradient(to bottom,var(--night),transparent 26svh);
+}
+#tracks{
+  width:min(460px,64vw);margin:0 auto;padding:0;list-style:none;
+  scroll-margin-top:30svh;
+  border-top:1px solid rgba(225,221,122,.22);
+}
+#tracks li{border-bottom:1px solid rgba(225,221,122,.22)}
+#tracks a{
+  display:grid;grid-template-columns:2.1rem 1fr auto;align-items:center;gap:0 8px;
+  min-height:38px;padding:0 2px;justify-content:stretch;
+  font-size:16px;line-height:1.2;font-weight:500;
+  transition:color .3s ease;
+}
+.t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.n,.d,small{font-weight:400;color:#d2cd92;font-size:14px}
+.n{justify-self:start;font-variant-numeric:tabular-nums}
+.d{justify-self:end;font-variant-numeric:tabular-nums}
+small{margin-left:.45em;opacity:.85}
+.listen{--l-bg:#050501;--l-ink:#fffce9;--l-dim:#c9c59a;--l-mark:#e1dd7a;--l-rule:rgba(225,221,122,.2);--l-hover:#f0ec9a}
+.listen .rec img{background:#0d0d06}
+.listen a{min-height:0}
+@media(hover:hover) and (pointer:fine){
+ header a:not(.logo):hover,#tracks a:hover{color:var(--sulphur)}
+}
+@media(max-width:740px){
+ :root{--gutter:5vw}
+ .logo{--size:min(5.1vw,30px)}
+ header .top{font-size:clamp(14px,4.1vw,19px)}
+ .doors{font-size:clamp(16px,4.7vw,22px);margin-top:2.3svh}
+ h1{font-size:13.8vw}
+ #tracks{width:min(340px,82vw)}
+ #tracks a{font-size:15px;min-height:40px;grid-template-columns:1.8rem 1fr auto}
+ .n,.d,small{font-size:13px}
+ .call{padding-bottom:max(4svh,env(safe-area-inset-bottom))}
+ header{background:linear-gradient(to bottom,rgba(2,3,0,.93),transparent 20%,transparent 66%,rgba(3,4,0,.95) 86%,var(--night))}
+}
+@media(max-height:545px){
+ header{background:linear-gradient(to bottom,#040500,transparent 33%,transparent 39%,rgba(3,4,0,.95) 72%,var(--night))}
+ header .top{padding-top:4px}
+ .call{padding-bottom:4px}
+}
+@media(prefers-reduced-motion:reduce),(scripting:none){
+ .field{position:absolute;bottom:auto;height:100svh;background-size:cover}
+ .core{
+   padding:12svh 0;
+   background:
+     linear-gradient(to bottom,var(--night),transparent 20svh),
+     linear-gradient(90deg,transparent 10%,var(--night) 26% 74%,transparent 90%),
+     url(iris.webp) center/100% 100% no-repeat;
+ }
+}
+@media(max-width:1040px) and (prefers-reduced-motion:reduce),(max-width:1040px) and (scripting:none){
+ .core{background:linear-gradient(to bottom,var(--night),transparent 20svh),
+   linear-gradient(90deg,transparent,var(--night) 11% 89%,transparent),
+   url(iris.webp) center/148% 100% no-repeat}
+}

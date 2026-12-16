@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070705">
+<title>Breadcrumbs, SanderSax</title>
+<link rel="icon" href="cover.webp">
+<link rel="preload" as="image" href="cover.webp">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/Lineal-Regular.woff2" crossorigin>
+<link rel="stylesheet" href="../shared/listen.css">
+<style>
+@font-face{font-family:Syne;src:url(../fonts/Syne-800-name.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font:400 17px/1.2 Lineal;font-synthesis:none;-webkit-font-smoothing:antialiased}
+body,h1,p{margin:0}
+a{color:inherit;text-decoration:none}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.brand,.spot{display:flex;align-items:center}
+svg{fill:currentColor;flex:none}
+.brand{font:800 clamp(23px,2.2vw,42px)/1 Syne;white-space:nowrap;position:relative;min-height:44px;width:max-content}
+.brand{background-image:linear-gradient(107deg,transparent 16%,var(--tint) 28%,#fffcf4 34%,transparent 42%),linear-gradient(177deg,#b6a9a2 1%,#fffef8 33%,#efede9 46%,#a9a29b 54%,#f5e9dc 69%,#fffaf1 90%);background-size:300% 100%,100% 100%;background-position:35% 50%,0 0;background-clip:text;-webkit-background-clip:text;color:transparent;animation:shine 8s ease-in-out infinite}
+.brand:focus-visible{outline-color:#fff}
+@keyframes shine{0%{background-position:72% 0,0 0}66%,100%{background-position:-38% 0,0 0}}
+@media(max-width:600px){.brand{font-size:clamp(18px,5.55vw,25px)}}
+@media(forced-colors:active){.brand{color:LinkText}}
+
+:root{--tint:#d6b57f;--hover:#ffc571;color:#fcf3dd;background:#050503}
+body{background:#050503}
+main{position:relative;height:100dvh;min-height:630px;overflow:clip;isolation:isolate}
+canvas,.no-gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;z-index:-1}
+.no-gl{object-fit:cover;filter:sepia(.7) brightness(.67) contrast(1.2);mask-image:linear-gradient(#0000 8%,#000 45%,#000 53%,#0000 78%)}
+canvas:focus-visible{outline:1px solid #d7b177;outline-offset:-5px}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;position:absolute;top:max(2.3svh,env(safe-area-inset-top));left:3.7vw;right:3.7vw;pointer-events:none}
+header>*:not(time),nav a{pointer-events:auto}
+.brand{grid-column:2;grid-row:1;font-size:clamp(25px,2.43vw,44px)}
+time{grid-column:1;grid-row:1;color:#e5d8bf}
+h1{font-weight:400;line-height:1;font-size:min(12vw,18svh);letter-spacing:-.068em;position:absolute;left:0;right:.06em;text-align:center;top:11.25%;pointer-events:none;user-select:none}
+footer{width:100%;position:absolute;bottom:max(3.4svh,env(safe-area-inset-bottom));pointer-events:none;display:flex;justify-content:center}
+.spot{pointer-events:auto;gap:.5em;min-height:44px;font-size:clamp(18px,1.47vw,26px)}
+.spot svg{width:1.05em;height:1.05em}
+.spot span{position:relative}
+.spot span:after{content:"";position:absolute;left:0;right:0;height:1px;bottom:-.12em;transform:scaleX(0);transform-origin:left;background:currentColor;transition:transform .35s}
+@media(hover:hover){.spot:hover{color:var(--hover)}.spot:hover span:after{transform:scaleX(1)}}
+@media(min-width:781px) and (min-height:621px){
+ h1{letter-spacing:-.048em}
+}
+@media(max-width:780px){
+ main{min-height:550px}
+ header{grid-template-columns:1fr 1fr;left:5vw;right:5vw;top:max(1.8svh,env(safe-area-inset-top))}
+ .brand{grid-column:1;font-size:clamp(17px,5.25vw,28px)}
+ time{grid-row:2;grid-column:1/-1;justify-self:center;position:absolute;top:calc(3.9svh + 16vw);font-size:16px}
+ h1{font-size:16vw;top:11%;letter-spacing:-.044em}
+ .spot{font-size:18px}
+}
+@media(max-height:680px) and (orientation:portrait){time{top:calc(3svh + 16vw)}}
+@media(max-height:620px) and (orientation:landscape){
+ main{min-height:360px}
+ header{display:flex;justify-content:space-between}
+ time{position:static;font-size:15px;order:1}
+ .brand{font-size:20px}
+ h1{top:15%;font-size:14svh}
+ .spot{font-size:15px}
+}
+.listen{--l-bg:#050503;--l-ink:#fcf3dd;--l-dim:#c5b595;--l-mark:#d6b57f;--l-rule:rgba(252,243,221,.15);--l-hover:#ffc571}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<img hidden src="cover.webp" alt="The empty road and trees on the Breadcrumbs cover">
+<canvas tabindex="0" role="img" aria-label="Two lights searching a road at night. Drag or use arrow keys to move. Press Enter to bring the lights together."></canvas>
+<header><a class="brand" href="../" aria-label="SanderSax, all releases">SanderSax</a><time datetime="2026-10-30">30 October 2026</time></header>
+<h1>Breadcrumbs</h1>
+<footer><a class="spot" href="https://open.spotify.com/track/1ZBRwkuj0qlAEEErgznYUb" aria-label="Listen to Breadcrumbs on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-spotify"/></svg><span>Spotify</span></a></footer>
+</main>
+<section class="listen" id="listen" aria-label="Listen to Breadcrumbs">
+ <div class="in">
+  <div class="top">
+   <div class="rec"><img src="cover-128.webp" alt="" width="64" height="64"><div><b>Breadcrumbs</b><span>SanderSax, 30 October 2026</span></div></div>
+   <a class="lead" href="https://open.spotify.com/track/1ZBRwkuj0qlAEEErgznYUb" aria-label="Listen to Breadcrumbs on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-spotify"/></svg><span>Spotify</span></a>
+  </div>
+  <ul class="ways">
+   <li><a href="https://music.apple.com/us/album/breadcrumbs-single/6828672197?i=6828672198" aria-label="Listen to Breadcrumbs on Apple Music"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-applemusic"/></svg><span>Apple Music</span></a></li>
+   <li><a href="https://music.youtube.com/watch?v=3_yhzq9NW7M" aria-label="Listen to Breadcrumbs on YouTube Music"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-youtubemusic"/></svg><span>YouTube Music</span></a></li>
+   <li><a href="https://www.youtube.com/watch?v=3_yhzq9NW7M" aria-label="Watch Breadcrumbs on YouTube"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-youtube"/></svg><span>YouTube</span></a></li>
+   <li><a href="https://music.amazon.com/albums/B0HPSR9R8S?trackAsin=B0HPS3FXKM" aria-label="Listen to Breadcrumbs on Amazon Music"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-amazon"/></svg><span>Amazon Music</span></a></li>
+   <li><a href="https://tidal.com/track/574495203" aria-label="Listen to Breadcrumbs on TIDAL"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-tidal"/></svg><span>TIDAL</span></a></li>
+   <li><a href="https://www.deezer.com/track/4380549051" aria-label="Listen to Breadcrumbs on Deezer"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-deezer"/></svg><span>Deezer</span></a></li>
+   <li><a href="https://soundcloud.com/user-785950860/breadcrumbs" aria-label="Listen to Breadcrumbs on SoundCloud"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-soundcloud"/></svg><span>SoundCloud</span></a></li>
+   <li><a href="https://play.anghami.com/song/1310824915" aria-label="Listen to Breadcrumbs on Anghami"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-note"/></svg><span>Anghami</span></a></li>
+   <li><a href="https://www.boomplay.com/songs/EQtaxbG_zGVeNB0GVBmjPZRs" aria-label="Listen to Breadcrumbs on Boomplay"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-note"/></svg><span>Boomplay</span></a></li>
+   <li><a href="https://www.iheart.com/artist/sandersax-33520732/albums/breadcrumbs-444031809/" aria-label="Listen to Breadcrumbs on iHeartRadio"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-note"/></svg><span>iHeartRadio</span></a></li>
+  </ul>
+  <p class="buy">Buy on <a href="https://music.apple.com/us/album/breadcrumbs-single/6828672197?i=6828672198&amp;app=itunes">iTunes</a> or <a href="https://www.amazon.com/dp/B0HPS3FXKM">Amazon</a></p>
+  <div class="foot">
+   <ul class="follow">
+    <li><a href="https://www.tiktok.com/@sandersax_create" aria-label="SanderSax on TikTok"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-tiktok"/></svg><span>TikTok</span></a></li>
+    <li><a href="https://www.instagram.com/sandersax_character/" aria-label="SanderSax on Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-instagram"/></svg><span>Instagram</span></a></li>
+    <li><a href="https://www.youtube.com/@sandersax4337" aria-label="SanderSax on YouTube"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-youtube"/></svg><span>YouTube</span></a></li>
+    <li><a href="https://open.spotify.com/artist/3oVtU3dTk11pApcAzKdjXL" aria-label="SanderSax on Spotify"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="../shared/icons.svg#i-spotify"/></svg><span>Spotify</span></a></li>
+   </ul>
+   <a class="all" href="../">All SanderSax releases</a>
+  </div>
+ </div>
+</section>
+<script src="seek.js"></script>
+</body>
+</html>
