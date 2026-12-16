@@ -253,7 +253,7 @@ const start=()=>{measure();ready=true;draw(performance.now());wm.classList.add('
 (document.fonts&&document.fonts.load?document.fonts.load('800 100px "Syne"'):Promise.resolve()).then(start,start);
 addEventListener('resize',()=>{measure();draw(performance.now())});
 let i=0,held=false;
-if(!still&&!BAKE){setInterval(()=>{if(held||document.hidden||performance.now()<busy)return;i=(i+1)%recs.length;show(recs[i])},2600)}
+if(!still&&!BAKE){setInterval(()=>{if(held||document.hidden||performance.now()<busy)return;i=(i+1)%recs.length;show(recs[i])},8000)}
 recs.forEach(a=>{const on=()=>{held=true;show(a);i=recs.indexOf(a)},off=()=>{held=false};
  a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')on()});a.addEventListener('focus',on);a.addEventListener('pointerleave',off);a.addEventListener('blur',off)});
 
