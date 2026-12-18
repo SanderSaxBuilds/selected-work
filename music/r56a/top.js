@@ -33,7 +33,7 @@ void main(){
   vec2 fa=vec2(.5+(uv.x-.5)*.72+pan+slip*.5,.5+(uv.y-.5)*.42);
   vec3 fr=tap(A,fa)*.5+tap(A,fa-vec2(.012,0.))*.3+tap(A,fa-vec2(.028,0.))*.2;
   /* background stuff: the other set, pulled much wider, moving the other way */
-  vec3 o=smoothstep(vec3(.03),vec3(.95),fr);o=pow(o,vec3(1.32));
+  vec3 o=smoothstep(vec3(.03),vec3(.95),fr);o=pow(o,vec3(1.32));o=o/(1.+o*.7)*1.45;
   o*=1.-.36*smoothstep(.34,0.,abs(uv.y-.5))*smoothstep(.15,.4,uv.x)*smoothstep(.85,.6,uv.x);
   o*=.62+.38*smoothstep(0.,.08,uv.x)*smoothstep(1.,.92,uv.x);
   gl_FragColor=vec4(o,1.);
@@ -61,7 +61,7 @@ vec3 ptAt(sampler2D S,vec2 p){
   vec2 e=vec2(3.5/480.,3.5/270.);
   vec3 c=texture2D(S,p).rgb; float l=lm(c);
   float m=max(max(lm(texture2D(S,p+vec2(e.x,0.)).rgb),lm(texture2D(S,p-vec2(e.x,0.)).rgb)),max(lm(texture2D(S,p+vec2(0.,e.y)).rgb),lm(texture2D(S,p-vec2(0.,e.y)).rgb)));
-  return c*smoothstep(.03,.12,l-m);
+  return c*smoothstep(.14,.32,l-m);
 }
 uniform sampler2D A;
 
