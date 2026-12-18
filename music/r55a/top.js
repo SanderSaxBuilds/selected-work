@@ -36,8 +36,8 @@ void main(){
   /* background stuff: the other set, pulled much wider, moving the other way */
   vec2 fb=vec2(.5+(uv.x-.5)*.3-pan*1.6+t*.004,.5+(uv.y-.5)*.34+sin(t*.07)*.12);
   vec3 bk=tap(B,fb)*.55+tap(B,fb+vec2(.02,0.))*.45;
-  vec3 o=1.-(1.-fr)*(1.-bk*.6);
-  o=smoothstep(vec3(.02),vec3(.96),o);o=o/(1.+o*.55)*1.25;
+  vec3 o=1.-(1.-fr)*(1.-bk*.4);
+  o=smoothstep(vec3(.07),vec3(.9),o);o=pow(o,vec3(1.25));o=o/(1.+o*.55)*1.3;
   o*=1.-.36*smoothstep(.34,0.,abs(uv.y-.5))*smoothstep(.15,.4,uv.x)*smoothstep(.85,.6,uv.x);
   o*=.62+.38*smoothstep(0.,.08,uv.x)*smoothstep(1.,.92,uv.x);
   gl_FragColor=vec4(o,1.);
@@ -58,7 +58,7 @@ vec3 starAt(vec2 p){
   vec2 e=vec2(2./480.,2./270.);
   vec3 c=texture2D(K,p).rgb; float l=lm(c);
   float m=(lm(texture2D(K,p+vec2(e.x,0.)).rgb)+lm(texture2D(K,p-vec2(e.x,0.)).rgb)+lm(texture2D(K,p+vec2(0.,e.y)).rgb)+lm(texture2D(K,p-vec2(0.,e.y)).rgb))*.25;
-  return c*smoothstep(.02,.11,l-m);
+  return c*smoothstep(.05,.18,l-m);
 }
 
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -150,12 +150,12 @@ void main(){
   /* Faint 8x8 block edge and subtle grain */
   vec2 seam=step(vec2(7.15),loc);
   col*=1.-.03*max(seam.x,seam.y)*smoothstep(.06,.38,dc);
-  col+=(h(gl_FragCoord.xy+fract(t)*13.)-.5)*.03;
+  col+=(h(gl_FragCoord.xy+fract(t)*13.)-.5)*.008;
 
   float pan=sin(t*.045)*.08;
   vec2 kp=vec2(.5+(uv.x-.5)*.3-pan*1.6+t*.004,.5+(uv.y-.5)*.34+sin(t*.07)*.12);
   vec3 st=starAt(kp)*.5+starAt(kp-vec2(.006,0.))*.3+starAt(kp-vec2(.014,0.))*.2;
-  col=col*.92+st*2.2;
+  col=smoothstep(vec3(.04),vec3(.96),col)+st*1.8;
   gl_FragColor=vec4(col,1.);
 }`;
 
