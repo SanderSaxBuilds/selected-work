@@ -1,0 +1,26 @@
+@font-face{font-family:Syne;src:url(Syne-800-name.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Lineal;src:url(Lineal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Lineal;src:url(Lineal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Lineal;src:url(Lineal-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+.logo {
+  font:800 var(--size)/1.18 Syne;
+  white-space:nowrap;
+  display:flex;
+  align-items:center;
+  position:relative;
+  min-height:44px;
+  background:
+    linear-gradient(110deg,transparent 31%,var(--tint) 41%,#fffcf5 49%,transparent 61%) 100% 50%/300% 100%,
+    linear-gradient(#f9f7ed 21%,#c4baa7 41%,#fffdf5 47%,#877965 51%,#e0dcc6 61%,#fffdef 74%,#c9bb9c 88%);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:polish 7.8s ease-in-out infinite;
+}
+@keyframes polish{
+  0%,8%{background-position:100% 50%,center}
+  70%,100%{background-position:0 50%,center}
+}
+@media(prefers-reduced-motion:reduce){.logo{animation:none}}
+@media(forced-colors:active){.logo{background:none;color:LinkText}}
