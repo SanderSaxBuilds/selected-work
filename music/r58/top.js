@@ -36,12 +36,11 @@ void main(){
   /* keep stars: the brightest source pixel under this low-res pixel survives the downscale */
   vec3 pk=vec3(0.);
   for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){vec3 q=tap(A,fa+vec2(float(i)/960.,float(j)*1.6/540.));pk=dot(q,vec3(.3,.59,.11))>dot(pk,vec3(.3,.59,.11))?q:pk;}
-  c=max(c,pk*.92);
-  /* darker, more contrast, hue and saturation of the footage untouched */
-  float l=max(dot(c,vec3(.299,.587,.114)),1e-4);
-  float L=pow(smoothstep(.02,.9,l),1.15)*.95;
-  vec3 o=c*(L/l);
-  o*=1.-.22*smoothstep(.34,0.,abs(uv.y-.5))*smoothstep(.15,.4,uv.x)*smoothstep(.85,.6,uv.x);
+  float lp=dot(pk,vec3(.3,.59,.11)),lc=dot(c,vec3(.3,.59,.11));
+  c+=max(pk-c,0.)*smoothstep(.12,.3,lp-lc);
+  /* the footage as it is, only a little darker behind the logo */
+  vec3 o=c;
+  o*=1.-.16*smoothstep(.34,0.,abs(uv.y-.5))*smoothstep(.15,.4,uv.x)*smoothstep(.85,.6,uv.x);
   gl_FragColor=vec4(clamp(o,0.,1.),1.);
 }`;
 
