@@ -252,7 +252,7 @@ void main(){
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
-  const SETS = ['set_p.mp4?v=5'];
+  const SETS = ['set_p.mp4?v=6'];
   const vids = SETS.map(s => {
     const v = document.createElement('video');
     v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
