@@ -33,9 +33,13 @@ void main(){
   float pan=sin(t*.045)*.06;
   vec2 fa=vec2(.5+(uv.x-.5)*.72+pan+slip,.5+(uv.y-.5)*.86);
   vec3 c=tap(A,fa)*.6+tap(A,fa-vec2(.012,0.))*.25+tap(A,fa-vec2(.028,0.))*.15;
+  /* keep stars: the brightest source pixel under this low-res pixel survives the downscale */
+  vec3 pk=vec3(0.);
+  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){vec3 q=tap(A,fa+vec2(float(i)/960.,float(j)*1.6/540.));pk=dot(q,vec3(.3,.59,.11))>dot(pk,vec3(.3,.59,.11))?q:pk;}
+  c=max(c,pk*.92);
   /* darker, more contrast, hue and saturation of the footage untouched */
   float l=max(dot(c,vec3(.299,.587,.114)),1e-4);
-  float L=pow(smoothstep(.03,.92,l),1.25)*.94;
+  float L=pow(smoothstep(.02,.9,l),1.15)*.95;
   vec3 o=c*(L/l);
   o*=1.-.22*smoothstep(.34,0.,abs(uv.y-.5))*smoothstep(.15,.4,uv.x)*smoothstep(.85,.6,uv.x);
   gl_FragColor=vec4(clamp(o,0.,1.),1.);
@@ -136,6 +140,10 @@ void main(){
   chroma=floor(chroma*16.+.5)/16.;
 
   vec3 col=ycbcr2rgb(vec3(yRec,chroma));
+  /* a star brighter than its block comes back as one stretched pixel, in its own colour */
+  vec3 raw=texture2D(S,(floor(pos)+.5)/BR).rgb;
+  float pop=smoothstep(.12,.4,dot(raw,vec3(.299,.587,.114))-dc);
+  col=mix(col,raw*1.2,pop);
 
   /* Faint 8x8 block edge */
   vec2 seam=step(vec2(7.15),loc);
