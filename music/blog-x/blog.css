@@ -1,0 +1,225 @@
+@font-face {
+  font-family: Syne;
+  src: url("Syne-Variable.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lineal;
+  src: url("Lineal-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Brygada 1918";
+  src: url("Brygada1918.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+* { box-sizing: border-box }
+:root {
+  --paper: #0c0b0a;
+  --milk: #f6ecdb;
+  --ash: #ccbdab;
+  --ember: #ff976b;
+  --hair: #fff0d72b;
+  --gutter: clamp(21px,5.05vw,108px);
+  --ink: "Brygada 1918",serif;
+  color-scheme: dark;
+  background: var(--paper) url("stock.webp") repeat;
+  color: var(--milk);
+  font: 400 100%/1.45 Lineal,var(--ink);
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+body, h1, h2, ol, p, figure { margin: 0; padding: 0 }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: #ff976b30 }
+a:focus-visible { outline: 2px solid var(--ember); outline-offset: 5px }
+img { display: block; max-width: 100%; height: auto }
+::selection { background: #9c331c; color: white }
+
+/* A wordmark above the water and one piece of lettering in the sky. */
+header {
+  position: relative;
+  isolation: isolate;
+  height: clamp(375px,34.333vw,610px);
+}
+.sea { position: absolute; inset: 0; z-index: -1; overflow: hidden }
+.sea img { width: 100%; height: 100%; object-fit: cover; object-position: 53% center }
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(15px,2vw,37px) var(--gutter) 0;
+}
+.brand, .bar nav a { display: inline-flex; align-items: center; min-height: 48px }
+.brand { font: 800 clamp(19px,2vw,35px)/1 Syne,sans-serif }
+.brand span {
+  background:
+   linear-gradient(109deg,transparent 29%,#ff5b3644 46%,#ff855dad 76%,#ffd9bd44 95%),
+   linear-gradient(166deg,transparent 41%,#fff9ee99 52%,transparent 68%),
+   linear-gradient(#fff9eb 14%,#eee9dc 47%,#c7b9ac 54%,#fff6e7 100%);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-stroke: .32px #f8f3ea61;
+}
+.bar nav { display: flex; gap: clamp(19px,2vw,36px); font-size: clamp(16px,1.3vw,21px) }
+.bar nav a { position: relative; min-width: 44px; justify-content: center }
+.bar nav a[aria-current]::after, .bar nav a:hover::after, .single .bar nav a::after {
+  content: "";
+  position: absolute;
+  background: var(--ember);
+  inset: calc(50% + .72em) -3px auto;
+  height: 4px;
+  clip-path: polygon(1% 64%,29% 18%,73% 6%,99% 45%,64% 50%,9% 100%);
+  transform: rotate(-2deg);
+}
+h1 {
+  position: absolute;
+  top: 14.7%;
+  width: 36%;
+  left: 16.9%;
+  line-height: 1;
+}
+h1 img { width: 100% }
+
+/* Complete lines open the posts. */
+main {
+  width: min(1056px,100% - var(--gutter) * 2);
+  margin: -1.9vw auto 0;
+  position: relative;
+  padding-bottom: clamp(62px,8vw,124px);
+}
+.entries { list-style: none }
+.pair { white-space: nowrap }
+.entries li + li, .full article + article { border-top: 1px solid var(--hair) }
+.entries a {
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  align-items: center;
+  padding: clamp(21px,1.87vw,31px) 0;
+  gap: 1.6%;
+}
+.when { display: flex; gap: clamp(12px,1.3vw,22px); align-items: center }
+.phase { width: clamp(40px,3.8vw,56px); flex: none; mix-blend-mode: screen }
+time { color: var(--ash); font-size: clamp(15px,1.18vw,18px); white-space: nowrap }
+.quote, .title {
+  font: 435 clamp(23px,2.45vw,29px)/1.2 var(--ink);
+  letter-spacing: -.026em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.entries a:is(:focus-visible,:hover) .quote, a:is(:focus-visible,:hover) time,
+.full h2 a:is(:focus-visible,:hover) .title, .single .bar nav a:hover { color: var(--ember) }
+
+/* Individual pages keep the same horizon. */
+.single header { height: clamp(302px,24.43vw,445px) }
+.single h1 { top: 41.5%; left: 19.5%; width: 32%; transform: translateY(-50%) }
+.sr { clip-path: inset(50%); position: absolute; width: 1px; height: 1px; overflow: hidden }
+.single h1 time, .day { display: flex; align-items: center }
+.single h1 time { gap: 1.8vw; justify-content: center; color: var(--milk) }
+.day img { width: 8.1vw }
+.day img + img { margin-left: -2.35vw; transform: translateY(-4%) rotate(3deg) }
+.month { font: 410 2.65vw/1.09 var(--ink); letter-spacing: -.032em }
+.month span { display: block; font: 400 1.41vw/1.6 Lineal,var(--ink); letter-spacing: normal }
+.full main, .single main { width: min(100% - var(--gutter) * 2, 610px) }
+.single main { margin-top: 1.35vw }
+.sparse main, .full main { width: min(100% - var(--gutter) * 2, 645px) }
+.sparse .words p, .brief p { text-wrap: balance }
+.title { display: block; margin: 0 0 .85em; font-size: clamp(30px,3.6vw,50px) }
+.words {
+  font: 400 21px/1.57 var(--ink);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  color: #f4eada;
+}
+.words p { white-space: pre-wrap; text-wrap: pretty }
+.words p ~ p { margin-top: 1.03em }
+figure { margin-top: 1.65em }
+figure a { display: grid; place-items: center; min-width: 44px; min-height: 44px; width: fit-content; max-width: 100%; margin: auto }
+.neighbors {
+  display: flex;
+  margin: clamp(48px,5.5vw,92px) 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+  justify-content: space-between;
+}
+.neighbors a { display: flex; gap: 14px; align-items: center; min-height: 52px }
+.neighbors:not(:has(a)) { display: none }
+.neighbors .phase { width: 42px }
+.direction { display: block; color: var(--milk); font-size: 17px }
+.neighbors time { font-size: 15px }
+.newer { flex-direction: row-reverse; text-align: right; margin-left: auto }
+.full article { padding-block: clamp(32px,4vw,56px) }
+.full article:first-child { padding-top: 10px }
+.full h2 { font-weight: 400; margin-bottom: 20px }
+.full h2 a { display: block }
+.full h2 .when { min-height: 48px }
+.full h2 .phase { width: 44px }
+.full h2 .title { margin: 18px 0 0 }
+
+@media (min-width: 1778px) {
+  header { height: 34.333vw }
+  .single header { height: 24.43vw }
+}
+@media (max-width: 1092px) {
+  h1 { width: 392px; left: calc(53% - 394px) }
+  .entries a { grid-template-columns: 28% 1fr }
+}
+@media (max-width: 920px) {
+  header { height: 37vw; min-height: 290px }
+  h1 { width: 40%; left: 10%; top: 19% }
+  .entries a { grid-template-columns: 1fr; gap: 11px; padding-block: 25px }
+  .quote { font-size: 27px }
+  .phase { width: 38px }
+  .when { gap: 10px }
+  .single .sea img { object-position: 55% 50% }
+  .single h1 { width: 46%; left: 7%; top: 45% }
+  .day img { width: 10.6vw }
+  .month { font-size: 3.9vw }
+  .month span { font-size: 2.1vw }
+}
+@media (max-width: 650px) {
+  header { height: clamp(300px,78vw,412px) }
+  .sea img { object-position: 50% 50% }
+  h1 { left: 2.2%; top: 29%; width: 54% }
+  .brand { font-size: clamp(16px,4.75vw,23px) }
+  .bar { padding-top: 10px }
+  .bar nav { gap: 16px; font-size: 15px }
+  .bar nav a { min-height: 46px }
+  .quote { font-size: clamp(23px,5.9vw,27px); line-height: 1.24; letter-spacing: -.02em }
+  .entries a { padding-block: 23px; gap: 10px }
+  .entries li:first-child a { padding-top: 6px }
+  .entries .phase { width: 34px; margin-left: -3px }
+  .single header { height: clamp(248px,71vw,370px); min-height: 0 }
+  .single h1 { left: 2%; width: 48%; top: 39% }
+  .single h1 time { flex-direction: column; gap: 2px }
+  .day img { width: clamp(52px,14.8vw,71px) }
+  .day img + img { margin-left: -4.6vw }
+  .month { font: 400 clamp(15px,4vw,19px)/1.2 Lineal,var(--ink); letter-spacing: normal }
+  .month span { font: inherit; display: inline }
+  .single .sea img { object-position: 72% 50% }
+  .single main { margin-top: 4px }
+  .words { font-size: 19px; line-height: 1.55 }
+  .neighbors { padding-top: 17px }
+  .neighbors a { gap: 7px }
+  .neighbors time { font-size: 13px }
+  .neighbors .phase { width: 32px }
+  .direction { font-size: 16px }
+  .full article:first-child { padding-top: 2px }
+}
+@media (max-width: 375px) {
+  .brand { font-size: 4.58vw }
+  .bar nav { gap: 9px; font-size: 14px }
+  .neighbors .phase { display: none }
+}
+@media (forced-colors: active) {
+  .brand span { background: none; color: LinkText }
+  .bar nav a[aria-current] { text-decoration: underline }
+  a:focus-visible { outline-color: Highlight }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none; transition: none; scroll-behavior: auto }
+}
