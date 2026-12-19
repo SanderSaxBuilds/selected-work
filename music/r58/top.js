@@ -137,7 +137,7 @@ void main(){
   vec3 ycc0=rgb2ycbcr(texture2D(S,clamp(cBlk,0.,1.)).rgb);
   vec3 ycc1=rgb2ycbcr(texture2D(S,clamp(cBlkD,0.,1.)).rgb);
   vec2 chroma=mix(ycc0.yz,ycc1.yz,.36);
-  chroma=floor(chroma*16.+.5)/16.;
+  chroma=floor(chroma*64.+.5)/64.;
 
   vec3 col=ycbcr2rgb(vec3(yRec,chroma));
   /* a star brighter than its block comes back as one stretched pixel, in its own colour */
