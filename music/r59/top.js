@@ -1,4 +1,4 @@
-/* r59: the owner's own picks (eclipse flare, searchlights, eclipse crescent, fog lamps, blood moon, bonfire sparks, lamp lightning), zoomed, stretched and bent so they are hard to name, then Neon's r50e 8x8 JPEG pass with bigger blocks and fine grain.
+/* r59: the owner's own picks (eclipse ring, eclipse flare, eclipse crescent, fog lamps, blood moon, bonfire sparks, lamp lightning), zoomed, stretched and bent so they are hard to name, then Neon's r50e 8x8 JPEG pass with bigger blocks and fine grain.
    One video, plain cuts, darker with more contrast, no second layer. Plays at rest, pauses during scroll. ?at=seconds freezes a frame. */
 (() => {
   const cv = document.getElementById('fx');
@@ -252,7 +252,7 @@ void main(){
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
-  const SETS = ['set_p.mp4?v=3'];
+  const SETS = ['set_p.mp4?v=4'];
   const vids = SETS.map(s => {
     const v = document.createElement('video');
     v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
