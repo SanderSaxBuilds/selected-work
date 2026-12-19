@@ -1,0 +1,93 @@
+body {
+  --base: #191310;
+  --ink: #fff7e6;
+  --muted: #debea0;
+  --accent: #f7ce8d;
+  --line: #caab80;
+  --logo: clamp(25px,3.2vw,50px);
+  position: relative; isolation: isolate; min-height: 100svh;
+}
+body::before {
+  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: url("stars.svg") top center / 1180px auto repeat;
+  opacity: .78;
+}
+.mast { flex-direction: column; gap: 14px; padding-top: clamp(28px,4.35vw,66px) }
+.mast h1, .back { color: var(--muted); font-size: clamp(22px,2vw,30px) }
+.moon {
+  background: url("moon.webp") center / contain no-repeat;
+  aspect-ratio: 1; pointer-events: none;
+  mask-image: radial-gradient(closest-side, #000 65%, #000c 74%, transparent 82%);
+}
+.rise {
+  position: absolute; inset: 0; overflow: hidden; z-index: -1;
+  pointer-events: none;
+}
+.rise::before {
+  content: ""; position: absolute; inset: 0;
+  background: url("dust.webp") center top / 916px auto; opacity: .13;
+}
+.index .moon {
+  position: absolute; z-index: -1; width: min(62vw,900px);
+  left: max(-23vw,calc(50% - 1080px)); top: clamp(290px,24vw,374px);
+}
+.index::after {
+  content: ""; position: absolute; inset: 0; z-index: -3;
+  background: radial-gradient(ellipse at 5% 680px, #614d3f, transparent min(76vw,1120px));
+}
+.index main { max-width: 1200px; margin: auto; padding: clamp(80px,7.8vw,126px) 0 118px }
+ol { --step: 15%; --mark: 34px; --air: clamp(72px, 7.6vw, 128px); position: relative }
+li { position: relative; width: 100% }
+li + li { margin-top: var(--air) }
+li a {
+  display: block; width: fit-content; max-width: calc(100% - var(--start) - 3%);
+  margin-left: var(--start); position: relative; padding: 0 0 0 48px;
+}
+li:nth-child(4n+1) { --start: 28% }
+li:nth-child(even) { --start: calc(28% + var(--step)) }
+li:nth-child(4n+3) { --start: calc(28% + var(--step) * 2) }
+.star { width: var(--mark, 27px); height: auto; fill: var(--accent) }
+li .star { position: absolute; left: 0; top: -5px }
+li:not(:last-child)::after {
+  content: ""; position: absolute; pointer-events: none;
+  top: 32px; height: calc(100% + var(--air) - 40px);
+  width: var(--step); left: calc(var(--start) + var(--mark) / 2);
+  background: url("trace.svg") center / 100% 100% no-repeat;
+}
+li:nth-child(4n+3)::after, li:nth-child(4n+4)::after {
+  transform: scaleX(-1); left: calc(var(--start) + var(--mark) / 2 - var(--step));
+}
+time { font-size: clamp(16px,1.34vw,20px); color: var(--muted) }
+li span {
+  display: block; margin-top: .1em; font-size: clamp(34px,4.35vw,66px);
+  font-weight: 400; letter-spacing: -.04em; line-height: 1.04;
+}
+li a:hover span, li a:focus-visible span { color: var(--accent) }
+li a:hover .star, li a:focus-visible .star { fill: white }
+.entry::before {
+  mask-image: linear-gradient(90deg, black, transparent 32% 68%,black);
+}
+.entry nav { margin-top: 58px }
+.entry main { width: min(580px, 87%); margin-inline: auto; padding-bottom: 56px }
+.entry .moon { margin: 15px auto 8px; width: clamp(110px,10vw,145px) }
+article header { text-align: center }
+article h1 { font-size: clamp(40px,4.9vw,73px); font-weight: 400; margin: .14em 0 .3em }
+article .star { display: block; margin: auto }
+.prose { margin-top: 1.8em }
+@media (max-width: 800px) {
+  body { --logo: clamp(24px, 7.6vw, 36px) }
+  .mast { gap: 2px; padding-top: 25px }
+  .index .moon { width: min(110vw,550px); left: -30vw; top: auto; bottom: -110px }
+  .index::after { background: radial-gradient(ellipse at 5% 95%, #594335, transparent 90vw) }
+  .index main { padding: 65px 0 clamp(280px,82vw,430px) }
+  ol { --step: 9%; --mark: 26px; --air: 76px }
+  li:nth-child(4n+1) { --start: 5% }
+  li:nth-child(even) { --start: calc(5% + var(--step)) }
+  li:nth-child(4n+3) { --start: calc(5% + var(--step) * 2) }
+  li a { padding-left: 34px }
+  li .star { top: 0 }
+  li span { font-size: clamp(29px,8.2vw,47px) }
+  .entry .moon { margin: 23px auto 14px }
+  .entry::before { mask-image: linear-gradient(black, transparent 410px) }
+  .entry main { padding-bottom: 52px }
+}

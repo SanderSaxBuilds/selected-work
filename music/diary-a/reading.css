@@ -1,0 +1,80 @@
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("SourceSerif4.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("SourceSerif4-Italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+* { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100% }
+body {
+  margin: 0; font: 400 18px/1.4 Lineal, "Source Serif 4", serif;
+  background: var(--base); color: var(--ink); overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, h5, h6, ol, li, p, blockquote { margin: 0; padding: 0 }
+h1, h2, h3, h4, h5, h6 { font-weight: 500; text-wrap: balance; line-height: 1.06; letter-spacing: -.037em }
+ol { list-style: none }
+a { color: inherit; text-decoration: none; text-underline-offset: .22em; text-decoration-thickness: 1px }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+.mast {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-inline: auto; color: #f3eee5;
+}
+.brand {
+  display: inline-flex; align-items: center; position: relative;
+  min-height: 48px; white-space: nowrap; font: 800 var(--logo, 32px)/1.2 Syne;
+}
+.brand span {
+  background: linear-gradient(102deg, #f5efe6, #e8b376 26%, #e45838 48%, #f6f1e8 70%, #9bb0a3 90%, #f5efe6);
+  background-clip: text; -webkit-background-clip: text; color: transparent;
+}
+.brand canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+.brand.ready span { opacity: 0 }
+.mast h1, .back { font-size: clamp(21px, 2.15vw, 32px); font-weight: 400; letter-spacing: -.035em }
+.back, .record { display: inline-flex; min-height: 48px; align-items: center }
+.back, .prose a { text-decoration-line: underline }
+.record { gap: .6em; color: var(--accent); margin-top: 1.1em; font-size: 17px; font-weight: 500 }
+.record svg { flex: none }
+img { display: block; width: 100%; height: auto }
+.cover { margin: 1.8em 0 }
+.prose {
+  font: 400 clamp(18px, 1.4vw, 20px)/1.7 "Source Serif 4", serif;
+  font-optical-sizing: auto; max-width: 29em; margin-top: 1.55em;
+  text-wrap: pretty;
+}
+.prose p { white-space: pre-wrap }
+.prose a { text-decoration-color: var(--line); padding-block: .38em }
+.prose > * + * { margin-top: 1.1em }
+.prose :is(h2,h3,h4,h5,h6) {
+  font-family: Lineal, "Source Serif 4", serif; margin: 1.4em 0 .52em;
+  line-height: 1.22; letter-spacing: -.02em;
+}
+.prose h2 { font-size: 1.55em }
+.prose h3 { font-size: 1.32em }
+.prose :is(h4,h5,h6) { font-size: 1.18em }
+.prose :is(h2,h3,h4,h5,h6) + p { margin-top: 0 }
+.prose blockquote { padding-left: 1.15em; border-left: 2px solid var(--accent); font-style: italic }
+.prose img { margin: 1.2em 0 }
+.prose img:only-child { margin: 0 }
+.prose img + br { display: none }
+nav { display: flex; align-items: start; gap: 1.25em; margin-top: clamp(56px,6.4vw,95px) }
+nav a { max-width: 48%; font-size: clamp(18px, 1.65vw, 24px); letter-spacing: -.02em; line-height: 1.23; padding: .35em 0 }
+nav small { display: block; color: var(--muted); font-size: 15px; margin-bottom: .38em; letter-spacing: 0 }
+nav [rel="next"] { margin-left: auto; text-align: right }
+@media (hover: hover) {
+  .record:hover, nav a:hover, .prose a:hover, .back:hover { text-decoration: underline; color: var(--accent) }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
+@media (forced-colors: active) {
+  .brand canvas { display: none }
+  .brand span, .brand.ready span { background: none; opacity: 1; color: LinkText }
+}

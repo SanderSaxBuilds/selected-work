@@ -1,0 +1,74 @@
+body {
+  position: relative; min-height: 100svh; isolation: isolate;
+  --base: #0c0b0a;
+  --ink: #f7f3ea;
+  --muted: #b9b3a9;
+  --accent: #ff694c;
+  --line: #b98171;
+  --edge: clamp(22px,6vw,102px);
+  --logo: clamp(25px,3.45vw,50px);
+}
+body::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: url("grain.webp") repeat; opacity: .057;
+}
+.mast, main { width: min(1240px, 100% - 2 * var(--edge)) }
+.mast { padding-block: clamp(26px,4.2vw,66px) }
+main { margin: 0 auto; padding-block: clamp(36px,4vw,72px) 78px }
+.mast h1, .back { display: flex; align-items: center; gap: .44em }
+.mast h1::before, .back::before { content: none }
+.sleeves {
+  display: grid; grid-template-columns: minmax(0, .97fr) minmax(0, 1fr);
+  gap: clamp(60px, 8.3vw, 134px); align-items: start;
+}
+.stand { position: sticky; top: 48px; min-width: 0 }
+.print { display: block; position: relative; width: 100% }
+.print::before, .print::after {
+  content: ""; position: absolute; inset: -10px; pointer-events: none;
+  --arm: linear-gradient(#99958c 0 0);
+  background: var(--arm) left top / 12px 1px, var(--arm) left top / 1px 12px,
+              var(--arm) right bottom / 12px 1px, var(--arm) right bottom / 1px 12px;
+  background-repeat: no-repeat;
+}
+.print::after { transform: scaleX(-1) }
+.numeral {
+  display: grid; place-items: center; aspect-ratio: 1; background: #201d19;
+  color: var(--accent); line-height: 1; font-size: min(24vw, 338px); letter-spacing: -.08em;
+}
+ol { align-self: center }
+li + li { margin-top: clamp(20px,3vw,50px) }
+li a { position: relative; display: block; padding: 10px 0; color: #a6a097 }
+time { display: block; font-size: clamp(16px,1.25vw,19px); letter-spacing: -.015em; color: var(--muted) }
+li span, .note h1 {
+  display: block; font-size: clamp(36px,4.24vw,64px); font-weight: 500;
+  letter-spacing: -.048em; line-height: 1.04; margin-top: .14em;
+}
+.current { color: var(--ink) }
+.current time, .note time { color: var(--accent) }
+.current::before {
+  position: absolute; top: calc(50% + 9px); left: -36px;
+  content: ""; width: 13px; aspect-ratio: 1; background: var(--accent); border-radius: 50%;
+}
+.note { width: 100%; max-width: 580px; align-self: center }
+.note h1 { margin-top: .24em }
+.plain { display: block }
+.plain .note { margin: auto }
+nav { justify-content: space-between }
+nav [rel="next"]:only-child { margin-left: 0; text-align: left }
+@media (max-width: 900px) {
+  body { --logo: clamp(20px, 6.4vw, 42px); --edge: clamp(21px, 7vw, 48px) }
+  .mast, main { max-width: 580px }
+  .mast { padding: 18px 0 24px }
+  .mast h1, .back { font-size: 20px }
+  main { padding-block: 12px 55px }
+  .sleeves { display: block }
+  .stand { position: static; margin-bottom: 40px }
+  .print::before, .print::after { inset: -7px }
+  li span, .note h1 { font-size: clamp(32px, 9vw, 52px) }
+  .current::before { display: none }
+  li a { color: var(--ink); padding: 7px 0 }
+  li + li { margin-top: 17px }
+  li time { font-size: 15px }
+  .numeral { font-size: 43vw }
+  .prose { margin-top: 1.25em }
+}

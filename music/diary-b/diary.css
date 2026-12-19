@@ -1,0 +1,61 @@
+body {
+  display: flex; flex-direction: column; min-height: 100svh;
+  --base: #231e1a;
+  --ink: #2d231b;
+  --muted: #70594a;
+  --accent: #963724;
+  --line: #925844;
+  --logo: clamp(26px, 2.8vw, 40px);
+  --paper: min(95vw, 1040px);
+}
+.mast {
+  width: var(--paper); padding-block: clamp(23px, 3.4vw, 53px);
+  padding-inline: 2%;
+}
+.mast h1, .back { position: relative; font-size: clamp(23px,2.5vw,34px); text-decoration: none }
+.mast h1::after, .back::after {
+  content: ""; position: absolute; inset: calc(100% + 2px) -7% auto; height: 10px;
+  background: url("pencil.svg") center / 100% 100% no-repeat;
+}
+.mast .back:hover { color: #ffb09b }
+main {
+  position: relative; width: var(--paper); margin: auto;
+  background: #eee6d8 url("paper.webp") center top / 100% auto repeat-y;
+  flex: 1; padding: clamp(58px, 6.6vw, 104px) 0 112px;
+}
+main::before {
+  content: ""; position: absolute; right: 9%; top: 0; width: clamp(21px,2.5vw,34px);
+  height: clamp(74px,7.5vw,113px); background: #963724;
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 83%,0 100%);
+}
+article { display: grid; grid-template-columns: 12.6% minmax(0, 53.5%); gap: 11.5%; align-items: start }
+article + article { margin-top: clamp(65px,6.5vw,100px) }
+time {
+  color: var(--accent); display: block; justify-self: center; text-align: center;
+  font-size: clamp(15px,1.3vw,17px); line-height: 1.27; transform: rotate(-4deg); padding-top: 2px;
+}
+time b { display: block; font-size: clamp(46px,5vw,68px); line-height: .9; font-weight: 400; letter-spacing: -.075em; margin-bottom: .12em }
+time span { display: block }
+article > .ink > h1, article > .ink > h2 { font-size: clamp(34px, 3.75vw, 54px); letter-spacing: -.048em }
+article > .ink > h2 a { display: inline-flex; align-items: center; min-height: 48px }
+article > .ink > h2 a:hover { color: var(--accent) }
+.prose { margin-top: 1em; line-height: 1.65 }
+.prose > * + * { margin-top: .78em }
+.record { margin-top: .7em }
+nav { width: 53.5%; margin-left: 24.1% }
+.entry main { padding-top: clamp(86px,9vw,150px) }
+@media (max-width: 760px) {
+  body { --paper: 100%; --logo: clamp(20px, 6.5vw, 38px) }
+  .mast { padding: 15px 6.5% 23px }
+  .mast h1, .back { font-size: 21px }
+  .mast h1::after, .back::after { top: 97% }
+  main, .entry main { padding: 50px 6% 80px 10%; background-size: 163% auto; background-position: 46% top }
+  main::before { right: 7%; height: 59px }
+  article { display: block }
+  article + article { margin-top: 54px }
+  time { font-size: 16px; display: flex; align-items: baseline; gap: .28em; justify-self: start; transform: rotate(-2deg); margin-bottom: 13px }
+  time b { font-size: 26px; letter-spacing: -.035em; margin-bottom: 0 }
+  article > .ink > h1, article > .ink > h2 { font-size: clamp(32px, 8.7vw, 42px) }
+  .prose { margin-top: .78em }
+  nav { width: auto; margin-left: 0 }
+}
