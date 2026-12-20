@@ -257,7 +257,10 @@ void main(){
     const v = document.createElement('video');
     v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
     v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    v.autoplay = true; v.setAttribute('autoplay', '');
     v.src = s;
+    /* iPhone Safari does not fetch a detached video until play() is called, so start it now */
+    if (!still && AT === null) v.play().catch(() => {});
     return v;
   });
   const vtex = vids.map(() => {
@@ -272,7 +275,7 @@ void main(){
     ]) gl.texParameteri(gl.TEXTURE_2D, p, v);
     return tx;
   });
-  const ready = v => new Promise(r => v.readyState >= 2 ? r() : v.addEventListener('loadeddata', r, { once: true }));
+  const ready = v => new Promise(r => { if (v.readyState >= 2) return r(); v.addEventListener('loadeddata', r, { once: true }); v.addEventListener('playing', r, { once: true }); });
   const seek = (v, s) => new Promise(r => { v.addEventListener('seeked', r, { once: true }); v.currentTime = s % (v.duration || 30); });
   const playAll = () => vids.forEach(v => { if (v.paused) v.play().catch(() => {}); });
   const pauseAll = () => vids.forEach(v => { if (!v.paused) v.pause(); });
@@ -286,11 +289,13 @@ void main(){
       await new Promise(r => setTimeout(r, 600));
       draw(clock);
       await new Promise(r => setTimeout(() => { draw(clock); r(); }, 200));
+      cv.classList.add('on');
       window.__ready = 1;
       return;
     }
     playAll();
     draw(clock);
+    cv.classList.add('on');
     go();
   });
 
