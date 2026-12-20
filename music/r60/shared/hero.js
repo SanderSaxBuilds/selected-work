@@ -1,12 +1,13 @@
 /* Only attach the selected film when motion is allowed and the cover is in view.
    The first frame is a separate responsive image, including without JavaScript. */
 (() => {
-  const stage = document.querySelector('.hero');
-  const video = stage.querySelector('video');
+  const stage = document.querySelector('.eye-book, .opening');
+  const frame = stage.querySelector('.print');
+  const video = frame.querySelector('video');
   const toggle = stage.querySelector('button');
-  const wide = matchMedia('(min-aspect-ratio: 11/10)');
+  const wide = matchMedia('(min-width: 800px), (min-width: 640px) and (orientation: landscape)');
   const still = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
-  const initial = stage.getBoundingClientRect();
+  const initial = frame.getBoundingClientRect();
   let inView = initial.top < innerHeight && initial.bottom > 0;
   let scrolling = 0;
   let stopped = !!navigator.connection?.saveData;
@@ -82,6 +83,12 @@
   new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
     update();
-  }).observe(stage);
+  }).observe(frame);
+  addEventListener('pagehide', () => { inView = false; update(); });
+  addEventListener('pageshow', () => {
+    const rect = frame.getBoundingClientRect();
+    inView = rect.top < innerHeight && rect.bottom > 0;
+    update();
+  });
   update();
 })();
