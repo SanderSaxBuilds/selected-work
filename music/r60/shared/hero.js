@@ -1,94 +1,90 @@
-/* Only attach the selected film when motion is allowed and the cover is in view.
-   The first frame is a separate responsive image, including without JavaScript. */
+/* The picture also serves as the fallback when playback is unavailable. */
 (() => {
-  const stage = document.querySelector('.eye-book, .opening');
-  const frame = stage.querySelector('.print');
-  const video = frame.querySelector('video');
-  const toggle = stage.querySelector('button');
+  const print = document.querySelector('.opening .print');
+  if (!print) return;
+  const video = print.querySelector('video');
   const wide = matchMedia('(min-width: 800px), (min-width: 640px) and (orientation: landscape)');
   const still = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
-  const initial = frame.getBoundingClientRect();
-  let inView = initial.top < innerHeight && initial.bottom > 0;
-  let scrolling = 0;
-  let stopped = !!navigator.connection?.saveData;
-  let failed = false;
-  let requested = false;
-  let ticket = 0;
+  const connection = navigator.connection;
+  let scrolling = 0, generation = 0;
+  let pageActive = true, started = false, failed = false;
+  let visible = inView();
 
+  function inView() {
+    const r = print.getBoundingClientRect();
+    return r.bottom > 0 && r.top < innerHeight;
+  }
+  function allowed() {
+    return pageActive && visible && !scrolling && !document.hidden &&
+      !still.matches && !connection?.saveData && !failed;
+  }
+  function stop() {
+    generation++;
+    started = false;
+    video.pause();
+  }
+  function fallback() {
+    failed = true;
+    video.classList.remove('ready');
+    stop();
+  }
   function update() {
-    toggle.hidden = still.matches || failed;
-    toggle.classList.toggle('play', stopped);
-    toggle.setAttribute('aria-label', stopped ? 'Play motion' : 'Pause motion');
-    if (stopped || scrolling || !inView || document.hidden || toggle.hidden) {
-      if (requested || !video.paused) {
-        ++ticket;
-        requested = false;
-        video.pause();
-      }
+    if (!allowed()) {
+      if (started || !video.paused) stop();
       return;
     }
-    if (requested || !video.paused) return;
+    if (started || !video.paused) return;
     if (!video.hasAttribute('src')) {
       video.muted = true;
       video.src = wide.matches ? 'wide.mp4' : 'portrait.mp4';
     }
-    const id = ++ticket;
-    requested = true;
+    started = true;
+    const id = ++generation;
     video.play().then(() => {
-      if (id === ticket) requested = false;
+      if (generation === id) started = false;
     }).catch(() => {
-      if (id !== ticket) return;
-      requested = false;
-      stopped = true;
-      update();
+      if (generation === id) fallback();
     });
   }
-
   function reset() {
-    ++ticket;
-    requested = failed = false;
+    stop();
+    failed = false;
     video.classList.remove('ready');
-    video.pause();
     video.removeAttribute('src');
     video.load();
+    visible = inView();
     update();
   }
-  function hush() {
+  function onScroll() {
     clearTimeout(scrolling);
     scrolling = setTimeout(() => {
       scrolling = 0;
+      visible = inView();
       update();
     }, 240);
     update();
   }
-
   video.addEventListener('playing', () => {
-    if (!video.paused) video.classList.add('ready');
+    if (!allowed()) stop();
+    else if (!video.paused) video.classList.add('ready');
   });
   video.addEventListener('error', () => {
-    failed = true;
-    video.classList.remove('ready');
-    update();
-  });
-  toggle.addEventListener('click', () => {
-    stopped = !stopped;
-    update();
+    if (video.hasAttribute('src')) fallback();
   });
   wide.addEventListener('change', reset);
   still.addEventListener('change', reset);
+  connection?.addEventListener?.('change', reset);
   document.addEventListener('visibilitychange', update);
-  for (const name of ['scroll','wheel','touchmove']) {
-    addEventListener(name, hush, {passive:true});
+  for (const event of ['wheel', 'touchmove', 'scroll']) {
+    addEventListener(event, onScroll, {passive: true});
   }
-  new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    update();
-  }).observe(frame);
-  addEventListener('pagehide', () => { inView = false; update(); });
-  addEventListener('pageshow', () => {
-    const rect = frame.getBoundingClientRect();
-    inView = rect.top < innerHeight && rect.bottom > 0;
-    update();
-  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }).observe(print);
+  }
+  addEventListener('pagehide', () => { pageActive = false; update(); });
+  addEventListener('pageshow', () => { pageActive = true; visible = inView(); update(); });
   update();
 })();
