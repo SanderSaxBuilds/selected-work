@@ -1,90 +1,49 @@
-/* The picture also serves as the fallback when playback is unavailable. */
+/* The first frame of each film is the picture itself, so the page never waits for it. */
 (() => {
   const print = document.querySelector('.opening .print');
   if (!print) return;
   const video = print.querySelector('video');
   const wide = matchMedia('(min-width: 800px), (min-width: 640px) and (orientation: landscape)');
   const still = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
-  const connection = navigator.connection;
-  let scrolling = 0, generation = 0;
-  let pageActive = true, started = false, failed = false;
-  let visible = inView();
+  let timer = 0, visible = true, active = true, failed = false, lastY = scrollY;
 
-  function inView() {
-    const r = print.getBoundingClientRect();
-    return r.bottom > 0 && r.top < innerHeight;
-  }
-  function allowed() {
-    return pageActive && visible && !scrolling && !document.hidden &&
-      !still.matches && !connection?.saveData && !failed;
-  }
-  function stop() {
-    generation++;
-    started = false;
-    video.pause();
-  }
-  function fallback() {
-    failed = true;
-    video.classList.remove('ready');
-    stop();
-  }
+  const allowed = () => active && visible && !timer && !document.hidden && !failed &&
+    !still.matches && !navigator.connection?.saveData;
   function update() {
-    if (!allowed()) {
-      if (started || !video.paused) stop();
-      return;
-    }
-    if (started || !video.paused) return;
+    if (!allowed()) { if (!video.paused) video.pause(); return; }
     if (!video.hasAttribute('src')) {
       video.muted = true;
-      video.src = wide.matches ? 'wide.mp4' : 'portrait.mp4';
+      video.preload = 'auto';
+      video.src = wide.matches ? 'wide.mp4?v=65' : 'portrait.mp4?v=65';
     }
-    started = true;
-    const id = ++generation;
-    video.play().then(() => {
-      if (generation === id) started = false;
-    }).catch(() => {
-      if (generation === id) fallback();
-    });
+    if (video.paused) video.play().catch(e => { if (e.name === 'NotAllowedError') failed = true; });
   }
   function reset() {
-    stop();
     failed = false;
     video.classList.remove('ready');
     video.removeAttribute('src');
     video.load();
-    visible = inView();
     update();
   }
-  function onScroll() {
-    clearTimeout(scrolling);
-    scrolling = setTimeout(() => {
-      scrolling = 0;
-      visible = inView();
-      update();
-    }, 240);
+  /* Hold the picture only while the page really moves. */
+  addEventListener('scroll', () => {
+    if (Math.abs(scrollY - lastY) < 2) return;
+    lastY = scrollY;
+    clearTimeout(timer);
+    timer = setTimeout(() => { timer = 0; update(); }, 150);
     update();
-  }
-  video.addEventListener('playing', () => {
-    if (!allowed()) stop();
-    else if (!video.paused) video.classList.add('ready');
-  });
+  }, {passive: true});
+  video.addEventListener('playing', () => video.classList.add('ready'));
   video.addEventListener('error', () => {
-    if (video.hasAttribute('src')) fallback();
+    if (video.hasAttribute('src')) { failed = true; video.classList.remove('ready'); }
   });
+  /* A tap wakes the film on phones that block it at first, for example in low power mode. */
+  addEventListener('pointerup', () => { if (failed && !video.error) { failed = false; update(); } }, {passive: true});
   wide.addEventListener('change', reset);
-  still.addEventListener('change', reset);
-  connection?.addEventListener?.('change', reset);
+  still.addEventListener('change', update);
   document.addEventListener('visibilitychange', update);
-  for (const event of ['wheel', 'touchmove', 'scroll']) {
-    addEventListener(event, onScroll, {passive: true});
-  }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      update();
-    }).observe(print);
-  }
-  addEventListener('pagehide', () => { pageActive = false; update(); });
-  addEventListener('pageshow', () => { pageActive = true; visible = inView(); update(); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(print);
+  addEventListener('pagehide', () => { active = false; update(); });
+  addEventListener('pageshow', () => { active = true; update(); });
   update();
 })();
