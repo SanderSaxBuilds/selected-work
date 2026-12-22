@@ -77,7 +77,7 @@ html:not(.js) .plain a{display:block;padding:10px 0}
 @media (prefers-reduced-motion:reduce){.js #index,.js.open #index{transition:none}}
 #cut{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
 #tt a{position:absolute;left:0;top:0;width:100%;height:104px;display:flex;align-items:center;padding:0 var(--g);font-weight:700;color:#f2f0ea;visibility:hidden}
-#tt span{white-space:nowrap;font-size:min(calc((100vw - 34px)/var(--w)),58px);line-height:1}
+#tt span{white-space:nowrap;font-size:min(calc((100vw - 34px)/var(--w)),58px);line-height:1;padding-top:.28em}
 #tt a:hover{color:#5fe08a}
 @media(min-width:900px){#tt a{height:140px}#tt span{font-size:min(calc((100vw - 5vw)/var(--w)),96px)}}
 </style>
@@ -149,7 +149,7 @@ const pl=$('.plats'),R=$$('#tt a'),cv=$('#cut'),g=cv.getContext('2d'),im=$('.cov
 R.forEach(a=>a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))to(+a.dataset.s)}));
 const cut=(o,t,W,H,c)=>{const on=o>.001&&im.naturalWidth;cv.style.visibility=on?'visible':'hidden';if(!on){R.forEach(e=>e.style.visibility='hidden');return}
 const d=Math.min(devicePixelRatio||1,2),w=Math.round(W*d),h=Math.round(H*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
-const N=R.length,B=W<900?104:140,G=R.map((_,i)=>{const q=Math.abs(i-t);return o*(q<1?mix(B,B*.46,q):q<2?mix(B*.46,8,q-1):8)}),k=im.naturalWidth,sx=(c.x-W/H*c.h/2)*k,sw=W/H*c.h*k,sy=(c.y-c.h/2)*k,sh=c.h*k,b=i=>H*(.1+.76*(i+.5)/N);
+const N=R.length,B=W<900?104:140,G=R.map((_,i)=>{const q=Math.abs(i-t);return o*(q<1?mix(B,B*.52,q):q<2?mix(B*.52,B*.38,q-1):q<3?mix(B*.38,8,q-2):8)}),k=im.naturalWidth,sx=(c.x-W/H*c.h/2)*k,sw=W/H*c.h*k,sy=(c.y-c.h/2)*k,sh=c.h*k,b=i=>H*(.1+.76*(i+.5)/N);
 const f=Math.floor(t),u=t-f,anc=mix(b(f),b(Math.min(N-1,f+1)),u);
 // how far everything has moved apart above the open cut
 let ab=0;for(let i=0;i<N;i++)ab+=i<f?G[i]:i===f?mix(G[i]/2,G[i],u):i===f+1?G[i]/2*u:0;
@@ -158,7 +158,7 @@ for(let i=0;i<=N;i++){const q=i<N?b(i):H,a=p,e=q+(i===N?ab:0),top=i===0?0:a+y,bo
  if(bot>0&&top<H){const s0=i===0?Math.max(0,-y):a,yy=s0+y;const s1=Math.min(q+(i===N?H:0),H-y);const ya=clamp(sy+s0/H*sh,0,k),yb=clamp(sy+s1/H*sh,0,k);if(yb>ya)g.drawImage(im,sx,ya,sw,yb-ya,0,yy,W,(yb-ya)/sh*H+.6);
   if(i===0&&y>0){}
  }
- if(i<N){const e=R[i],z=G[i]/B;e.style.visibility=z>.3?'visible':'hidden';e.style.opacity=ss(.3,.5,z);e.style.transform=`translateY(${q+y+G[i]/2-B/2}px)`;e.style.clipPath=`inset(${Math.max(0,(B-G[i])/2)}px 0)`;e.firstChild.style.transform=`scale(${Math.min(1,.25+z*.75)})`;e.firstChild.style.transformOrigin='0 50%';y+=G[i]}
+ if(i<N){const e=R[i],z=G[i]/B;e.style.visibility=z>.18?'visible':'hidden';e.style.opacity=ss(.18,.36,z);e.style.transform=`translateY(${q+y+G[i]/2-B/2}px)`;e.style.clipPath=`inset(${Math.max(0,(B-G[i])/2)}px 0)`;e.firstChild.style.transform=`scale(${Math.min(1,.25+z*.75)})`;e.firstChild.style.transformOrigin='0 50%';y+=G[i]}
  p=q}
 };
 // the links live inside the photograph, scrolling walks through them
