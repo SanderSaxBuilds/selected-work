@@ -14,7 +14,7 @@
     if (!video.hasAttribute('src')) {
       video.muted = true;
       video.preload = 'auto';
-      video.src = wide.matches ? 'wide.mp4?v=65' : 'portrait.mp4?v=65';
+      video.src = wide.matches ? 'wide.mp4?v=66' : 'portrait.mp4?v=66';
     }
     if (video.paused) video.play().catch(e => { if (e.name === 'NotAllowedError') failed = true; });
   }

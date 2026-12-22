@@ -17,14 +17,12 @@ a{text-decoration:none}
 .print{overflow:hidden;z-index:-1;inset:0;pointer-events:none}
 .opening .print{margin:0}
 .opening .placed{z-index:1}
-.opening nav a{min-width:44px;justify-content:center}
 .opening a:focus-visible{outline-offset:0}
 .opening .logo{font-weight:800}
 .print video{opacity:0}
 .print video.ready{opacity:1}
 .opening .placed{margin:0;line-height:1;width:max-content;white-space:nowrap}
 .opening a.placed{display:flex;min-height:44px;align-items:center}
-.opening nav a{text-decoration:underline;text-decoration-thickness:.052em;text-underline-offset:.2em}
 .logo{
  font-family:Syne;
  background:linear-gradient(#fff7ea,#fff7ea 19%,#baac97 43%,#fffdf5 47%,#82725b 52%,#e0dcc6 64%,#fffdef 74%,#c9bb9c);
@@ -32,7 +30,6 @@ a{text-decoration:none}
 }
 .day .logo{background-image:linear-gradient(#30261e,#5b5143 28%,#b6ab98 46%,#403228 49%,#1c1915 58%,#6b5f53 72%,#2e2926)}
 @media (hover:hover){
- .opening nav a:hover{text-decoration-thickness:.13em}
  .tl a:hover .t{text-decoration:underline;text-underline-offset:.17em}
 }
 @media (min-width:800px),(min-width:640px) and (orientation:landscape){
@@ -114,15 +111,19 @@ a{text-decoration:none}
 @media (max-width:350px){
  .opening a.logo{font-size:14px}
  .opening time.placed{font-size:12px}
- .opening nav a.placed{font-size:15px}
 }
 @media (min-width:640px) and (max-width:799px) and (orientation:landscape){
  .opening time.placed{font-size:12px}
  .opening a.logo{font-size:14px}
- .opening nav a.placed{font-size:13px}
 }
 @media (forced-colors:active){
  .opening .placed{color:CanvasText!important}
  .opening a.placed{color:LinkText!important}
  .opening .placed{-webkit-text-stroke:0}
+}
+/* Phones: the whole title sits above the picture, and the picture sits a little lower to use the room under it. */
+@media (max-width:639px),(max-width:799px) and (orientation:portrait){
+ :is(.holdat,.red-sun-bushehir,.full-extension,.through-the-time,.my-dose) .print>*{top:6.5%}
+ :is(.holdat,.red-sun-bushehir,.full-extension,.through-the-time,.my-dose) .print picture *{top:0}
+ :is(.holdat,.red-sun-bushehir,.full-extension,.through-the-time,.my-dose) .print::after{content:"";position:absolute;inset:0 0 auto;height:17%;background:linear-gradient(var(--paper) 39%,transparent)}
 }
