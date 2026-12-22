@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4d4c42">
+<title>FULL EXTENSION, SanderSax</title>
+<meta name="description" content="FULL EXTENSION by SanderSax, 23 February 2026. 7 tracks.">
+<link rel="icon" href="data:,">
+<link rel="preload" as="font" type="font/woff" href="../fonts/SportingGrotesque-Bold.woff" crossorigin>
+<link rel="preload" as="image" href="../covers/fullext-1800.webp">
+<script>document.documentElement.className="js"</script>
+<style>
+@font-face{font-family:'Sporting Grotesque';src:url(../fonts/SportingGrotesque-Bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:'Sporting Grotesque';src:url(../fonts/SportingGrotesque-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000;color:#f2f0ea;font:400 16px/1.45 'Sporting Grotesque',Verdana,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid #f2f0ea;outline-offset:4px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ol,ul{list-style:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:root{--g:max(16px,2.4vw)}
+body{background:#000;overflow-x:clip}
+.logo{position:absolute;z-index:7;left:var(--g);right:var(--g);top:max(18px,env(safe-area-inset-top),2.2vw);display:block}
+.logo img{display:block;width:100%;height:auto}
+.stage{position:fixed;left:0;top:0;width:100%;height:100lvh;overflow:clip;background:#000}
+.cam{position:absolute;left:0;top:0;width:4000px;height:4000px;transform-origin:0 0}
+.cam>.cover{position:absolute;left:0;top:0;width:4000px;height:4000px;display:block}
+.cam .q{position:absolute;left:0;top:0;transform-origin:0 0}
+.cam a{position:absolute;white-space:nowrap;font-weight:700;line-height:1;pointer-events:auto}
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.cam .hole{background-size:cover;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+main{position:relative;z-index:3;pointer-events:none}
+main a,main button{pointer-events:auto}
+.first{position:relative;height:100svh}
+.sh{position:absolute;left:0;right:0;pointer-events:none;opacity:0}.sh.b{bottom:0;height:56%;background:linear-gradient(to top,#000,transparent)}.sh.t{top:0;height:24%;background:linear-gradient(#000,transparent)}
+.ttl{position:absolute;z-index:2;left:var(--g);right:16px;bottom:max(84px,calc(env(safe-area-inset-bottom) + 84px))}
+.ttl a{display:block;width:fit-content}
+.ttl h1,.ttl h2{font-weight:700;font-size:min(calc((100vw - 32px)/var(--w,5)),62px);line-height:1;letter-spacing:-.012em;text-wrap:balance}
+.long h1,.long h2{font-size:clamp(27px,7.6vw,36px);line-height:1.06}
+.ttl p{margin-top:12px;font-size:15px}
+.nx{position:relative;height:100svh;margin-top:60vh}
+.run{position:relative}
+.plats{padding:16vh var(--g) 24vh;max-width:1200px}
+.plats h2{font-weight:400;font-size:17px;margin-bottom:18px}
+.plats ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.plats a{display:flex;align-items:center;min-height:56px;font-weight:700;font-size:min(5.1vw,34px);line-height:1.05}
+.plats a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.bar{position:fixed;z-index:20;left:var(--g);right:var(--g);bottom:max(20px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;pointer-events:none}
+.bar>*{pointer-events:auto;display:flex;align-items:center;min-height:48px;padding:0 20px;font-weight:700;font-size:15px;background:#000;color:#f2f0ea}
+.bar .go{background:#f2f0ea;color:#000}
+#index{position:relative;z-index:12;background:#000;padding:110px var(--g) 110px}
+.js #index{position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;visibility:hidden;clip-path:circle(0 at calc(100% - 90px) calc(100% - 44px));transition:clip-path .5s cubic-bezier(.6,0,.1,1),visibility 0s .5s}
+.js.open #index{visibility:visible;clip-path:circle(150vmax at calc(100% - 90px) calc(100% - 44px));transition:clip-path .65s cubic-bezier(.5,0,.2,1),visibility 0s}
+.open{overflow:hidden}
+#index .c{display:grid;gap:44px}
+#index h3{font-weight:400;font-size:16px;margin-bottom:8px;color:#a9a69d}
+#index li a{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;padding:9px 0;font-weight:700;font-size:clamp(20px,5.6vw,26px);line-height:1.15}
+#index li time{font-weight:400;font-size:13px;color:#a9a69d;white-space:nowrap}
+#index li a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+html:not(.js) .plain{padding:0 var(--g) 60px;font-size:22px}
+html:not(.js) .plain a{display:block;padding:10px 0}
+.js .plain{display:none}
+@media (min-width:900px){
+ .logo{right:auto;width:42%}
+ .ttl{bottom:104px}
+ .ttl h1,.ttl h2{font-size:min(6.6vw,15vh)}
+ .long h1,.long h2{font-size:min(3.7vw,8vh);max-width:22em}
+ .ttl p{font-size:17px}
+ #index{padding-top:120px}
+ #index .c{grid-template-columns:1fr 1fr;gap:6vw}
+ #index li a{font-size:clamp(20px,2vw,32px)}
+}
+@media (prefers-reduced-motion:reduce){.js #index,.js.open #index{transition:none}}
+#iris{position:absolute;left:0;top:0;width:4000px;height:4000px;image-rendering:pixelated}
+.cam a[data-s]{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#f0f0dc}
+.cam a small{font-size:.55em;font-weight:400;margin-top:.3em}
+.cam a:hover{color:#f4f04a}
+</style>
+</head>
+<body class="fullext">
+<div class="stage"><div class="cam" id="cam"><img class="cover" src="../covers/fullext-1800.webp" width="1800" height="1800" alt="FULL EXTENSION cover"><a class="hole" href="../face/" tabindex="-1" aria-hidden="true" style="left:854.48px;top:855.48px;width:1973.04px;height:1973.04px;background-image:url(../covers/face-640.webp);background-position:62% 44%;-webkit-mask-image:url(../parts/hole-fullext.webp);mask-image:url(../parts/hole-fullext.webp)"></a><div class="dim"></div><canvas id="iris" width="1000" height="1000" aria-hidden="true"></canvas><a href="https://open.spotify.com/track/4aRJrjkYF8T17NjJICZkKV" data-s="1.15" data-y="0.2926" style="left:1220px;width:1240px;top:1048px;height:244.57px;font-size:152px"><span>Django</span></a><a href="https://open.spotify.com/track/2rZt1Mkp1CH9fulH3IQSZ8" data-s="1.15" data-y="0.3537" style="left:1220px;width:1240px;top:1292.57px;height:244.57px;font-size:131.74px"><span>If You Want!</span></a><a href="https://open.spotify.com/track/4xx6dVvrIwPwcN03nM92j5" data-s="1.15" data-y="0.4149" style="left:1220px;width:1240px;top:1537.14px;height:244.57px;font-size:75.73px"><span>Blurry Drive-Throughs</span><small>feat. Lil Zatee</small></a><a href="https://open.spotify.com/track/5KYmTjD9sT8odUJNurv1jr" data-s="1.15" data-y="0.4760" style="left:1220px;width:1240px;top:1781.71px;height:244.57px;font-size:67.22px"><span>James Blame (aVOIDant)</span></a><a href="https://open.spotify.com/track/4jvPiC3Jpdc5iVhnTDlwZl" data-s="1.15" data-y="0.5371" style="left:1220px;width:1240px;top:2026.29px;height:244.57px;font-size:152px"><span>Brain Body</span></a><a href="https://open.spotify.com/track/2IXis1BXFSuW7w2oamvEU1" data-s="1.15" data-y="0.5983" style="left:1220px;width:1240px;top:2270.86px;height:244.57px;font-size:114.46px"><span>Key to a Heart</span></a><a href="https://open.spotify.com/track/2TWBj9CWesAjf2mv8FROyX" data-s="1.15" data-y="0.6594" style="left:1220px;width:1240px;top:2515.43px;height:244.57px;font-size:111.56px"><span>Wings Extendo</span></a></div><i class="sh b"></i><i class="sh t" style="opacity:0.82"></i></div>
+<a class="logo" href="../" aria-label="SanderSax, front page"><img src="../logo-fullext.webp" width="1600" height="145" alt="SanderSax"></a>
+<main>
+<header class="first"><div class="ttl" style="--w:7.86"><h1>FULL EXTENSION</h1><p><time datetime="2026-02-23">23 February 2026</time></p></div></header>
+<div id="in"></div>
+<div class="run" style="height:110lvh"></div><section class="plats "><h2>The whole album</h2><ul><li><a href="https://open.spotify.com/album/4deXNq63BUeTqYFaASXiu4">Spotify</a></li><li><a href="https://music.apple.com/us/album/full-extension/6795421704">Apple Music</a></li><li><a href="https://music.youtube.com/playlist?list=OLAK5uy_k3kvlCmxK2ESLUNzIamHwjNzI0y15TEOY">YouTube Music</a></li><li><a href="https://www.youtube.com/playlist?list=OLAK5uy_k3kvlCmxK2ESLUNzIamHwjNzI0y15TEOY">YouTube</a></li><li><a href="https://music.amazon.com/albums/B0HBV2XT3V">Amazon Music</a></li><li><a href="https://tidal.com/album/547011912">TIDAL</a></li><li><a href="https://www.deezer.com/album/1039844172">Deezer</a></li><li><a href="https://soundcloud.com/user-785950860/sets/full-extension">SoundCloud</a></li><li><a href="https://www.boomplay.com/albums/EQUj8xUQu-rQfzDJMHgKA1je">Boomplay</a></li><li><a href="https://www.iheart.com/artist/sandersax-33520732/albums/full-extension-420169581/">iHeartRadio</a></li><li><a href="https://www.pandora.com/artist/sandersax/full-extension/AL3wpvPvJv9PP2Z">Pandora</a></li><li><a href="https://music.apple.com/us/album/full-extension/6795421704?app=itunes">iTunes</a></li><li><a href="https://www.amazon.com/dp/B0HBV2XT3V">Amazon</a></li></ul></section><div class="plain"><a href="https://open.spotify.com/track/4aRJrjkYF8T17NjJICZkKV">Django</a><a href="https://open.spotify.com/track/2rZt1Mkp1CH9fulH3IQSZ8">If You Want!</a><a href="https://open.spotify.com/track/4xx6dVvrIwPwcN03nM92j5">Blurry Drive-Throughs</a><a href="https://open.spotify.com/track/5KYmTjD9sT8odUJNurv1jr">James Blame (aVOIDant)</a><a href="https://open.spotify.com/track/4jvPiC3Jpdc5iVhnTDlwZl">Brain Body</a><a href="https://open.spotify.com/track/2IXis1BXFSuW7w2oamvEU1">Key to a Heart</a><a href="https://open.spotify.com/track/2TWBj9CWesAjf2mv8FROyX">Wings Extendo</a><a href="https://open.spotify.com/album/4deXNq63BUeTqYFaASXiu4">Spotify</a><a href="https://music.apple.com/us/album/full-extension/6795421704">Apple Music</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_k3kvlCmxK2ESLUNzIamHwjNzI0y15TEOY">YouTube Music</a><a href="https://www.youtube.com/playlist?list=OLAK5uy_k3kvlCmxK2ESLUNzIamHwjNzI0y15TEOY">YouTube</a><a href="https://music.amazon.com/albums/B0HBV2XT3V">Amazon Music</a><a href="https://tidal.com/album/547011912">TIDAL</a><a href="https://www.deezer.com/album/1039844172">Deezer</a><a href="https://soundcloud.com/user-785950860/sets/full-extension">SoundCloud</a><a href="https://www.boomplay.com/albums/EQUj8xUQu-rQfzDJMHgKA1je">Boomplay</a><a href="https://www.iheart.com/artist/sandersax-33520732/albums/full-extension-420169581/">iHeartRadio</a><a href="https://www.pandora.com/artist/sandersax/full-extension/AL3wpvPvJv9PP2Z">Pandora</a><a href="https://music.apple.com/us/album/full-extension/6795421704?app=itunes">iTunes</a><a href="https://www.amazon.com/dp/B0HBV2XT3V">Amazon</a></div>
+<footer class="nx"><div class="ttl long" style="--w:6.555"><a href="../face/"><h2>i look. at YOUR! FACE! and i FUCKING! feel nothing.</h2><p><time datetime="2026-01-06">6 January 2026</time></p></a></div></footer>
+</main>
+<div class="bar"><a class="go" href="#in" data-t="Tracks" data-n="../face/">Tracks</a><button id="all" type="button" aria-expanded="false" aria-controls="index">All releases</button></div>
+<nav id="index" aria-label="All releases"><div class="c">
+<div><h3>Albums</h3><ul><li><a href="../holdat/"><span>HOLDAT!</span><time datetime="2026-10-02">2 October 2026</time></a></li><li><a href="../red-sun-bushehir/"><span>Red Sun: Bushehir</span><time datetime="2026-08-20">20 August 2026</time></a></li><li><a href="../magic-worn-off/"><span>Magic Worn Off</span><time datetime="2026-08-19">19 August 2026</time></a></li><li><a href="../full-extension/"><span>FULL EXTENSION</span><time datetime="2026-02-23">23 February 2026</time></a></li><li><a href="../face/"><span>i look. at YOUR! FACE! and i FUCKING! feel nothing.</span><time datetime="2026-01-06">6 January 2026</time></a></li></ul></div>
+<div><h3>Singles</h3><ul><li><a href="../through-the-time/"><span>Through the Time</span><time datetime="2026-11-10">10 November 2026</time></a></li><li><a href="../breadcrumbs/"><span>Breadcrumbs</span><time datetime="2026-10-30">30 October 2026</time></a></li><li><a href="../on-sound/"><span>On Sound</span><time datetime="2026-10-29">29 October 2026</time></a></li><li><a href="../fantasy/"><span>Fantasy</span><time datetime="2026-10-14">14 October 2026</time></a></li><li><a href="../my-dose/"><span>My Dose</span><time datetime="2026-10-09">9 October 2026</time></a></li><li><a href="../panned-out/"><span>Panned Out</span><time datetime="2026-10-05">5 October 2026</time></a></li></ul></div>
+<div><h3>More</h3><ul><li><a href="../"><span>Front page</span></a></li><li><a href="../blog/"><span>Blog</span></a></li><li><a href="https://www.tiktok.com/@sandersax_create"><span>TikTok</span></a></li><li><a href="https://www.instagram.com/sandersax_character/"><span>Instagram</span></a></li></ul></div>
+</div></nav>
+<script>
+const P={"fx":0.46,"fy":0.45,"o":[0.46025,0.4605,0.46534],"z":0.62,"a":1.15,"d":0,"b":[0.72,0.7],"t":0.82};
+Object.assign(P,{M:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,[450,465],[450,470],[445,470],[445,470],[445,475],[445,475],[445,480],[445,480],[440,480],[440,485],[440,485],[435,490],[430,490],[430,495],[425,495],[425,500],[420,500],[420,505],[420,505],[420,505],[415,510],[415,510],[415,510],[415,515],[410,515],[410,515],[410,515],[405,520],[405,520],[400,520],[400,525],[400,525],[395,525],[395,530],[395,530],[390,530],[390,530],[390,530],[390,535],[390,535],[390,530],[390,530],[390,530],[390,530],[390,530],[390,530],[390,530],[390,530],[395,525],[395,525],[395,525],[395,525],[395,525],[395,525],[400,520],[400,520],[400,520],[400,520],[405,520],[405,515],[405,515],[405,515],[410,515],[410,510],[410,510],[415,505],[415,505],[415,505],[415,500],[415,500],[420,500],[420,495],[420,495],[425,490],[425,490],[430,490],[430,485],[430,485],[435,485],[435,485],[435,485],[435,485],[435,480],[435,480],[440,480],[440,480],[440,475],[445,475],0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+k(A,n){const p=at(pl),c=lim({x:.46,y:.476,h:A<1?.76:.64},A);return[[1.05,c,1],[p-.6,c],[p,lim({x:.46,y:.476,h:.4},A),1],[n-1.2,c,1]]},
+f(s,n){const p=at(pl),t=ss(.3,1.1,s)*(1-ss(n-1.15,n-.45,s)),b=ss(p-.75,p-.3,s)*(1-ss(n-1.35,n-1.05,s));eye(t);dim.style.opacity=b;
+R.forEach(e=>{const w=half(+e.dataset.y,t)*4000;e.style.clipPath=`inset(0 ${Math.max(0,620-w)}px)`;e.style.visibility=w>8&&b<.6&&s<p?'visible':'hidden'})}});
+const doc=document,root=doc.documentElement,$=(s,e=doc)=>e.querySelector(s),$$=(s,e=doc)=>[...e.querySelectorAll(s)],U=4000;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+{
+  const b=$('#all'),x=$('#index'),t=b.textContent;x.inert=true;
+  const f=v=>{root.classList.toggle('open',v);b.setAttribute('aria-expanded',v);b.textContent=v?'Close':t;x.inert=!v;(v?$('a',x):b).focus({preventScroll:true})};
+  b.addEventListener('click',()=>f(!root.classList.contains('open')));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('open'))f(false)});
+}
+const stage=$('.stage'),cam=$('#cam'),hole=$('.hole'),dim=$('.dim'),go=$('.go'),sb=$('.sh.b'),st=$('.sh.t');
+// cameras are {x,y,h} in cover units, h = how much of the cover the screen height shows
+const lim=(c,A)=>{const h=Math.min(c.h,1,1/A),w=h*A;return{x:clamp(c.x,w/2,1-w/2),y:clamp(c.y,h/2,1-h/2),h}};
+const rest=A=>lim(A<1?{x:P.fx,y:.5,h:1}:{x:.5,y:P.fy,h:1/A},A);
+const box=(x0,y0,x1,y1,A)=>lim({x:(x0+x1)/2,y:(y0+y1)/2,h:Math.max(y1-y0,(x1-x0)/A)},A);
+const push=(a,b,p)=>{const k=b.h/a.h;if(Math.abs(k-1)<1e-3)return{x:mix(a.x,b.x,p),y:mix(a.y,b.y,p),h:mix(a.h,b.h,p)};const e=Math.pow(k,p),q=(1-e)/(1-k);return{x:mix(a.x,b.x,q),y:mix(a.y,b.y,q),h:a.h*e}};
+const aim=(c,W,H)=>{const s=H/c.h/U;cam.style.transform=`translate(${W/2-c.x*U*s}px,${H/2-c.y*U*s}px) scale(${s})`};
+const path=(K,s)=>{if(s<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(s<=K[i][0]){const a=K[i-1],b=K[i],p=(s-a[0])/(b[0]-a[0]);return push(a[1],b[1],b[2]?ss(0,1,p):p)}return K[K.length-1][1]};
+// where an element of the page starts, in screens
+const at=e=>e.offsetTop/stage.clientHeight;
+const last=()=>(root.scrollHeight-innerHeight)/stage.clientHeight;
+const to=s=>scrollTo({top:s*stage.clientHeight,behavior:still?'auto':'smooth'});
+const end=A=>{const[x,y,w]=P.o;return box(x-w*P.z,y-w*P.z,x+w*P.z,y+w*P.z,A)};
+// scroll is the only clock, nothing moves by itself
+let kick=()=>{};
+const run=f=>{
+  let c=scrollY,d=1,was=0;kick=()=>{d=1};
+  const t=(now=0)=>{
+    const g=scrollY,z=1-Math.exp(-(now-was)/42);was=now;
+    if(Math.abs(g-c)>.3){c+=(g-c)*(still?1:z);d=1}else if(c!==g){c=g;d=1}
+    if(d){
+      d=0;const W=stage.clientWidth,H=stage.clientHeight,q=c/H,n=last();f(q,W,H,W/H);
+      sb.style.opacity=Math.max(P.b[0]*(1-ss(0,.6,q)),P.b[1]*ss(n-.7,n-.1,q));st.style.opacity=P.t*(1-ss(0,.5,q));
+      const e=root.scrollHeight-innerHeight-c<H*.45;
+      if(go.dataset.e!==String(e)){go.dataset.e=e;go.textContent=e?'Go in':go.dataset.t;go.href=e?go.dataset.n:'#in'}
+    }
+    requestAnimationFrame(t);
+  };
+  addEventListener('resize',kick);if(doc.fonts)doc.fonts.ready.then(kick);
+  // arriving from Listen on the front page
+  if(location.hash==='#in'){history.scrollRestoration='manual';scrollTo(0,P.a*stage.clientHeight);c=scrollY;history.replaceState(null,'',location.pathname)}
+  t();
+};
+go.addEventListener('click',e=>{if(go.dataset.e!=='true'){e.preventDefault();to(P.a)}});
+
+const pl=$('.plats'),R=$$('.cam a[data-s]'),cv=$('#iris'),g=cv.getContext('2d'),im=$('.cover'),src=document.createElement('canvas');src.width=src.height=1000;let was=-1,rdy=0;
+$('.cam').append(dim);R.forEach(e=>$('.cam').append(e));
+const load=()=>{const q=src.getContext('2d');q.imageSmoothingEnabled=true;q.drawImage(im,0,0,1000,1000);rdy=1;was=-1;kick()};im.complete&&im.naturalWidth?load():im.addEventListener('load',load);
+// the iris is an ellipse, every row of it is squeezed outwards as the pupil widens
+const R0=y=>{const q=1-((y-.476)/.292)**2;return q>0?.322*Math.sqrt(q):0};
+const half=(y,t)=>{const m=P.M[Math.floor(y*200)],w=m?(m[1]-m[0])/2000:0;return mix(w,R0(y)*.90,t)};
+const eye=t=>{if(!rdy||Math.abs(t-was)<1e-4)return;was=t;g.clearRect(0,0,1000,1000);if(t<.002)return;g.imageSmoothingEnabled=false;g.fillStyle='#000';
+for(let j=0;j<200;j++){const y=j/200+.0025,r=R0(y);if(r<.01)continue;const m=P.M[j],a=m?m[0]:460,b=m?m[1]:460,L=Math.round((.46-r)*200)*5,Q=Math.round((.46+r)*200)*5,h=half(y,t)*1000,l=Math.round((460-h)/5)*5,q=Math.round((460+h)/5)*5;
+g.drawImage(src,L,j*5,Math.max(1,a-L),5,L,j*5,Math.max(1,l-L),5);g.drawImage(src,b,j*5,Math.max(1,Q-b),5,q,j*5,Math.max(1,Q-q),5);
+if(m){const k=clamp(1-t*3);g.fillRect(l,j*5,q-l,5);if(k){g.globalAlpha=k;g.drawImage(src,a,j*5,b-a,5,l,j*5,q-l,5);g.globalAlpha=1}}else g.fillRect(l,j*5,q-l,5)}};
+// the links live inside the photograph, scrolling walks through them
+$$('.cam a[data-s]').forEach(a=>a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))to(+a.dataset.s)}));
+run((s,W,H,A)=>{
+  const n=last(),K=[[0,rest(A)],...P.k(A,n),[n,end(A),1]],c=path(K,s);aim(c,W,H);
+  dim.style.opacity=P.d*ss(.35,.9,s)*(1-ss(n-1.1,n-.35,s));
+  hole.style.opacity=P.keep?1:1-ss(.2,.6,s)+ss(n-1,n-.6,s);
+  if(P.f)P.f(s,n,A,W,H,c);
+});
+</script>
+</body>
+</html>
