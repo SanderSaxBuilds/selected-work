@@ -1,0 +1,55 @@
+@font-face{font-family:Syne;src:url(../fonts/Syne-800-name.woff2) format('woff2');font-weight:800;font-display:block}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Lineal;src:url(../fonts/Lineal-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{--edge:clamp(20px,3.6vw,84px);--ground:#000;--ink:#fff;--mark:#fff}
+html{font:18px/1.3 Lineal,sans-serif;font-synthesis:none;-webkit-text-size-adjust:100%;color:var(--ink);background:var(--ground)}
+body{margin:0;min-height:100svh;background:var(--ground)}
+h1,h2,figure,ol,ul,p{margin:0;padding:0}
+ol,ul{list-style:none}
+a{color:inherit;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.symbols{position:absolute;pointer-events:none}
+.away{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.world{position:relative;isolation:isolate;overflow:hidden;height:100svh;min-height:560px}
+.pic{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--ground);pointer-events:none}
+.pic img,.pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pic img{object-fit:cover;object-position:var(--at,50% 50%)}
+.pic canvas{opacity:0;transition:opacity .4s}
+.pic canvas.on{opacity:1}
+.pic::after{content:"";position:absolute;inset:0;background:var(--shade,none)}
+.bar{position:absolute;z-index:2;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:clamp(8px,1.4vw,28px) var(--edge) 0;font-size:clamp(14px,1.1vw,21px)}
+.logo{font-family:Syne;font-weight:800;font-size:clamp(19px,2.05vw,42px);letter-spacing:-.025em;line-height:1;min-height:44px;display:flex;align-items:center;
+ background:linear-gradient(#fff7ea 30%,#baac97 46%,#fffdf5 49%,#82725b 53%,#e0dcc6 61%,#fffdef 68%,#c9bb9c 76%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.day .logo{background-image:linear-gradient(#30261e 30%,#5b5143 44%,#40281f 50%,#1c0c0a 60%,#6b4a3d 72%,#2e1614)}
+h1{font-weight:700;line-height:.94;letter-spacing:-.028em}
+/* a single says its name quietly, an album may be loud */
+.single h1{font-size:clamp(29px,2.6vw,54px);letter-spacing:-.022em;line-height:1}
+/* tracks: names only, never a wall of them */
+.tl a{display:flex;align-items:center;min-height:max(40px,2.1em);line-height:1.1;letter-spacing:-.012em;font-weight:500;font-size:clamp(17px,1.32vw,27px)}
+.tl .t{min-width:0;overflow-wrap:anywhere}
+.tl small{font-size:.76em;letter-spacing:0;opacity:.8;white-space:nowrap}
+/* where to listen */
+.go{font-size:clamp(16px,1.12vw,23px);font-weight:500;line-height:1.1}
+.go ul{display:flex;flex-wrap:wrap;gap:0 clamp(18px,1.7vw,36px)}
+@media (max-width:799px){.go ul{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 30px}}
+.go a{display:flex;align-items:center;gap:.5em;min-height:44px;white-space:nowrap}
+.go svg{flex:none;width:1.05em;height:1.05em;fill:var(--mark)}
+.go .lead{font-weight:700}
+@media (hover:hover){.tl a:hover .t,.go a:hover,.end a:hover{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.2em}}
+/* buying, following, home */
+.end{display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(24px,3vw,64px);padding:clamp(10px,1.2vw,24px) var(--edge) max(16px,env(safe-area-inset-bottom));font-size:clamp(14px,.92vw,18px);background:var(--ground);color:color-mix(in srgb,var(--ink) 84%,var(--ground))}
+.end ul{display:flex;flex-wrap:wrap;gap:0 1.3em}
+.end a{display:inline-flex;align-items:center;gap:.45em;min-height:44px}
+.end svg{width:1.05em;height:1.05em;fill:currentColor}
+.end .buy a{display:inline;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;padding-block:.8em}
+.end .all{color:var(--ink);font-weight:700}
+.end .by{margin-left:auto}
+@media (max-width:799px){.end{padding-top:18px}.end>*{flex:1 0 100%}.end .by{margin:8px 0 0;flex-basis:100%}.end ul{gap:0 1.5em}}
+@media (forced-colors:active){.logo{-webkit-text-fill-color:LinkText;background:none}}
+/* pages that travel while you scroll: the screen stays, the picture moves on */
+.stage{position:relative;height:100svh;min-height:560px;overflow:hidden;isolation:isolate}
+.live.far{height:var(--far,230svh);overflow:clip}
+.live.far .stage{position:sticky;top:0}
+.far{height:auto;overflow:visible}
