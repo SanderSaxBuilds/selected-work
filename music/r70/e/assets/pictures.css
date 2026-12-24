@@ -1,0 +1,76 @@
+/* Each plate has a complete composition at time zero. Only the companion moves. */
+.scene{isolation:isolate;overflow:hidden;contain:paint;background:var(--night);pointer-events:auto}
+.scene img,.scene span{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.scene :is(span,img){animation-play-state:paused}
+.scene.live :is(span,img){animation-play-state:running}
+.scene .ripple{height:39.9%;top:60.1%;mix-blend-mode:screen;animation:glints 7s cubic-bezier(.3,.1,.6,.95) infinite both}
+.scene .r1{animation-delay:-2.3s}
+.scene .r2{animation-delay:-4.7s}
+@keyframes glints{
+ 0%,100%{opacity:0;transform:translateY(-1%)}
+ 40%{opacity:.68}
+ 88%{opacity:0;transform:translateY(5%)}
+}
+.scene .coal{height:62%;mask-image:linear-gradient(90deg,transparent,#000 48% 55%,transparent);mask-size:190% 100%;animation:cross 9s cubic-bezier(.55,.05,.35,1) infinite alternate}
+.scene .sunshaft{mask-image:linear-gradient(108deg,transparent 28%,#000 39% 54%,#0005 56% 58%,transparent 69%);mask-size:245% 100%;animation:cross 7.8s cubic-bezier(.2,.08,.8,.92) infinite alternate}
+@keyframes cross{0%{mask-position:3% 0;opacity:.45}55%{opacity:1}100%{mask-position:98% 0;opacity:.82}}
+.scene .beam{mask:linear-gradient(90deg,transparent,#000 41% 59%,transparent) center/100% 100% no-repeat;animation:extension 9.7s cubic-bezier(.7,0,.25,1) infinite}
+@keyframes extension{
+ 0%,100%{mask-size:73% 100%;opacity:.82}
+ 38%,54%{mask-size:310% 100%;opacity:1}
+ 83%{mask-size:40% 100%;opacity:.35}
+}
+.face .scene{display:flex;flex-direction:column;justify-content:space-between;background:#151408}
+.scene .row{position:relative;display:flex;flex:none;height:11.3%;width:max-content;animation:scan 83s linear infinite}
+.scene .row img,.scene .mountains img,.scene .stars img{position:static;flex:none;height:100%;width:auto}
+.scene .row:nth-child(2n){animation-direction:reverse;animation-delay:-24s}
+.scene .row:nth-child(3n){animation-delay:-46s;animation-duration:105s}
+.scene .green{position:static;height:30%;object-fit:cover;object-position:50% 64%}
+@keyframes scan{to{transform:translate3d(-50%,0,0)}}
+.scene .fall{width:78%;height:52%;top:0;left:4%;animation:fall 12s cubic-bezier(.36,.07,.54,1) infinite}
+.scene .last{left:20%;top:39%;width:67%;height:44.67%;animation-name:sink}
+.scene .last img{transform:rotate(180deg)}
+.scene .wire{mask:linear-gradient(112deg,transparent 32%,#000 44% 47%,transparent 57%) 0 0/330% 100% no-repeat;animation:travel 5.8s cubic-bezier(.62,.02,.3,1) infinite}
+@keyframes travel{0%{mask-position:100% 0}85%,100%{mask-position:0 0}}
+@keyframes fall{
+ 0%,100%{transform:translate(0,0);opacity:1}
+ 27%{transform:translate(7%,6%);opacity:1}
+ 55%{opacity:.88}
+ 73%{transform:translate(9%,139%);opacity:0}
+ 76%{transform:translate(-2%,-12%);opacity:0}
+}
+@keyframes sink{
+ 0%,100%{transform:translate(0,0);opacity:.88}
+ 22%{opacity:1;transform:translate(-5%,10%)}
+ 52%{opacity:.9}
+ 66%{transform:translate(-9%,132%);opacity:0}
+ 81%{transform:translate(1%,-12%);opacity:0}
+}
+.scene .orbit{top:26%;height:7%;mix-blend-mode:screen;opacity:.8;mask:linear-gradient(#0000,#000 52%,transparent 97%)}
+.scene .stars{display:flex;height:30%;width:max-content;mix-blend-mode:screen;animation:scan 107s linear infinite}
+.scene .torch{mask:radial-gradient(ellipse 17% 50% at 50% 98%,#000 10%,#000a 45%,transparent 94%) 0% 0 / 210% 100% no-repeat;animation:cross 8s cubic-bezier(.68,.04,.28,1) infinite alternate}
+.scene .spot{mask:linear-gradient(112deg,transparent 36%,#000b 44%,#000 51%,#000b 57%,transparent 63%) 0 0/232% 100% no-repeat;animation:house 11s cubic-bezier(.4,0,.3,1) infinite alternate}
+@keyframes house{0%{mask-position:77% 0}46%,57%{mask-position:47% 0}100%{mask-position:17% 0}}
+.scene .mountains{height:100%;display:flex;width:max-content;animation:peaks 92s linear infinite}
+.scene .mountains img:nth-child(2){transform:scaleX(-1)}
+@keyframes peaks{to{transform:translate3d(-66.6666667%,0,0)}}
+.scene .clay{top:0;left:0;width:100%;height:100%}
+.scene .portal{left:45.9%;top:27.6%;width:13.9%;height:20.7%;background:#080708;clip-path:polygon(6% 0,97% 5%,92% 91%,0 100%);animation:vial 14s ease-in-out infinite}
+.scene .portal img{object-fit:cover}
+.scene .inner{animation:inside 14s ease-in-out infinite}
+.my-dose .scene>img{transform-origin:53% 38%;animation:enter 14s ease-in-out infinite}
+@keyframes vial{
+ 0%,100%{transform:scale(1.03);opacity:.85}
+ 44%,54%{transform:scale(2.73);opacity:1}
+ 87%{transform:scale(1.03);opacity:.6}
+}
+@keyframes enter{0%,87%,100%{transform:scale(1)}44%,54%{transform:scale(2.65)}}
+@keyframes inside{0%,100%{opacity:.08;transform:scale(1.6)}37%,56%{opacity:1;transform:scale(1.1)}86%{opacity:0;transform:scale(1.6)}}
+.scene .lamps{mix-blend-mode:screen;mask:linear-gradient(transparent 12%,#000 37% 48%,transparent 60%) 50% 70%/100% 200% no-repeat;animation:bend 5.6s cubic-bezier(.5,.1,.72,.61) infinite}
+@keyframes bend{0%{mask-position:50% 66%;opacity:.72}62%{opacity:.96}88%{mask-position:50% -66%;opacity:0}89%{mask-position:50% 66%;opacity:0}100%{opacity:.72}}
+/* Keep the print in its opening exposure until it is decoded and visible. */
+.scene:not(.live) :is(img,span){animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.scene :is(img,span){animation-play-state:paused!important}}
+
+.scene:not(.decoded){background:var(--night) var(--still) center/100% 100% no-repeat}
+.scene:not(.decoded)>*{visibility:hidden}
