@@ -4,7 +4,9 @@
 @font-face{font-family:Lineal;src:url(../fonts/Lineal-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:Lineal;src:url(../fonts/Lineal-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
 *{box-sizing:border-box}
-html{font:18px/1.3 Lineal;font-synthesis:none;-webkit-text-size-adjust:100%;color:var(--ink);background:var(--paper)}
+/* One edge for the whole page: name, title, track names, listen block and credits all start here. */
+:root{--edge:4.96vw}
+html{font:18px/1.3 Lineal;font-synthesis:none;-webkit-text-size-adjust:100%;color:var(--ink);background:var(--panel)}
 body,h1,h2,figure,ol{margin:0}
 a{color:inherit;touch-action:manipulation}
 a{text-decoration:none}
@@ -33,7 +35,8 @@ a{text-decoration:none}
  .tl a:hover .t{text-decoration:underline;text-underline-offset:.17em}
 }
 @media (min-width:800px),(min-width:640px) and (orientation:landscape){
- .opening{height:62.5vw;height:clamp(max(520px,60vw),100svh,78vw)}
+ .opening{height:62.5vw;height:clamp(47vw,100svh,65vw)}
+ :root{--edge:3.62vw}
 }
 @media (forced-colors:active){
  .opening .logo{-webkit-text-fill-color:LinkText;background:none}
@@ -47,7 +50,7 @@ a{text-decoration:none}
  .fantasy .print::after{background:linear-gradient(#302a14b3,#302a144d 8%,#302a1400 18%),linear-gradient(#302a1400 72%,#302a1499 88%,#302a14e6 97%,#302a14)}
 }
 /* Track names only, each one a link. */
-.tl{padding:clamp(40px,6vw,104px) max(5vw,(100% - 1280px)/2)}
+.tl{padding:clamp(40px,6vw,104px) var(--edge)}
 .tl h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .tl ol{list-style:none;padding:0}
 .tl a{display:flex;align-items:center;min-height:48px;padding-block:.2em;font-size:clamp(25px,3.3vw,58px);line-height:1.12;letter-spacing:-.018em}
@@ -63,39 +66,40 @@ a{text-decoration:none}
 /* Keep buying and following together. Streaming can take the shape of each opening. */
 .listen .lead{border-radius:0}
 .listen .rec img{border-radius:0}
-.credits{background:var(--panel);color:var(--type);padding:0 max(5vw,(100% - 1180px)/2) max(40px,env(safe-area-inset-bottom))}
+.credits{background:var(--panel);color:var(--type);padding:0 var(--edge) max(40px,env(safe-area-inset-bottom))}
 .credits p{line-height:1.5;max-width:74ch;margin:0;font-size:clamp(14px,1.09vw,20px)}
 .credits p+p{padding-top:.67em}
 .breadcrumbs .listen{padding-top:4vh}
-.breadcrumbs .listen .in{max-width:740px}
-.breadcrumbs .listen .ways{grid-template-columns:1fr;gap:0}
+.breadcrumbs .listen .in,.breadcrumbs .credits p{max-width:740px;margin-inline:auto}
+.breadcrumbs .listen .ways{grid-template-columns:1fr!important;gap:0}
+.breadcrumbs .listen .top{grid-template-columns:1fr auto}
+.breadcrumbs .listen .ways li:not(:last-child) a{border-bottom:0!important}
 .breadcrumbs .listen .ways a{justify-content:center;font-size:clamp(23px,2.3vw,38px)}
 .breadcrumbs .listen .lead{border:0;text-decoration:underline}
 .breadcrumbs .listen .buy{text-align:center}
 .panned-out .ways,.full-extension .ways{display:flex;flex-wrap:wrap;gap:0 28px}
 .panned-out .ways a,.full-extension .ways a{border:none!important;font-size:clamp(20px,2vw,34px);text-decoration:underline;text-underline-offset:.18em}
 .full-extension .listen .lead{border:2px solid}
-.on-sound .listen{border-top:1px solid var(--spot);padding-top:32px}
+.on-sound .listen{border-top:1px solid var(--spot)}
 .on-sound .ways{gap:5px}
 .on-sound .ways a{border:none!important;background:#7b170f;padding:10px;justify-content:center;min-height:74px}
 .on-sound .listen .lead{border:0;background:#ffe7d2;color:#230808}
 .on-sound .listen .lead svg{fill:currentColor}
-.fantasy .listen .top{align-items:center}
 .fantasy .listen .lead{background:#302a14;color:#fff1c8}
 .fantasy .listen .lead svg{fill:currentColor}
 @media(min-width:800px){
- .my-dose .listen .in,.through-the-time .listen .in{display:grid;grid-template-columns:42% 1fr;column-gap:10%}
+ .my-dose .listen .in,.through-the-time .listen .in{display:grid;grid-template-columns:42% 1fr;grid-template-rows:auto 1fr;column-gap:10%}
  .my-dose .listen .ways,.through-the-time .listen .ways{display:block;margin:0;grid-column:2;grid-row:1/3}
  .my-dose .listen .top,.through-the-time .listen .top{display:block}
  .my-dose .listen .lead,.through-the-time .listen .lead{margin-top:34px}
  .my-dose .listen .foot,.through-the-time .listen .foot{grid-column:1/-1}
  .my-dose .listen .ways a,.through-the-time .listen .ways a{font-size:26px;border-bottom:none}
  .through-the-time .listen .top{grid-column:2;grid-row:1}
+ .through-the-time .listen .lead{max-width:none}
  .through-the-time .listen .ways{grid-column:1;grid-row:1/3}
  .through-the-time .listen .buy{grid-column:2;grid-row:2}
 }
 @media(max-width:360px){
- .listen{padding-inline:14px}
  .listen .ways{column-gap:10px}
  .listen .ways a{font-size:14px;gap:6px}
  .listen .ways svg{width:16px}
@@ -104,10 +108,6 @@ a{text-decoration:none}
 }
 
 .panned-out .opening,.magic-worn-off .opening{background:var(--panel)}
-@media (min-width:800px),(min-width:640px) and (orientation:landscape){
- body:not(.fantasy) .opening{height:clamp(58vw,100svh,65vw)}
- .holdat .opening{min-height:450px}
-}
 @media (max-width:350px){
  .opening a.logo{font-size:14px}
  .opening time.placed{font-size:12px}
@@ -127,3 +127,17 @@ a{text-decoration:none}
  :is(.holdat,.red-sun-bushehir,.full-extension,.through-the-time,.my-dose) .print picture *{top:0}
  :is(.holdat,.red-sun-bushehir,.full-extension,.through-the-time,.my-dose) .print::after{content:"";position:absolute;inset:0 0 auto;height:17%;background:linear-gradient(var(--paper) 39%,transparent)}
 }
+/* Wide, low windows crop the picture: keep the maze below its title and the paper under Panned Out clear. */
+@media (min-width:800px),(min-width:640px) and (orientation:landscape){
+ .breadcrumbs .print :is(img,video){object-position:50% 0}
+ .fantasy .print :is(img,video){transform:scale(1.085)}
+ .panned-out .print :is(img,video){object-position:50% 100%}
+}
+/* No hairline between the blocks at odd screen widths, and no strip of another colour under a short page. */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+body>*{flex:none;width:100%}
+.credits{flex:1 0 auto;position:relative;box-shadow:0 -1px var(--panel)}
+.tl{position:relative;background:var(--paper)}
+.magic-worn-off .tl{background:#321b1a}
+.full-extension .tl{background:var(--spot)}
+.listen{box-shadow:0 -1px var(--l-bg)}
