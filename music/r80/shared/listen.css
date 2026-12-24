@@ -1,0 +1,57 @@
+/* r45 shared listen block, the r28 release-page platform list brought back.
+   Each page sets its own tone with these variables on .listen or :root:
+   --l-bg (section ground), --l-ink (text), --l-dim (secondary text),
+   --l-mark (platform icons), --l-rule (row lines), --l-hover (hover colour). */
+.listen{--l-bg:#14100e;--l-ink:#f6eee2;--l-dim:#c4b8a8;--l-mark:#ff7a52;--l-rule:rgba(246,238,226,.17);--l-hover:#ff8a5c;
+ position:relative;z-index:3;background:var(--l-bg);color:var(--l-ink);font-family:Lineal;
+ padding:clamp(44px,7vw,96px) var(--edge,20px) calc(clamp(40px,6vw,80px) + env(safe-area-inset-bottom,0px))}
+.listen *{box-sizing:border-box}
+.listen ul{list-style:none;margin:0;padding:0}
+.listen a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.listen a:focus-visible{outline:2px solid var(--l-ink);outline-offset:3px}
+.listen svg{flex:none;fill:var(--l-mark)}
+.listen .rec{display:flex;align-items:center;gap:16px;margin:0 0 26px}
+.listen .rec img{width:88px;height:88px;border-radius:2px;object-fit:cover}
+.listen .rec b{display:block;font-weight:500;font-size:1.25rem;line-height:1.1}
+.listen .rec span{display:block;margin-top:4px;color:var(--l-dim);font-size:.95rem}
+.listen .lead{display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;max-width:460px;border:1px solid color-mix(in srgb,var(--l-ink) 72%,transparent);border-radius:4px;font-size:1.3125rem;font-weight:500}
+.listen .lead svg{width:24px;height:24px;fill:var(--l-ink)}
+.listen .ways{margin-top:26px}
+.listen .ways a{display:flex;align-items:center;gap:13px;min-height:56px;border-top:1px solid var(--l-rule);font-size:1.125rem;font-weight:500}
+.listen .ways li:last-child a{border-bottom:1px solid var(--l-rule)}
+.listen .ways svg{width:20px;height:20px}
+.listen .buy{margin:22px 0 0;color:var(--l-dim);font-size:1rem}
+.listen .buy a,.listen .all{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--l-mark)}
+.listen .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;margin-top:40px}
+.listen .follow{display:flex;flex-wrap:wrap;gap:4px 24px}
+.listen .follow a{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--l-dim);font-size:1rem}
+.listen .follow svg{width:17px;height:17px;fill:var(--l-dim)}
+.listen .all{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+@media (hover:hover) and (pointer:fine){
+ .listen .ways a,.listen .follow a,.listen .lead{transition:color .15s,background-color .15s}
+ .listen .ways a:hover,.listen .follow a:hover{color:var(--l-hover)}
+ .listen .lead:hover{background:color-mix(in srgb,var(--l-ink) 9%,transparent)}
+}
+@media (min-width:760px){
+ .listen .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(460px,38vw));align-items:center;column-gap:40px}
+ .listen .rec{margin:0}
+ .listen .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px;margin-top:36px}
+ .listen .ways li:nth-last-child(-n+3) a{border-bottom:1px solid var(--l-rule)}
+ /* ten places to listen make even rows: two columns, and five on a wide screen */
+ .listen .ways:has(>li:nth-child(10):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .listen .ways:has(>li:nth-child(10):last-child) li:nth-child(8) a{border-bottom:0}
+}
+@media (min-width:1100px){
+ .listen .ways:has(>li:nth-child(10):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+ .listen .ways:has(>li:nth-child(10):last-child) li:nth-child(n+6) a{border-bottom:1px solid var(--l-rule)}
+}
+@media (max-width:759px){
+ .listen .lead{max-width:none}
+ .listen .ways{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+ .listen .ways li:nth-last-child(-n+2) a{border-bottom:1px solid var(--l-rule)}
+ .listen .ways li:last-child:nth-child(odd){grid-column:1/-1}
+ .listen .ways li:nth-last-child(2):nth-child(even) a{border-bottom:0}
+ .listen .ways a{font-size:clamp(15px,4.25vw,19px);gap:8px}
+ .listen .follow{display:grid;grid-template-columns:repeat(2,max-content);column-gap:clamp(15px,5vw,32px)}
+}
+@media (prefers-reduced-motion:reduce){.listen *{transition:none!important}}
